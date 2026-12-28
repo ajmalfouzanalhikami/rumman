@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>കളികൾ | Rumman റുമ്മാൻ</title><meta name="description" content="Rumman kids games, Malayalam Islamic games for children, by The Rushd Institute.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Manjari,system-ui,sans-serif;background:#fff8ec;color:#263238;font-size:19px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.1rem;background:rgba(255,248,236,.94);backdrop-filter:blur(10px);border-bottom:3px solid #f3c6cf}
+.logo{font-size:1.7rem;font-weight:800;color:#a4133c}.logo span{color:#0b5a43}
+.scorepill{background:#a4133c;color:#fff;font-weight:800;padding:.5rem 1.1rem;border-radius:999px;min-height:48px;display:flex;align-items:center}
+.hero{text-align:center;padding:2.6rem 1.2rem 1rem}
+h1{font-size:clamp(2.4rem,8vw,4rem);margin:.3rem 0;color:#a4133c;line-height:1.15}
+.sub{color:#5d6d66;max-width:42rem;margin:auto}
+/* Pomegranate */
+.pom{max-width:640px;margin:2rem auto 0;position:relative;padding-top:56px}
+.calyx{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:80px;background:linear-gradient(180deg,#7a0c2e,#a4133c);clip-path:polygon(0 100%,8% 30%,22% 70%,36% 8%,50% 62%,64% 8%,78% 70%,92% 30%,100% 100%);z-index:2}
+.rind{background:radial-gradient(circle at 30% 18%,#e5386b,#a4133c 55%,#7a0c2e);border-radius:48% 48% 50% 50%/42% 42% 56% 56%;padding:26px;box-shadow:0 30px 60px rgba(122,12,46,.35),inset 0 -18px 34px rgba(0,0,0,.25)}
+.membrane{background:linear-gradient(180deg,#fff6e3,#ffeecd);border-radius:46% 46% 48% 48%/40% 40% 54% 54%;padding:34px 20px 44px}
+.seeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px}
+.seed{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:118px;padding:1rem .5rem;text-align:center;color:#fff;font-weight:800;font-size:1.02rem;line-height:1.35;background:radial-gradient(circle at 32% 24%,#ff8fab,#e5386b 45%,#c9184a 75%,#a4133c);border-radius:58% 42% 55% 45%/52% 56% 44% 48%;box-shadow:inset -6px -10px 18px rgba(122,12,46,.55),inset 6px 8px 14px rgba(255,255,255,.35),0 10px 20px rgba(164,19,60,.28);transition:transform .15s}
+.seed:active,.seed:hover{transform:scale(1.06) rotate(-1deg)}
+.seed .ic{font-size:2rem}
+section{max-width:880px;margin:auto;padding:2.6rem 1.2rem}
+.game{background:#fff;border:4px solid #f6d7de;border-radius:36px;padding:1.6rem;box-shadow:0 16px 38px rgba(164,19,60,.12)}
+.game h2{color:#a4133c;font-size:clamp(1.7rem,5vw,2.4rem);margin:.2rem 0}
+.hint{color:#5d6d66}
+.btn{display:inline-flex;min-height:60px;align-items:center;justify-content:center;padding:.8rem 1.7rem;border-radius:999px;background:#c9184a;color:#fff;font-weight:800;border:0;font-size:1.08rem;cursor:pointer;font-family:inherit}
+.btn.green{background:#0b5a43}.btn.gold{background:#e9b44c;color:#4a3200}.btn.soft{background:#ffe5ec;color:#a4133c}
+.opts{display:grid;gap:.8rem;margin:1rem 0}@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{min-height:72px;border:3px solid #f3c6cf;background:#fff8ec;border-radius:24px;font-family:inherit;font-size:1.2rem;font-weight:800;color:#263238;cursor:pointer;padding:.8rem}
+.opt.right{background:#d3f9d8;border-color:#0b5a43}.opt.wrong{background:#ffe3e3;border-color:#c9184a}
+.q{font-size:1.5rem;font-weight:800;color:#0b5a43;text-align:center;margin:1rem 0}
+.big{font-size:4.2rem;text-align:center;line-height:1.3}
+.feedback{text-align:center;font-weight:800;font-size:1.25rem;min-height:2.2rem}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1rem 0}
+.mcard{min-height:92px;border:0;border-radius:22px;font-size:2.2rem;cursor:pointer;background:radial-gradient(circle at 32% 24%,#ff8fab,#c9184a 70%,#a4133c);color:#fff;font-family:inherit;font-weight:800}
+.mcard.open{background:#fff3d6;color:#263238;border:3px solid #e9b44c}
+.mcard.done{background:#d3f9d8;color:#0b5a43;border:3px solid #0b5a43}
+.swatches{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+.sw{width:64px;height:64px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.2);cursor:pointer}
+.sw.sel{outline:4px solid #a4133c}
+canvas{width:100%;height:auto;background:#fffdf6;border:4px solid #f3c6cf;border-radius:28px;touch-action:none}
+.steps{display:grid;gap:.8rem;margin:1rem 0}
+.step{min-height:68px;text-align:left;border:3px solid #f3c6cf;background:#fff8ec;border-radius:22px;font-family:inherit;font-size:1.18rem;font-weight:800;padding:.8rem 1.1rem;cursor:pointer}
+.step.done{background:#d3f9d8;border-color:#0b5a43}
+.arena{position:relative;height:340px;background:linear-gradient(180deg,#1d2b53,#0b5a43);border-radius:28px;overflow:hidden;margin:1rem 0}
+#starBtn{position:absolute;width:96px;height:96px;border:0;background:transparent;font-size:4.4rem;cursor:pointer;line-height:1}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-size:1.8rem;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(340deg)}}
+footer{background:#06392b;color:#d8eadf;text-align:center;padding:2.6rem 1.2rem}
+footer a{color:#f3c6cf;font-weight:800}
+</style></head><body>
+<header><a class="logo" href="../">🍎 Rumman <span>റുമ്മാൻ</span></a><div class="scorepill">⭐ <span id="stars">0</span></div></header>
+
+<div class="hero">
+<h1>കളികളുടെ റുമ്മാൻ 🎮</h1>
+<p class="sub">ഒരു മാതളപ്പഴം തുറന്നു. ഓരോ വിത്തും ഓരോ കളിയാണ്. ഒരു വിത്തിൽ തൊടൂ, കളി തുടങ്ങൂ. ജയിച്ചാൽ നക്ഷത്രം കിട്ടും ⭐</p>
+<div class="pom"><div class="calyx"></div><div class="rind"><div class="membrane"><div class="seeds">
+<a class="seed" href="#memory"><span class="ic">🧩</span>ഓർമ്മ കളി</a>
+<a class="seed" href="#letters"><span class="ic">🔤</span>അക്ഷര ചേർക്കൽ</a>
+<a class="seed" href="#numbers"><span class="ic">🔢</span>അക്കങ്ങൾ</a>
+<a class="seed" href="#colour"><span class="ic">🎨</span>നിറം കൊടുക്കൽ</a>
+<a class="seed" href="#wudu"><span class="ic">💧</span>വുദൂ ക്രമം</a>
+<a class="seed" href="#dua"><span class="ic">🤲</span>ദുആ ചേർക്കൽ</a>
+<a class="seed" href="#prophets"><span class="ic">📖</span>പ്രവാചക കഥകൾ</a>
+<a class="seed" href="#manners"><span class="ic">😊</span>നല്ല സ്വഭാവം</a>
+<a class="seed" href="#surah"><span class="ic">🌙</span>സൂറത്ത് പേരുകൾ</a>
+<a class="seed" href="#tapstar"><span class="ic">⭐</span>നക്ഷത്രം പിടിക്കൂ</a>
+</div></div></div></div>
+</div>
+
+<section id="memory"><div class="game"><h2>🧩 ഓർമ്മ കളി</h2><p class="hint">ഒരേ ചിത്രമുള്ള രണ്ട് കാർഡുകൾ കണ്ടെത്തൂ.</p>
+<div class="mem" id="memGrid"></div><p class="feedback" id="memFb"></p>
+<button class="btn" onclick="startMemory()">വീണ്ടും കളിക്കാം 🔁</button></div></section>
+
+<section id="letters"><div class="game"><h2>🔤 അക്ഷര ചേർക്കൽ</h2><p class="hint">അറബി അക്ഷരത്തിന്റെ പേര് തിരഞ്ഞെടുക്കൂ.</p>
+<div class="big" id="letterBig">ا</div><div class="opts" id="letterOpts"></div><p class="feedback" id="letterFb"></p></div></section>
+
+<section id="numbers"><div class="game"><h2>🔢 അക്കങ്ങൾ</h2><p class="hint">അറബി അക്കം ഏതാണ്? ശരിയായ എണ്ണം തിരഞ്ഞെടുക്കൂ.</p>
+<div class="big" id="numBig">١</div><div class="opts" id="numOpts"></div><p class="feedback" id="numFb"></p></div></section>
+
+<section id="colour"><div class="game"><h2>🎨 നിറം കൊടുക്കൽ</h2><p class="hint">ഒരു നിറം തിരഞ്ഞെടുത്ത് പള്ളിയിലും ചന്ദ്രനിലും വരയ്ക്കൂ.</p>
+<div class="swatches" id="swatches"></div>
+<canvas id="paint" width="800" height="560"></canvas>
+<p><button class="btn soft" onclick="clearPaint()">മായ്ക്കൂ 🧽</button></p></div></section>
+
+<section id="wudu"><div class="game"><h2>💧 വുദൂ ക്രമം</h2><p class="hint">വുദൂവിന്റെ ഘട്ടങ്ങൾ ശരിയായ ക്രമത്തിൽ തൊടൂ.</p>
+<div class="steps" id="wuduSteps"></div><p class="feedback" id="wuduFb"></p>
+<button class="btn" onclick="startWudu()">വീണ്ടും 🔁</button></div></section>
+
+<section id="dua"><div class="game"><h2>🤲 ദുആ ചേർക്കൽ</h2><p class="hint">സാഹചര്യത്തിന് ചേരുന്ന ദുആയുടെ അർത്ഥം തിരഞ്ഞെടുക്കൂ.</p>
+<p class="q" id="duaQ"></p><div class="opts" id="duaOpts"></div><p class="feedback" id="duaFb"></p></div></section>
+
+<section id="prophets"><div class="game"><h2>📖 പ്രവാചക കഥകൾ</h2><p class="hint">10 ചോദ്യങ്ങൾ. ഓരോ ശരി ഉത്തരത്തിനും നക്ഷത്രം.</p>
+<p class="q" id="proQ"></p><div class="opts" id="proOpts"></div><p class="feedback" id="proFb"></p>
+<button class="btn green" onclick="startQuiz('pro')">വീണ്ടും 🔁</button></div></section>
+
+<section id="manners"><div class="game"><h2>😊 നല്ല സ്വഭാവം</h2><p class="hint">ഇത് നല്ല പ്രവൃത്തിയാണോ? തിരഞ്ഞെടുക്കൂ.</p>
+<p class="q" id="manQ"></p><div class="opts">
+<button class="opt" onclick="answerManner(true)">😊 നല്ലതാണ്</button>
+<button class="opt" onclick="answerManner(false)">😔 നല്ലതല്ല</button></div>
+<p class="feedback" id="manFb"></p></div></section>
+
+<section id="surah"><div class="game"><h2>🌙 സൂറത്ത് പേരുകൾ</h2><p class="hint">ഖുർആനിലെ സൂറത്തുകളെക്കുറിച്ച് ചെറിയ ചോദ്യങ്ങൾ.</p>
+<p class="q" id="surQ"></p><div class="opts" id="surOpts"></div><p class="feedback" id="surFb"></p>
+<button class="btn green" onclick="startQuiz('sur')">വീണ്ടും 🔁</button></div></section>
+
+<section id="tapstar"><div class="game"><h2>⭐ നക്ഷത്രം പിടിക്കൂ</h2><p class="hint">ചെറിയ കുട്ടികൾക്ക്. നക്ഷത്രം പ്രത്യക്ഷപ്പെടുമ്പോൾ തൊടൂ. 10 എണ്ണം പിടിക്കൂ.</p>
+<div class="arena"><button id="starBtn" aria-label="നക്ഷത്രം">⭐</button></div>
+<p class="feedback" id="starFb">തുടങ്ങാൻ നക്ഷത്രത്തിൽ തൊടൂ</p></div></section>
+
+<footer><p><a href="../">Rumman റുമ്മാൻ</a> · The Rushd Institute-ന്റെ കുട്ടികളുടെ website</p>
+<p>Manara · Sidra · Rumman · Uturn</p></footer>
+
+<script>
+var stars=parseInt(localStorage.getItem('rumman-stars')||'0',10);
+function showStars(){document.getElementById('stars').textContent=stars}
+function addStar(n){stars+=n;localStorage.setItem('rumman-stars',String(stars));showStars();confetti()}
+function confetti(){var c=document.createElement('div');c.className='confetti';var icons=['⭐','🎉','🌙','🍎','✨'];
+for(var i=0;i<26;i++){var s=document.createElement('i');s.textContent=icons[i%icons.length];s.style.left=(Math.random()*96)+'vw';s.style.animationDelay=(Math.random()*0.5)+'s';c.appendChild(s)}
+document.body.appendChild(c);setTimeout(function(){c.remove()},2600)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+showStars();
+
+/* Memory */
+var memOpen=[],memDone=0,memLock=false;
+function startMemory(){var pics=['🕌','🌙','📖','🤲','⭐','🍎'];var deck=shuffle(pics.concat(pics));
+var g=document.getElementById('memGrid');g.innerHTML='';memOpen=[];memDone=0;
+document.getElementById('memFb').textContent='';
+deck.forEach(function(p){var b=document.createElement('button');b.className='mcard';b.textContent='🍎';b.dataset.pic=p;
+b.onclick=function(){if(memLock||b.classList.contains('open')||b.classList.contains('done'))return;
+b.classList.add('open');b.textContent=p;memOpen.push(b);
+if(memOpen.length===2){memLock=true;setTimeout(function(){
+if(memOpen[0].dataset.pic===memOpen[1].dataset.pic){memOpen.forEach(function(x){x.classList.add('done')});memDone++;
+document.getElementById('memFb').textContent='കൊള്ളാം! ⭐ '+memDone+' / 6';
+if(memDone===6){document.getElementById('memFb').textContent='ജയിച്ചു! 🎉 എല്ലാ ജോഡിയും കണ്ടെത്തി.';addStar(3)}}
+else{memOpen.forEach(function(x){x.classList.remove('open');x.textContent='🍎'})}
+memOpen=[];memLock=false},750)}};g.appendChild(b)})}
+startMemory();
+
+/* Letters */
+var LETTERS=[['ا','അലിഫ്'],['ب','ബാ'],['ت','താ'],['ث','സാ'],['ج','ജീം'],['ح','ഹാ'],['خ','ഖാ'],['د','ദാൽ'],['ذ','ദാൽ (ذ)'],['ر','റാ'],['ز','സായ്'],['س','സീൻ'],['ش','ശീൻ'],['ص','സ്വാദ്'],['ض','ളാദ്'],['ط','ത്വാ'],['ظ','ളാ'],['ع','ഐൻ'],['غ','ഗൈൻ'],['ف','ഫാ'],['ق','ഖാഫ്'],['ك','കാഫ്'],['ل','ലാം'],['م','മീം'],['ن','നൂൻ'],['ه','ഹാ (ه)'],['و','വാവ്'],['ي','യാ']];
+function quizOpts(el,options,correct,fb,next){
+el.innerHTML='';shuffle(options).forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;
+b.onclick=function(){if(o===correct){b.classList.add('right');fb.textContent='ശരിയാണ്! ⭐';addStar(1);setTimeout(next,900)}
+else{b.classList.add('wrong');fb.textContent='വീണ്ടും ശ്രമിക്കൂ 💪'}};el.appendChild(b)})}
+function nextLetter(){var pick=LETTERS[Math.floor(Math.random()*LETTERS.length)];
+document.getElementById('letterBig').textContent=pick[0];
+var others=shuffle(LETTERS.filter(function(x){return x[1]!==pick[1]})).slice(0,3).map(function(x){return x[1]});
+quizOpts(document.getElementById('letterOpts'),others.concat([pick[1]]),pick[1],document.getElementById('letterFb'),nextLetter)}
+nextLetter();
+
+/* Numbers */
+var ARNUM=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦','١٧','١٨','١٩','٢٠'];
+function nextNumber(){var n=1+Math.floor(Math.random()*20);
+document.getElementById('numBig').textContent=ARNUM[n-1];
+var opts=[n];while(opts.length<4){var r=1+Math.floor(Math.random()*20);if(opts.indexOf(r)<0)opts.push(r)}
+quizOpts(document.getElementById('numOpts'),opts.map(String),String(n),document.getElementById('numFb'),nextNumber)}
+nextNumber();
+
+/* Colouring */
+var paint=document.getElementById('paint'),ctx=paint.getContext('2d'),colour='#c9184a',drawing=false;
+function drawOutline(){ctx.fillStyle='#fffdf6';ctx.fillRect(0,0,800,560);ctx.strokeStyle='#a4133c';ctx.lineWidth=7;ctx.lineJoin='round';
+ctx.beginPath();ctx.arc(640,110,52,0.6,5.6);ctx.stroke();
+ctx.beginPath();ctx.moveTo(150,500);ctx.lineTo(150,300);ctx.quadraticCurveTo(150,190,400,120);ctx.quadraticCurveTo(650,190,650,300);ctx.lineTo(650,500);ctx.closePath();ctx.stroke();
+ctx.beginPath();ctx.moveTo(400,120);ctx.lineTo(400,60);ctx.stroke();ctx.beginPath();ctx.arc(400,48,16,0,7);ctx.stroke();
+ctx.beginPath();ctx.moveTo(330,500);ctx.lineTo(330,380);ctx.quadraticCurveTo(330,320,400,320);ctx.quadraticCurveTo(470,320,470,380);ctx.lineTo(470,500);ctx.stroke();
+ctx.beginPath();ctx.moveTo(90,500);ctx.lineTo(90,220);ctx.lineTo(130,220);ctx.lineTo(130,500);ctx.stroke();
+ctx.beginPath();ctx.moveTo(670,500);ctx.lineTo(670,220);ctx.lineTo(710,220);ctx.lineTo(710,500);ctx.stroke()}
+function clearPaint(){drawOutline()}
+var COLOURS=['#c9184a','#0b5a43','#e9b44c','#4361ee','#ff8500','#8338ec','#06d6a0','#111111'];
+COLOURS.forEach(function(c,i){var b=document.createElement('button');b.className='sw'+(i===0?' sel':'');b.style.background=c;b.setAttribute('aria-label','നിറം');
+b.onclick=function(){colour=c;document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel')};
+document.getElementById('swatches').appendChild(b)});
+function pos(e){var r=paint.getBoundingClientRect();var t=e.touches?e.touches[0]:e;
+return[(t.clientX-r.left)*800/r.width,(t.clientY-r.top)*560/r.height]}
+function startDraw(e){drawing=true;var p=pos(e);ctx.fillStyle=colour;ctx.beginPath();ctx.arc(p[0],p[1],16,0,7);ctx.fill();e.preventDefault()}
+function moveDraw(e){if(!drawing)return;var p=pos(e);ctx.fillStyle=colour;ctx.beginPath();ctx.arc(p[0],p[1],16,0,7);ctx.fill();e.preventDefault()}
+paint.addEventListener('pointerdown',startDraw);paint.addEventListener('pointermove',moveDraw);
+window.addEventListener('pointerup',function(){drawing=false});
+drawOutline();
+
+/* Wudu order */
+var WUDU=['ബിസ്മില്ലാഹ് പറയുക','കൈകൾ കഴുകുക','വായും മൂക്കും കഴുകുക','മുഖം കഴുകുക','കൈകൾ മുട്ടുവരെ കഴുകുക','തല തടവുക','ചെവി തടവുക','കാലുകൾ കഴുകുക'];
+var wuduAt=0;
+function startWudu(){wuduAt=0;var box=document.getElementById('wuduSteps');box.innerHTML='';
+document.getElementById('wuduFb').textContent='ആദ്യ ഘട്ടം ഏതാണ്?';
+shuffle(WUDU).forEach(function(s){var b=document.createElement('button');b.className='step';b.textContent=s;
+b.onclick=function(){if(s===WUDU[wuduAt]){b.classList.add('done');b.disabled=true;wuduAt++;
+document.getElementById('wuduFb').textContent='കൊള്ളാം! '+wuduAt+' / '+WUDU.length+' ⭐';
+if(wuduAt===WUDU.length){document.getElementById('wuduFb').textContent='ജയിച്ചു! 🎉 വുദൂ ക്രമം ശരിയാണ്.';addStar(3)}}
+else{document.getElementById('wuduFb').textContent='അത് പിന്നീടാണ്. വീണ്ടും ശ്രമിക്കൂ 💪'}};box.appendChild(b)})}
+startWudu();
+
+/* Dua match */
+var DUAS=[
+['ഭക്ഷണം കഴിക്കാൻ തുടങ്ങുമ്പോൾ?','അല്ലാഹുവിന്റെ നാമത്തിൽ തുടങ്ങുന്നു'],
+['ഭക്ഷണം കഴിഞ്ഞാൽ?','ഞങ്ങളെ ഭക്ഷിപ്പിച്ച അല്ലാഹുവിന് സ്തുതി'],
+['ഉറങ്ങാൻ കിടക്കുമ്പോൾ?','അല്ലാഹുവേ, നിന്റെ നാമത്തിൽ ഞാൻ മരിക്കുന്നു, ജീവിക്കുന്നു'],
+['ഉറക്കത്തിൽ നിന്ന് ഉണർന്നാൽ?','ഞങ്ങളെ ജീവിപ്പിച്ച അല്ലാഹുവിന് സ്തുതി'],
+['വീട്ടിൽ നിന്ന് പുറത്തിറങ്ങുമ്പോൾ?','അല്ലാഹുവിന്റെ നാമത്തിൽ, അല്ലാഹുവിൽ ഭരമേൽപ്പിക്കുന്നു'],
+['തുമ്മിയാൽ പറയേണ്ടത്?','അൽഹംദുലില്ലാഹ്, എല്ലാ സ്തുതിയും അല്ലാഹുവിന്']];
+function nextDua(){var pick=DUAS[Math.floor(Math.random()*DUAS.length)];
+document.getElementById('duaQ').textContent=pick[0];
+var others=shuffle(DUAS.filter(function(x){return x[1]!==pick[1]})).slice(0,3).map(function(x){return x[1]});
+quizOpts(document.getElementById('duaOpts'),others.concat([pick[1]]),pick[1],document.getElementById('duaFb'),nextDua)}
+nextDua();
+
+/* Quizzes */
+var QUIZZES={
+pro:{q:'proQ',o:'proOpts',f:'proFb',items:[
+['വലിയ കപ്പൽ ഉണ്ടാക്കിയ പ്രവാചകൻ ആരാണ്?','നൂഹ് നബി (അ)','യൂസുഫ് നബി (അ)','മൂസാ നബി (അ)'],
+['ആദ്യ മനുഷ്യനും ആദ്യ പ്രവാചകനും ആരാണ്?','ആദം നബി (അ)','ഇബ്റാഹീം നബി (അ)','ഈസാ നബി (അ)'],
+['കഅ്ബ പണിത പ്രവാചകൻ ആരാണ്?','ഇബ്റാഹീം നബി (അ)','നൂഹ് നബി (അ)','യൂനുസ് നബി (അ)'],
+['വലിയ മത്സ്യം വിഴുങ്ങിയ പ്രവാചകൻ ആരാണ്?','യൂനുസ് നബി (അ)','അയ്യൂബ് നബി (അ)','സകരിയ്യ നബി (അ)'],
+['കടൽ പിളർന്ന് വഴി കിട്ടിയ പ്രവാചകൻ ആരാണ്?','മൂസാ നബി (അ)','ദാവൂദ് നബി (അ)','സുലൈമാൻ നബി (അ)'],
+['സ്വപ്നങ്ങളുടെ അർത്ഥം അറിഞ്ഞ പ്രവാചകൻ ആരാണ്?','യൂസുഫ് നബി (അ)','ഇസ്ഹാഖ് നബി (അ)','ലൂത്ത് നബി (അ)'],
+['അവസാന പ്രവാചകൻ ആരാണ്?','മുഹമ്മദ് നബി ﷺ','ഈസാ നബി (അ)','മൂസാ നബി (അ)'],
+['മുഹമ്മദ് നബി ﷺ ജനിച്ച നഗരം ഏതാണ്?','മക്ക','മദീന','ത്വാഇഫ്'],
+['ആദ്യ വഹ്യ് ഇറങ്ങിയ ഗുഹ ഏതാണ്?','ഹിറാ ഗുഹ','സൗർ ഗുഹ','കഹ്ഫ് ഗുഹ'],
+['സബ്റിന്, ക്ഷമയ്ക്ക്, പേരുകേട്ട പ്രവാചകൻ ആരാണ്?','അയ്യൂബ് നബി (അ)','ഹൂദ് നബി (അ)','സ്വാലിഹ് നബി (അ)']]},
+sur:{q:'surQ',o:'surOpts',f:'surFb',items:[
+['ഖുർആനിലെ ആദ്യ സൂറത്ത് ഏതാണ്?','അൽ ഫാതിഹ','അൽ ബഖറ','അന്നാസ്'],
+['ഖുർആനിലെ ഏറ്റവും വലിയ സൂറത്ത് ഏതാണ്?','അൽ ബഖറ','ആലു ഇംറാൻ','അൽ കഹ്ഫ്'],
+['ഖുർആനിലെ അവസാന സൂറത്ത് ഏതാണ്?','അന്നാസ്','അൽ ഫലഖ്','അൽ ഇഖ്ലാസ്'],
+['ഖുർആനിൽ ആകെ എത്ര സൂറത്തുകളുണ്ട്?','114','100','99'],
+['ഖുർആനിന്റെ ഹൃദയം എന്ന് വിളിക്കുന്ന സൂറത്ത്?','യാസീൻ','അൽ മുൽക്','അർറഹ്മാൻ'],
+['ആനയുടെ കഥ പറയുന്ന സൂറത്ത് ഏതാണ്?','അൽ ഫീൽ','അൽ ഖുറൈശ്','അൽ മാഊൻ'],
+['മൂന്ന് ആയത്തുകൾ മാത്രമുള്ള ചെറിയ സൂറത്ത്?','അൽ കൗസർ','അൽ അസ്വർ','അന്നസ്വർ'],
+['അല്ലാഹു ഒരാളാണ് എന്ന് പറയുന്ന സൂറത്ത്?','അൽ ഇഖ്ലാസ്','അൽ ഫാതിഹ','അൽ കാഫിറൂൻ']]}
+};
+var quizState={};
+function startQuiz(key){quizState[key]={i:0,score:0};showQuiz(key)}
+function showQuiz(key){var z=QUIZZES[key],st=quizState[key];
+if(st.i>=z.items.length){document.getElementById(z.q).textContent='കഴിഞ്ഞു! 🎉';
+document.getElementById(z.o).innerHTML='';
+document.getElementById(z.f).textContent='നിന്റെ മാർക്ക്: '+st.score+' / '+z.items.length+' ⭐';
+if(st.score>=Math.ceil(z.items.length*0.7))addStar(3);return}
+var item=z.items[st.i];
+document.getElementById(z.q).textContent=(st.i+1)+'. '+item[0];
+document.getElementById(z.f).textContent='';
+quizOpts(document.getElementById(z.o),item.slice(1),item[1],document.getElementById(z.f),function(){st.i++;st.score++;showQuiz(key)})}
+startQuiz('pro');startQuiz('sur');
+
+/* Manners */
+var MANNERS=[['ഉമ്മയെ സഹായിക്കുക',true],['സത്യം പറയുക',true],['സുഹൃത്തിനെ തള്ളുക',false],
+['കളിപ്പാട്ടം പങ്കിടുക',true],['മറ്റുള്ളവരുടെ സാധനം ചോദിക്കാതെ എടുക്കുക',false],
+['സലാം പറയുക',true],['ചവറ് വഴിയിൽ ഇടുക',false],['മുതിർന്നവരെ ബഹുമാനിക്കുക',true],
+['കള്ളം പറയുക',false],['ഭക്ഷണത്തിന് മുമ്പ് ബിസ്മില്ലാഹ് പറയുക',true]];
+var manAt=0,manScore=0;
+function showManner(){if(manAt>=MANNERS.length){document.getElementById('manQ').textContent='കഴിഞ്ഞു! 🎉 മാർക്ക്: '+manScore+' / '+MANNERS.length;
+if(manScore>=7)addStar(3);manAt=0;manScore=0;setTimeout(showManner,2600);return}
+document.getElementById('manQ').textContent=MANNERS[manAt][0]}
+function answerManner(good){var fb=document.getElementById('manFb');
+if(good===MANNERS[manAt][1]){fb.textContent='ശരിയാണ്! ⭐';manScore++;addStar(1)}
+else{fb.textContent=MANNERS[manAt][1]?'അത് നല്ല പ്രവൃത്തിയാണ് 😊':'അത് നല്ലതല്ല, നമ്മൾ ചെയ്യില്ല 😔'}
+manAt++;setTimeout(showManner,1000)}
+showManner();
+
+/* Tap the star */
+var starCount=0,starBtn=document.getElementById('starBtn');
+function moveStar(){var arena=starBtn.parentElement;
+starBtn.style.left=(Math.random()*(arena.clientWidth-100))+'px';
+starBtn.style.top=(Math.random()*(arena.clientHeight-100))+'px'}
+starBtn.onclick=function(){starCount++;
+document.getElementById('starFb').textContent='പിടിച്ചു! ⭐ '+starCount+' / 10';
+if(starCount>=10){document.getElementById('starFb').textContent='ജയിച്ചു! 🎉 10 നക്ഷത്രങ്ങളും പിടിച്ചു.';addStar(3);starCount=0}
+moveStar()};
+moveStar();
+</script></body></html>
