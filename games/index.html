@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>കളികൾ | Rumman റുമ്മാൻ</title><meta name="description" content="Rumman kids games, Malayalam Islamic games for children, by The Rushd Institute.">
+<title>കളികൾ | Rumman റുമ്മാൻ</title><meta name="description" content="Rumman kids games, Malayalam Islamic games for children.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Manjari,system-ui,sans-serif;background:#fff8ec;color:#263238;font-size:19px;line-height:1.7}
@@ -47,6 +47,25 @@ canvas{width:100%;height:auto;background:#fffdf6;border:4px solid #f3c6cf;border
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .confetti i{position:absolute;top:-30px;font-size:1.8rem;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(340deg)}}
+
+.ageband{max-width:880px;margin:auto;padding:2.2rem 1.2rem .4rem;text-align:center}
+.ageband .band{display:inline-block;background:linear-gradient(135deg,#c9184a,#a4133c);color:#fff;font-weight:800;font-size:1.5rem;padding:.8rem 2rem;border-radius:999px;box-shadow:0 12px 26px rgba(164,19,60,.3)}
+.ageband p{color:#5d6d66}
+.ageseeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px;max-width:760px;margin:1.2rem auto 0}
+.bigseed{width:130px;height:130px;border:0;cursor:pointer;border-radius:58% 42% 55% 45%/52% 56% 44% 48%;box-shadow:inset -6px -10px 18px rgba(0,0,0,.25),inset 6px 8px 14px rgba(255,255,255,.4),0 10px 20px rgba(0,0,0,.18)}
+.seedgrid{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin:1rem 0}
+#moonBtn{position:absolute;width:120px;height:120px;border:0;background:transparent;font-size:5.4rem;cursor:pointer;line-height:1}
+.tracewrap{position:relative}
+.traceletter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11rem;color:rgba(164,19,60,.16);pointer-events:none;font-family:Amiri,serif}
+.starshow{font-size:2.6rem;text-align:center;letter-spacing:.35rem;line-height:1.5;min-height:5rem}
+
+.hg canvas{background:#101736;border-color:#e9b44c;box-shadow:0 20px 44px rgba(16,23,54,.35)}
+.hg .game{background:linear-gradient(180deg,#fff,#fff6e3);border-color:#e9b44c}
+.hud{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:.8rem 0;font-weight:800}
+.hud span{background:#101736;color:#ffd166;padding:.45rem 1rem;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
+.arrows{display:grid;grid-template-columns:repeat(3,84px);gap:.6rem;justify-content:center;margin:1rem auto}
+.arrows button{min-height:72px;font-size:2rem;border:0;border-radius:22px;background:#0b5a43;color:#fff;cursor:pointer;font-family:inherit}
+.arrows .sp{visibility:hidden}
 footer{background:#06392b;color:#d8eadf;text-align:center;padding:2.6rem 1.2rem}
 footer a{color:#f3c6cf;font-weight:800}
 </style></head><body>
@@ -67,6 +86,15 @@ footer a{color:#f3c6cf;font-weight:800}
 <a class="seed" href="#surah"><span class="ic">🌙</span>സൂറത്ത് പേരുകൾ</a>
 <a class="seed" href="#tapstar"><span class="ic">⭐</span>നക്ഷത്രം പിടിക്കൂ</a>
 </div></div></div></div>
+<div class="ageseeds">
+<a class="seed" href="#highgraphics"><span class="ic">✨</span>High Graphics</a>
+<a class="seed" href="#age34"><span class="ic">🌙</span>3–4 വയസ്സ്</a>
+<a class="seed" href="#age56"><span class="ic">✏️</span>5–6 വയസ്സ്</a>
+<a class="seed" href="#age78"><span class="ic">🕌</span>7–8 വയസ്സ്</a>
+<a class="seed" href="#age910"><span class="ic">📚</span>9–10 വയസ്സ്</a>
+<a class="seed" href="#age1112"><span class="ic">🏆</span>11–12 വയസ്സ്</a>
+</div>
+<p class="sub">പ്രായത്തിന് ചേരുന്ന കളികൾ താഴെയുണ്ട്. ഓരോ പ്രായത്തിനും പ്രത്യേക വിത്തുകൾ 🍎</p>
 </div>
 
 <section id="memory"><div class="game"><h2>🧩 ഓർമ്മ കളി</h2><p class="hint">ഒരേ ചിത്രമുള്ള രണ്ട് കാർഡുകൾ കണ്ടെത്തൂ.</p>
@@ -109,7 +137,64 @@ footer a{color:#f3c6cf;font-weight:800}
 <div class="arena"><button id="starBtn" aria-label="നക്ഷത്രം">⭐</button></div>
 <p class="feedback" id="starFb">തുടങ്ങാൻ നക്ഷത്രത്തിൽ തൊടൂ</p></div></section>
 
-<footer><p><a href="../">Rumman റുമ്മാൻ</a> · The Rushd Institute-ന്റെ കുട്ടികളുടെ website</p>
+<div class="ageband" id="age34"><span class="band">🌙 3–4 വയസ്സ്</span><p>വലിയ ചിത്രങ്ങൾ, വലിയ ബട്ടണുകൾ. തൊടൂ, നിറം കാണൂ, ചിരിക്കൂ.</p></div>
+<section id="tapmoon"><div class="game"><h2>🌙 ചന്ദ്രനെ പിടിക്കൂ</h2><p class="hint">ചന്ദ്രൻ പ്രത്യക്ഷപ്പെടുമ്പോൾ തൊടൂ. 8 എണ്ണം പിടിക്കൂ.</p><div class="arena"><button id="moonBtn" aria-label="ചന്ദ്രൻ">🌙</button></div><p class="feedback" id="moonFb">തുടങ്ങാൻ ചന്ദ്രനിൽ തൊടൂ</p></div></section>
+<section id="colourtap"><div class="game"><h2>🍎 നിറം തൊടൂ</h2><p class="hint">പറയുന്ന നിറത്തിലുള്ള മാതള വിത്തിൽ തൊടൂ.</p><p class="q" id="colQ"></p><div class="seedgrid" id="colSeeds"></div><p class="feedback" id="colFb"></p></div></section>
+<section id="animals"><div class="game"><h2>🐪 മൃഗം ഏതാണ്?</h2><p class="hint">ചിത്രം കണ്ട് മൃഗത്തിന്റെ പേര് തിരഞ്ഞെടുക്കൂ.</p><div class="big" id="aniBig">🐪</div><div class="opts" id="aniOpts"></div><p class="feedback" id="aniFb"></p></div></section>
+<div class="ageband" id="age56"><span class="band">✏️ 5–6 വയസ്സ്</span><p>അക്ഷരം വരയ്ക്കൂ, നക്ഷത്രങ്ങൾ എണ്ണൂ, ചെറിയ ദുആ പഠിക്കൂ.</p></div>
+<section id="trace"><div class="game"><h2>✏️ അക്ഷരം വരയ്ക്കൂ</h2><p class="hint">മങ്ങിയ അറബി അക്ഷരത്തിന് മുകളിൽ വിരൽ കൊണ്ട് വരയ്ക്കൂ.</p><div class="tracewrap"><div class="traceletter" id="traceLetter">ب</div><canvas id="traceCanvas" width="800" height="480"></canvas></div><p><button class="btn" onclick="nextTrace()">അടുത്ത അക്ഷരം ➡️</button> <button class="btn soft" onclick="clearTrace()">മായ്ക്കൂ 🧽</button></p><p class="feedback" id="traceFb"></p></div></section>
+<section id="countstars"><div class="game"><h2>⭐ നക്ഷത്രങ്ങൾ എണ്ണൂ</h2><p class="hint">എത്ര നക്ഷത്രങ്ങളുണ്ട്? എണ്ണി ശരിയായ സംഖ്യ തിരഞ്ഞെടുക്കൂ.</p><div class="starshow" id="countShow"></div><div class="opts" id="countOpts"></div><p class="feedback" id="countFb"></p></div></section>
+<section id="duaeat"><div class="game"><h2>🍽️ ഭക്ഷണ ദുആ</h2><p class="hint">ഭക്ഷണത്തിന് മുമ്പും ശേഷവുമുള്ള ദുആകൾ.</p><p class="q" id="eatQ"></p><div class="opts" id="eatOpts"></div><p class="feedback" id="eatFb"></p><button class="btn green" onclick="startQuiz('eat')">വീണ്ടും 🔁</button></div></section>
+<div class="ageband" id="age78"><span class="band">🕌 7–8 വയസ്സ്</span><p>നമസ്കാര ക്രമം, സൂറത്തുകൾ, പ്രവാചകന്മാർ.</p></div>
+<section id="prayerorder"><div class="game"><h2>🕌 നമസ്കാര ക്രമം</h2><p class="hint">അഞ്ച് നേര നമസ്കാരങ്ങൾ ദിവസത്തിലെ ക്രമത്തിൽ തൊടൂ.</p><div class="steps" id="prayerSteps"></div><p class="feedback" id="prayerFb"></p><button class="btn" onclick="startOrder('prayer')">വീണ്ടും 🔁</button></div></section>
+<section id="surmatch"><div class="game"><h2>🌙 സൂറത്ത് ചേർക്കൽ</h2><p class="hint">സൂറത്തിന്റെ പേരും അതിലെ വിഷയവും ചേർക്കൂ.</p><p class="q" id="surmatchQ"></p><div class="opts" id="surmatchOpts"></div><p class="feedback" id="surmatchFb"></p><button class="btn green" onclick="startQuiz('surmatch')">വീണ്ടും 🔁</button></div></section>
+<section id="promatch"><div class="game"><h2>📖 പ്രവാചകൻ ആരാണ്?</h2><p class="hint">സംഭവം കേട്ട് പ്രവാചകനെ കണ്ടെത്തൂ.</p><p class="q" id="promatchQ"></p><div class="opts" id="promatchOpts"></div><p class="feedback" id="promatchFb"></p><button class="btn green" onclick="startQuiz('promatch')">വീണ്ടും 🔁</button></div></section>
+<div class="ageband" id="age910"><span class="band">📚 9–10 വയസ്സ്</span><p>സീറത്ത്, ഫിഖ്ഹ്, അറബി വാക്കുകൾ.</p></div>
+<section id="seerahorder"><div class="game"><h2>📚 സീറത്ത് ക്രമം</h2><p class="hint">നബി ﷺയുടെ ജീവിതത്തിലെ സംഭവങ്ങൾ ക്രമത്തിൽ തൊടൂ.</p><div class="steps" id="seerahSteps"></div><p class="feedback" id="seerahFb"></p><button class="btn" onclick="startOrder('seerah')">വീണ്ടും 🔁</button></div></section>
+<section id="fiqhquiz"><div class="game"><h2>⚖️ ദൈനംദിന ഫിഖ്ഹ്</h2><p class="hint">എല്ലാ ദിവസവും വേണ്ട ഫിഖ്ഹ് ചോദ്യങ്ങൾ.</p><p class="q" id="fiqhQ"></p><div class="opts" id="fiqhOpts"></div><p class="feedback" id="fiqhFb"></p><button class="btn green" onclick="startQuiz('fiqh')">വീണ്ടും 🔁</button></div></section>
+<section id="arwords"><div class="game"><h2>🗣️ അറബി വാക്കുകൾ</h2><p class="hint">അറബി വാക്കിന്റെ അർത്ഥം തിരഞ്ഞെടുക്കൂ.</p><p class="q" id="arwordsQ"></p><div class="opts" id="arwordsOpts"></div><p class="feedback" id="arwordsFb"></p><button class="btn green" onclick="startQuiz('arwords')">വീണ്ടും 🔁</button></div></section>
+<div class="ageband" id="age1112"><span class="band">🏆 11–12 വയസ്സ്</span><p>അഖീദ, ഹദീസ്, കേരള ഇസ്‌ലാം, അറബി വ്യാകരണം.</p></div>
+<section id="aqeedaquiz"><div class="game"><h2>☝️ അഖീദ ചോദ്യങ്ങൾ</h2><p class="hint">വിശ്വാസത്തിന്റെ അടിസ്ഥാനങ്ങൾ.</p><p class="q" id="aqeedaQ"></p><div class="opts" id="aqeedaOpts"></div><p class="feedback" id="aqeedaFb"></p><button class="btn green" onclick="startQuiz('aqeeda')">വീണ്ടും 🔁</button></div></section>
+<section id="narratorquiz"><div class="game"><h2>📜 ഹദീസ് പകർന്നവർ</h2><p class="hint">ഹദീസ് സമാഹരിച്ചവരെയും പകർന്നവരെയും അറിയൂ.</p><p class="q" id="narratorQ"></p><div class="opts" id="narratorOpts"></div><p class="feedback" id="narratorFb"></p><button class="btn green" onclick="startQuiz('narrator')">വീണ്ടും 🔁</button></div></section>
+<section id="keralaquiz"><div class="game"><h2>🌴 കേരള ഇസ്‌ലാം</h2><p class="hint">കേരളത്തിലെ ഇസ്‌ലാമിന്റെ ചരിത്രം.</p><p class="q" id="keralaQ"></p><div class="opts" id="keralaOpts"></div><p class="feedback" id="keralaFb"></p><button class="btn green" onclick="startQuiz('kerala')">വീണ്ടും 🔁</button></div></section>
+<section id="grammarquiz"><div class="game"><h2>✒️ അറബി വ്യാകരണം</h2><p class="hint">അറബി ഭാഷയുടെ അടിസ്ഥാന നിയമങ്ങൾ.</p><p class="q" id="grammarQ"></p><div class="opts" id="grammarOpts"></div><p class="feedback" id="grammarFb"></p><button class="btn green" onclick="startQuiz('grammar')">വീണ്ടും 🔁</button></div></section>
+
+
+<div class="ageband" id="highgraphics"><span class="band">✨ High Graphics കളികൾ</span><p>Canvas graphics, നിറങ്ങൾ, particles, വലിയ graphics കളികൾ. തൊട്ടും mouse കൊണ്ടും കളിക്കാം.</p></div>
+
+<section id="seedcatcher" class="hg"><div class="game"><h2>🍎 വിത്ത് പിടിക്കൂ</h2><p class="hint">മാതള കൊട്ട നീക്കി വീഴുന്ന ruby വിത്തുകൾ പിടിക്കൂ. കല്ലുകൾ ഒഴിവാക്കൂ. 60 സെക്കൻഡ്.</p>
+<div class="hud"><span id="scScore">പോയിന്റ് 0</span><span id="scTime">⏱️ 60</span><span id="scLevel">Level 1</span></div>
+<canvas id="scCanvas" width="800" height="520"></canvas>
+<p><button class="btn gold" onclick="startSeedCatcher()">തുടങ്ങൂ ▶️</button></p><p class="feedback" id="scFb"></p></div></section>
+
+<section id="moonrocket" class="hg"><div class="game"><h2>🌙 ചന്ദ്ര റോക്കറ്റ്</h2><p class="hint">തൊടുമ്പോൾ റോക്കറ്റ് മുകളിലേക്ക്. നക്ഷത്ര കവാടങ്ങളിലൂടെ പറക്കൂ, നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ.</p>
+<div class="hud"><span id="mrScore">നക്ഷത്രം 0</span><span id="mrGate">കവാടം 0</span></div>
+<canvas id="mrCanvas" width="800" height="520"></canvas>
+<p><button class="btn gold" onclick="startMoonRocket()">തുടങ്ങൂ ▶️</button></p><p class="feedback" id="mrFb"></p></div></section>
+
+<section id="letterrain" class="hg"><div class="game"><h2>🔤 അക്ഷര മഴ</h2><p class="hint">മുകളിൽ കാണിക്കുന്ന അറബി അക്ഷരം വീഴുമ്പോൾ അതിൽ തൊടൂ.</p>
+<div class="hud"><span id="lrTarget">ലക്ഷ്യം: ب</span><span id="lrScore">പോയിന്റ് 0</span><span id="lrLives">❤️❤️❤️</span></div>
+<canvas id="lrCanvas" width="800" height="520"></canvas>
+<p><button class="btn gold" onclick="startLetterRain()">തുടങ്ങൂ ▶️</button></p><p class="feedback" id="lrFb"></p></div></section>
+
+<section id="pearldive" class="hg"><div class="game"><h2>🦪 മുത്ത് മുങ്ങൽ</h2><p class="hint">മുങ്ങൽക്കാരനെ നീക്കി മുത്തുകൾ ശേഖരിക്കൂ. ജെല്ലിഫിഷിനെ ഒഴിവാക്കൂ.</p>
+<div class="hud"><span id="pdScore">മുത്ത് 0</span><span id="pdLives">❤️❤️❤️</span></div>
+<canvas id="pdCanvas" width="800" height="520"></canvas>
+<p><button class="btn gold" onclick="startPearlDive()">തുടങ്ങൂ ▶️</button></p><p class="feedback" id="pdFb"></p></div></section>
+
+<section id="mosquebuilder" class="hg"><div class="game"><h2>🕌 പള്ളി പണിയൂ</h2><p class="hint">ഭാഗങ്ങൾ ക്രമത്തിൽ തൊടൂ: അടിത്തറ, ചുവരുകൾ, മിനാരങ്ങൾ, ഗോപുരം, ചന്ദ്രൻ.</p>
+<canvas id="mbCanvas" width="800" height="520"></canvas>
+<div class="opts" id="mbOpts"></div><p class="feedback" id="mbFb"></p>
+<button class="btn" onclick="startMosqueBuilder()">വീണ്ടും 🔁</button></div></section>
+
+<section id="mazemasjid" class="hg"><div class="game"><h2>🧭 പള്ളിയിലേക്ക് വഴി</h2><p class="hint">അമ്പടയാള ബട്ടണുകൾ കൊണ്ട് കുട്ടിയെ പള്ളിയിലേക്ക് നയിക്കൂ. നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ.</p>
+<div class="hud"><span id="mzScore">നക്ഷത്രം 0/5</span></div>
+<canvas id="mzCanvas" width="800" height="560"></canvas>
+<div class="arrows"><span class="sp"></span><button onclick="moveMaze(0,-1)" aria-label="മുകളിലേക്ക്">⬆️</button><span class="sp"></span>
+<button onclick="moveMaze(-1,0)" aria-label="ഇടത്തേക്ക്">⬅️</button><button onclick="moveMaze(0,1)" aria-label="താഴേക്ക്">⬇️</button><button onclick="moveMaze(1,0)" aria-label="വലത്തേക്ക്">➡️</button></div>
+<p class="feedback" id="mzFb"></p><button class="btn" onclick="startMaze()">വീണ്ടും 🔁</button></div></section>
+
+<footer><p><a href="../">Rumman റുമ്മാൻ</a> · കുട്ടികൾക്കുള്ള website</p>
 <p>Manara · Sidra · Rumman · Uturn</p></footer>
 
 <script>
@@ -227,7 +312,79 @@ sur:{q:'surQ',o:'surOpts',f:'surFb',items:[
 ['ഖുർആനിന്റെ ഹൃദയം എന്ന് വിളിക്കുന്ന സൂറത്ത്?','യാസീൻ','അൽ മുൽക്','അർറഹ്മാൻ'],
 ['ആനയുടെ കഥ പറയുന്ന സൂറത്ത് ഏതാണ്?','അൽ ഫീൽ','അൽ ഖുറൈശ്','അൽ മാഊൻ'],
 ['മൂന്ന് ആയത്തുകൾ മാത്രമുള്ള ചെറിയ സൂറത്ത്?','അൽ കൗസർ','അൽ അസ്വർ','അന്നസ്വർ'],
-['അല്ലാഹു ഒരാളാണ് എന്ന് പറയുന്ന സൂറത്ത്?','അൽ ഇഖ്ലാസ്','അൽ ഫാതിഹ','അൽ കാഫിറൂൻ']]}
+['അല്ലാഹു ഒരാളാണ് എന്ന് പറയുന്ന സൂറത്ത്?','അൽ ഇഖ്ലാസ്','അൽ ഫാതിഹ','അൽ കാഫിറൂൻ']]},
+eat:{q:'eatQ',o:'eatOpts',f:'eatFb',items:[
+['ഭക്ഷണം തുടങ്ങുമ്പോൾ ആദ്യം പറയുന്നത്?','ബിസ്മില്ലാഹ്','അൽഹംദുലില്ലാഹ്','മാശാ അല്ലാഹ്'],
+['ഭക്ഷണം കഴിഞ്ഞാൽ പറയുന്നത്?','അൽഹംദുലില്ലാഹ്','ബിസ്മില്ലാഹ്','സുബ്ഹാനല്ലാഹ്'],
+['ഏത് കൈ കൊണ്ട് ഭക്ഷണം കഴിക്കണം?','വലതു കൈ','ഇടതു കൈ','ഏതായാലും'],
+['ഭക്ഷണത്തിന് മുമ്പ് എന്ത് ചെയ്യണം?','കൈ കഴുകുക','ഓടുക','ഉറങ്ങുക'],
+['വെള്ളം കുടിക്കുമ്പോൾ എങ്ങനെ?','ഇരുന്ന്, പതുക്കെ','നിന്ന്, വേഗത്തിൽ','ഓടിക്കൊണ്ട്'],
+['ഭക്ഷണം പാഴാക്കാമോ?','പാടില്ല, നന്ദി കാണിക്കണം','പാഴാക്കാം','കുഴപ്പമില്ല']]},
+surmatch:{q:'surmatchQ',o:'surmatchOpts',f:'surmatchFb',items:[
+['ആനയുടെ കഥയുള്ള സൂറത്ത്?','അൽ ഫീൽ','അൽ കൗസർ','അന്നാസ്'],
+['അല്ലാഹു ഒരാളാണ് എന്ന സൂറത്ത്?','അൽ ഇഖ്ലാസ്','അൽ ഫീൽ','അൽ അസ്വർ'],
+['ഖുർആനിന്റെ തുടക്കത്തിലെ സൂറത്ത്?','അൽ ഫാതിഹ','അൽ ബഖറ','യാസീൻ'],
+['ഗുഹയിലെ യുവാക്കളുടെ കഥയുള്ള സൂറത്ത്?','അൽ കഹ്ഫ്','അൽ മുൽക്','അർറഹ്മാൻ'],
+['പശുവിന്റെ പേരുള്ള വലിയ സൂറത്ത്?','അൽ ബഖറ','അന്നഹ്ൽ','അൽ അൻകബൂത്ത്'],
+['തേനീച്ചയുടെ പേരുള്ള സൂറത്ത്?','അന്നഹ്ൽ','അന്നംല്','അൽ ഫീൽ']]},
+promatch:{q:'promatchQ',o:'promatchOpts',f:'promatchFb',items:[
+['കപ്പൽ ഉണ്ടാക്കിയ പ്രവാചകൻ?','നൂഹ് നബി (അ)','യൂസുഫ് നബി (അ)','മൂസാ നബി (അ)'],
+['കഅ്ബ പണിത പ്രവാചകൻ?','ഇബ്റാഹീം നബി (അ)','നൂഹ് നബി (അ)','ലൂത്ത് നബി (അ)'],
+['കടൽ പിളർന്നത് ഏത് പ്രവാചകന്റെ കാലത്ത്?','മൂസാ നബി (അ)','ദാവൂദ് നബി (അ)','അയ്യൂബ് നബി (അ)'],
+['സ്വപ്ന അർത്ഥം അറിഞ്ഞ പ്രവാചകൻ?','യൂസുഫ് നബി (അ)','ഇസ്ഹാഖ് നബി (അ)','ഹൂദ് നബി (അ)'],
+['മത്സ്യം വിഴുങ്ങിയ പ്രവാചകൻ?','യൂനുസ് നബി (അ)','സകരിയ്യ നബി (അ)','സ്വാലിഹ് നബി (അ)'],
+['അവസാന പ്രവാചകൻ?','മുഹമ്മദ് നബി ﷺ','ഈസാ നബി (അ)','മൂസാ നബി (അ)']]},
+fiqh:{q:'fiqhQ',o:'fiqhOpts',f:'fiqhFb',items:[
+['ഒരു ദിവസം നിർബന്ധ നമസ്കാരങ്ങൾ എത്ര?','അഞ്ച്','മൂന്ന്','ഏഴ്'],
+['നമസ്കാരത്തിന് മുമ്പ് വേണ്ട ശുദ്ധി?','വുദൂ','കുളി മാത്രം','ഒന്നും വേണ്ട'],
+['റമദാനിൽ നിർബന്ധമായത്?','നോമ്പ്','ഹജ്ജ്','ഉംറ'],
+['സകാത്ത് ആർക്കാണ് കൊടുക്കേണ്ടത്?','പാവപ്പെട്ടവർക്ക്','സമ്പന്നർക്ക്','ആർക്കും വേണ്ട'],
+['വെള്ളിയാഴ്ചയിലെ പ്രത്യേക നമസ്കാരം?','ജുമുഅ','തറാവീഹ്','വിത്ർ'],
+['നോമ്പ് തുറക്കുന്ന സമയം?','മഗ്‌രിബ് ബാങ്ക് സമയം','ഫജ്റ് സമയം','ളുഹ്ർ സമയം'],
+['ഹജ്ജ് ചെയ്യുന്ന നഗരം?','മക്ക','മദീന','ജറുസലേം'],
+['ഖിബ്ല ഏത് ദിശയിലേക്കാണ്?','കഅ്ബയിലേക്ക്','കിഴക്കോട്ട് മാത്രം','പടിഞ്ഞാറോട്ട് മാത്രം']]},
+arwords:{q:'arwordsQ',o:'arwordsOpts',f:'arwordsFb',items:[
+['كتاب എന്നാൽ?','പുസ്തകം','വീട്','വെള്ളം'],
+['ماء എന്നാൽ?','വെള്ളം','തീ','കാറ്റ്'],
+['باب എന്നാൽ?','വാതിൽ','ജനൽ','മേശ'],
+['شمس എന്നാൽ?','സൂര്യൻ','ചന്ദ്രൻ','നക്ഷത്രം'],
+['قمر എന്നാൽ?','ചന്ദ്രൻ','സൂര്യൻ','മേഘം'],
+['بيت എന്നാൽ?','വീട്','പള്ളി','സ്കൂൾ'],
+['مسجد എന്നാൽ?','പള്ളി','വീട്','കട'],
+['سلام എന്നാൽ?','സമാധാനം','യുദ്ധം','ദേഷ്യം']]},
+aqeeda:{q:'aqeedaQ',o:'aqeedaOpts',f:'aqeedaFb',items:[
+['തൗഹീദ് എന്നാൽ?','അല്ലാഹുവിനെ ഏകനായി ആരാധിക്കുക','ധാരാളം പഠിക്കുക','നല്ല സ്വഭാവം'],
+['ആരാധന ആർക്ക് മാത്രം?','അല്ലാഹുവിന് മാത്രം','മഹാന്മാർക്ക്','ആർക്കും'],
+['ഇസ്‌ലാമിന്റെ ആദ്യ സ്തംഭം?','ശഹാദത്ത്','നമസ്കാരം','സകാത്ത്'],
+['ഇസ്‌ലാമിന്റെ സ്തംഭങ്ങൾ എത്ര?','അഞ്ച്','ആറ്','നാല്'],
+['ഈമാന്റെ കാര്യങ്ങൾ എത്ര?','ആറ്','അഞ്ച്','ഏഴ്'],
+['അവസാന പ്രവാചകൻ ആരാണ്?','മുഹമ്മദ് നബി ﷺ','ഈസാ നബി (അ)','മൂസാ നബി (അ)'],
+['ഖുർആൻ ആരുടെ വചനമാണ്?','അല്ലാഹുവിന്റെ','മനുഷ്യന്റെ','കവിയുടെ'],
+['മലക്കുകൾ ആരാണ്?','അല്ലാഹുവിന്റെ സൃഷ്ടികൾ, അവനെ അനുസരിക്കുന്നവർ','മനുഷ്യർ','ജിന്നുകൾ']]},
+narrator:{q:'narratorQ',o:'narratorOpts',f:'narratorFb',items:[
+['സ്വഹീഹുൽ ബുഖാരി സമാഹരിച്ചത്?','ഇമാം ബുഖാരി','ഇമാം മുസ്‌ലിം','ഇമാം മാലിക്'],
+['സ്വഹീഹ് മുസ്‌ലിം സമാഹരിച്ചത്?','ഇമാം മുസ്‌ലിം','ഇമാം ബുഖാരി','ഇമാം തിർമിദി'],
+['ഏറ്റവും കൂടുതൽ ഹദീസ് പകർന്ന സ്വഹാബി?','അബൂ ഹുറൈറ (റ)','അബൂ ബക്ർ (റ)','ഉമർ (റ)'],
+['മുവത്വ സമാഹരിച്ച ഇമാം?','ഇമാം മാലിക്','ഇമാം ശാഫിഈ','ഇമാം അഹ്മദ്'],
+['ഹദീസ് എന്നാൽ?','നബി ﷺയുടെ വാക്കും പ്രവൃത്തിയും','കഥകൾ മാത്രം','കവിത'],
+['റിയാളുസ്സ്വാലിഹീൻ എഴുതിയത്?','ഇമാം നവവി','ഇമാം ബുഖാരി','ഇമാം മാലിക്']]},
+kerala:{q:'keralaQ',o:'keralaOpts',f:'keralaFb',items:[
+['കേരളത്തിൽ ഇസ്‌ലാം എത്തിച്ചതായി പറയുന്ന സ്വഹാബി?','മാലിക് ബിൻ ദീനാർ (റ)','അബൂ ഹുറൈറ (റ)','ബിലാൽ (റ)'],
+['കേരളത്തിലെ ആദ്യ പള്ളികളിൽ ഒന്ന് എവിടെയാണ്?','കൊടുങ്ങല്ലൂർ','കോഴിക്കോട്','തിരുവനന്തപുരം'],
+['അറബി മലയാളം എന്നാൽ?','അറബി ലിപിയിൽ എഴുതിയ മലയാളം','അറബി ഭാഷ മാത്രം','ഇംഗ്ലീഷ്'],
+['മാപ്പിളമാർ എന്ന് വിളിക്കുന്നത്?','കേരള മുസ്‌ലിംകളെ','വ്യാപാരികളെ മാത്രം','കർഷകരെ'],
+['കേരളത്തിൽ ഇസ്‌ലാം വന്ന പ്രധാന വഴി?','അറബ് വ്യാപാരികൾ വഴി','യുദ്ധം വഴി','കുടിയേറ്റം മാത്രം'],
+['ചേരമാൻ പെരുമാൾ കഥ ഏത് നാട്ടുമായി ബന്ധപ്പെട്ടത്?','കേരളം','തമിഴ്നാട്','കർണാടക']]},
+grammar:{q:'grammarQ',o:'grammarOpts',f:'grammarFb',items:[
+['اسم എന്നാൽ?','നാമം','ക്രിയ','അക്ഷരം'],
+['فعل എന്നാൽ?','ക്രിയ','നാമം','വിശേഷണം'],
+['حرف എന്നാൽ?','അവ്യയം, അക്ഷരം','നാമം','ക്രിയ'],
+['كتابٌ എന്ന വാക്ക് ഏത് തരം?','നാമം','ക്രിയ','അവ്യയം'],
+['كتب എന്നാൽ?','അവൻ എഴുതി','പുസ്തകം','വാതിൽ'],
+['الشمس എന്നതിലെ ال എന്താണ്?','നിശ്ചയാർത്ഥം കാണിക്കുന്നത്','ക്രിയ','സർവ്വനാമം'],
+['هو എന്നാൽ?','അവൻ','അവൾ','ഞാൻ'],
+['هي എന്നാൽ?','അവൾ','അവൻ','നീ']]}
+
 };
 var quizState={};
 function startQuiz(key){quizState[key]={i:0,score:0};showQuiz(key)}
@@ -240,7 +397,7 @@ var item=z.items[st.i];
 document.getElementById(z.q).textContent=(st.i+1)+'. '+item[0];
 document.getElementById(z.f).textContent='';
 quizOpts(document.getElementById(z.o),item.slice(1),item[1],document.getElementById(z.f),function(){st.i++;st.score++;showQuiz(key)})}
-startQuiz('pro');startQuiz('sur');
+startQuiz('pro');startQuiz('sur');startQuiz('eat');startQuiz('surmatch');startQuiz('promatch');startQuiz('fiqh');startQuiz('arwords');startQuiz('aqeeda');startQuiz('narrator');startQuiz('kerala');startQuiz('grammar');
 
 /* Manners */
 var MANNERS=[['ഉമ്മയെ സഹായിക്കുക',true],['സത്യം പറയുക',true],['സുഹൃത്തിനെ തള്ളുക',false],
@@ -267,4 +424,301 @@ document.getElementById('starFb').textContent='പിടിച്ചു! ⭐ '+s
 if(starCount>=10){document.getElementById('starFb').textContent='ജയിച്ചു! 🎉 10 നക്ഷത്രങ്ങളും പിടിച്ചു.';addStar(3);starCount=0}
 moveStar()};
 moveStar();
+
+/* Age band games */
+function orderGame(stepsId,fbId,items,label){
+ var at=0,box=document.getElementById(stepsId);box.innerHTML='';
+ document.getElementById(fbId).textContent='ആദ്യം ഏതാണ്?';
+ shuffle(items).forEach(function(s){var b=document.createElement('button');b.className='step';b.textContent=s;
+ b.onclick=function(){if(s===items[at]){b.classList.add('done');b.disabled=true;at++;
+ document.getElementById(fbId).textContent='കൊള്ളാം! '+at+' / '+items.length+' ⭐';
+ if(at===items.length){document.getElementById(fbId).textContent='ജയിച്ചു! 🎉 '+label+' ക്രമം ശരിയാണ്.';addStar(3)}}
+ else{document.getElementById(fbId).textContent='അത് പിന്നീടാണ്. വീണ്ടും ശ്രമിക്കൂ 💪'}};box.appendChild(b)})}
+var ORDERS={
+ prayer:['ഫജ്റ്','ളുഹ്ർ','അസ്വർ','മഗ്‌രിബ്','ഇശാ'],
+ seerah:['നബി ﷺ മക്കയിൽ ജനിച്ചു','ഹിറാ ഗുഹയിൽ ആദ്യ വഹ്യ്','മക്കയിൽ ദഅ്‌വത്ത്','മദീനയിലേക്ക് ഹിജ്റ','ബദ്റ് യുദ്ധം','ഹുദൈബിയ്യ സന്ധി','മക്കാ വിജയം','വിടവാങ്ങൽ ഹജ്ജ്']};
+function startOrder(key){
+ if(key==='prayer')orderGame('prayerSteps','prayerFb',ORDERS.prayer,'നമസ്കാര');
+ if(key==='seerah')orderGame('seerahSteps','seerahFb',ORDERS.seerah,'സീറത്ത്')}
+startOrder('prayer');startOrder('seerah');
+
+/* 3-4 tap the moon */
+var moonCount=0,moonBtn=document.getElementById('moonBtn');
+function moveMoon(){var arena=moonBtn.parentElement;
+moonBtn.style.left=(Math.random()*Math.max(10,arena.clientWidth-130))+'px';
+moonBtn.style.top=(Math.random()*Math.max(10,arena.clientHeight-130))+'px'}
+moonBtn.onclick=function(){moonCount++;
+document.getElementById('moonFb').textContent='പിടിച്ചു! 🌙 '+moonCount+' / 8';
+if(moonCount>=8){document.getElementById('moonFb').textContent='ജയിച്ചു! 🎉 8 ചന്ദ്രന്മാരെയും പിടിച്ചു.';addStar(3);moonCount=0}
+moveMoon()};
+moveMoon();
+
+/* 3-4 colour tap */
+var SEEDCOLOURS=[['ചുവപ്പ്','#c9184a'],['പച്ച','#0b5a43'],['മഞ്ഞ','#e9b44c'],['നീല','#4361ee']];
+function nextColour(){var pick=SEEDCOLOURS[Math.floor(Math.random()*SEEDCOLOURS.length)];
+document.getElementById('colQ').textContent=pick[0]+' വിത്തിൽ തൊടൂ 🍎';
+var box=document.getElementById('colSeeds');box.innerHTML='';
+shuffle(SEEDCOLOURS).forEach(function(c){var b=document.createElement('button');b.className='bigseed';
+b.style.background='radial-gradient(circle at 32% 24%,#ffffff88,'+c[1]+' 55%)';b.setAttribute('aria-label',c[0]);
+b.onclick=function(){if(c[0]===pick[0]){document.getElementById('colFb').textContent='ശരിയാണ്! ⭐';addStar(1);setTimeout(nextColour,900)}
+else{document.getElementById('colFb').textContent='അത് '+c[0]+' ആണ്. '+pick[0]+' തൊടൂ 💪'}};box.appendChild(b)})}
+nextColour();
+
+/* 3-4 animals */
+var ANIMALS=[['🐪','ഒട്ടകം'],['🐑','ആട്'],['🐴','കുതിര'],['🐦','പക്ഷി'],['🐟','മത്സ്യം'],['🐝','തേനീച്ച'],['🦁','സിംഹം'],['🐘','ആന']];
+function nextAnimal(){var pick=ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
+document.getElementById('aniBig').textContent=pick[0];
+var others=shuffle(ANIMALS.filter(function(x){return x[1]!==pick[1]})).slice(0,3).map(function(x){return x[1]});
+quizOpts(document.getElementById('aniOpts'),others.concat([pick[1]]),pick[1],document.getElementById('aniFb'),nextAnimal)}
+nextAnimal();
+
+/* 5-6 tracing */
+var traceCanvas=document.getElementById('traceCanvas'),tctx=traceCanvas.getContext('2d'),tracing=false,traceAt=0;
+var TRACE=['ا','ب','ت','ج','د','ر','س','م','ن','و'];
+function clearTrace(){tctx.clearRect(0,0,800,480)}
+function nextTrace(){traceAt=(traceAt+1)%TRACE.length;
+document.getElementById('traceLetter').textContent=TRACE[traceAt];clearTrace();
+document.getElementById('traceFb').textContent='അക്ഷരം വരച്ചു കഴിഞ്ഞാൽ അടുത്തത് തൊടൂ ⭐'}
+function tpos(e){var r=traceCanvas.getBoundingClientRect();var t=e.touches?e.touches[0]:e;
+return[(t.clientX-r.left)*800/r.width,(t.clientY-r.top)*480/r.height]}
+traceCanvas.addEventListener('pointerdown',function(e){tracing=true;var p=tpos(e);
+tctx.fillStyle='#0b5a43';tctx.beginPath();tctx.arc(p[0],p[1],15,0,7);tctx.fill();e.preventDefault()});
+traceCanvas.addEventListener('pointermove',function(e){if(!tracing)return;var p=tpos(e);
+tctx.fillStyle='#0b5a43';tctx.beginPath();tctx.arc(p[0],p[1],15,0,7);tctx.fill();e.preventDefault()});
+window.addEventListener('pointerup',function(){if(tracing){tracing=false;addStar(1)}});
+
+/* 5-6 count stars */
+function nextCount(){var n=1+Math.floor(Math.random()*10),txt='';
+for(var i=0;i<n;i++)txt+='⭐';
+document.getElementById('countShow').textContent=txt;
+var opts=[n];while(opts.length<4){var r=1+Math.floor(Math.random()*10);if(opts.indexOf(r)<0)opts.push(r)}
+quizOpts(document.getElementById('countOpts'),opts.map(String),String(n),document.getElementById('countFb'),nextCount)}
+nextCount();
+
+/* ===== High Graphics canvas games ===== */
+var hgVisible=true;
+document.addEventListener('visibilitychange',function(){hgVisible=!document.hidden});
+function hgCtx(id){var c=document.getElementById(id);return[c,c.getContext('2d')]}
+function hgPos(c,e){var r=c.getBoundingClientRect();var t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*c.width/r.width,y:(t.clientY-r.top)*c.height/r.height}}
+function hgStar(x,px,py,r,rot){x.save();x.translate(px,py);x.rotate(rot||0);x.beginPath();for(var i=0;i<10;i++){var a=i*Math.PI/5-Math.PI/2,rr=i%2?r*0.45:r;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();x.restore()}
+function hgParticles(list,x){for(var i=list.length-1;i>=0;i--){var p=list[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;p.life--;x.globalAlpha=Math.max(p.life/40,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();if(p.life<=0)list.splice(i,1)}x.globalAlpha=1}
+function hgBurst(list,px,py,col){for(var i=0;i<22;i++)list.push({x:px,y:py,vx:(Math.random()-0.5)*7,vy:-Math.random()*5,r:2+Math.random()*4,life:40,col:col})}
+function hgSky(x,W,H,c1,c2){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,W,H);
+for(var i=0;i<70;i++){x.globalAlpha=0.35+((i*37)%60)/100;x.fillStyle='#fff';x.beginPath();x.arc((i*113)%W,(i*67)%H,1.6,0,7);x.fill()}x.globalAlpha=1}
+
+/* Seed Catcher */
+var sc={on:false};
+function startSeedCatcher(){var a=hgCtx('scCanvas'),c=a[0],x=a[1];sc={on:true,bx:400,items:[],parts:[],score:0,time:60,level:1,last:performance.now(),spawn:0};
+document.getElementById('scFb').textContent='വിത്തുകൾ പിടിക്കൂ 🍎';
+function move(e){sc.bx=hgPos(c,e).x}
+c.onmousemove=move;c.ontouchmove=function(e){e.preventDefault();move(e)};
+function frame(now){if(!sc.on)return;var dt=Math.min((now-sc.last)/1000,0.05);sc.last=now;
+if(hgVisible){sc.time-=dt;sc.level=1+Math.floor((60-sc.time)/15);sc.spawn-=dt;
+if(sc.spawn<=0){sc.spawn=Math.max(0.85-sc.level*0.12,0.35);sc.items.push({x:40+Math.random()*720,y:-30,v:150+sc.level*45+Math.random()*70,stone:Math.random()<0.22,r:22})}
+hgSky(x,800,520,'#2b0a3d','#7a0c2e');
+x.fillStyle='rgba(255,246,227,.14)';x.beginPath();x.ellipse(400,560,520,120,0,0,7);x.fill();
+for(var i=sc.items.length-1;i>=0;i--){var it=sc.items[i];it.y+=it.v*dt;
+if(it.stone){x.fillStyle='#6c757d';x.beginPath();x.arc(it.x,it.y,it.r,0,7);x.fill();x.fillStyle='#adb5bd';x.beginPath();x.arc(it.x-7,it.y-7,8,0,7);x.fill()}
+else{var g=x.createRadialGradient(it.x-8,it.y-10,3,it.x,it.y,it.r);g.addColorStop(0,'#ffb3c6');g.addColorStop(.5,'#e5386b');g.addColorStop(1,'#a4133c');x.fillStyle=g;x.shadowColor='#ff8fab';x.shadowBlur=18;
+x.beginPath();x.ellipse(it.x,it.y,it.r*0.82,it.r,0.4,0,7);x.fill();x.shadowBlur=0;x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.arc(it.x-8,it.y-10,5,0,7);x.fill()}
+if(it.y>455&&it.y<500&&Math.abs(it.x-sc.bx)<78){if(it.stone){sc.score=Math.max(0,sc.score-5);hgBurst(sc.parts,it.x,it.y,'#adb5bd')}else{sc.score+=10;hgBurst(sc.parts,it.x,it.y,'#ffd166')}sc.items.splice(i,1)}
+else if(it.y>545)sc.items.splice(i,1)}
+hgParticles(sc.parts,x);
+var bg=x.createLinearGradient(sc.bx-80,450,sc.bx+80,520);bg.addColorStop(0,'#e5386b');bg.addColorStop(1,'#7a0c2e');x.fillStyle=bg;
+x.beginPath();x.moveTo(sc.bx-82,452);x.quadraticCurveTo(sc.bx,545,sc.bx+82,452);x.quadraticCurveTo(sc.bx,478,sc.bx-82,452);x.fill();
+x.strokeStyle='#ffd166';x.lineWidth=6;x.beginPath();x.ellipse(sc.bx,452,82,17,0,0,7);x.stroke();
+x.font='42px serif';x.textAlign='center';x.fillText('🍎',sc.bx,505);
+document.getElementById('scScore').textContent='പോയിന്റ് '+sc.score;
+document.getElementById('scTime').textContent='⏱️ '+Math.max(Math.ceil(sc.time),0);
+document.getElementById('scLevel').textContent='Level '+sc.level;
+if(sc.time<=0){sc.on=false;var st=sc.score>=150?5:sc.score>=100?4:sc.score>=60?3:2;addStar(st);
+document.getElementById('scFb').textContent='🎉 സമയം കഴിഞ്ഞു! പോയിന്റ് '+sc.score+'. '+st+' നക്ഷത്രം കിട്ടി ⭐';return}}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)}
+
+/* Moon Rocket */
+var mr={on:false};
+function startMoonRocket(){var a=hgCtx('mrCanvas'),c=a[0],x=a[1];
+mr={on:true,y:260,vy:0,gates:[],stars:[],parts:[],score:0,passed:0,spawn:0,last:performance.now(),t:0};
+document.getElementById('mrFb').textContent='തൊടൂ, പറക്കൂ 🌙';
+function flap(){mr.vy=-330}
+c.onmousedown=flap;c.ontouchstart=function(e){e.preventDefault();flap()};
+document.onkeydown=function(e){if(e.code==='Space'&&mr.on){e.preventDefault();flap()}};
+function frame(now){if(!mr.on)return;var dt=Math.min((now-mr.last)/1000,0.05);mr.last=now;
+if(hgVisible){mr.t+=dt;mr.vy+=760*dt;mr.y+=mr.vy*dt;mr.spawn-=dt;
+if(mr.spawn<=0){mr.spawn=2.1;var gy=110+Math.random()*300;mr.gates.push({x:840,gy:gy,hit:false});
+mr.stars.push({x:840,y:gy,taken:false})}
+hgSky(x,800,520,'#0b1030','#1d2b53');
+x.fillStyle='rgba(214,190,143,.16)';for(var m=0;m<5;m++){x.beginPath();x.ellipse(((m*260-mr.t*28)%1050)-120,500,190,58,0,0,7);x.fill()}
+for(var i=mr.gates.length-1;i>=0;i--){var gt=mr.gates[i];gt.x-=185*dt;
+x.fillStyle='#0b5a43';x.shadowColor='#2ecc71';x.shadowBlur=14;
+x.fillRect(gt.x,0,34,gt.gy-92);x.fillRect(gt.x,gt.gy+92,34,520);
+x.fillStyle='#e9b44c';x.fillRect(gt.x-5,gt.gy-104,44,14);x.fillRect(gt.x-5,gt.gy+90,44,14);x.shadowBlur=0;
+if(!gt.hit&&gt.x<150){gt.hit=true;mr.passed++;
+if(mr.y<gt.gy-92||mr.y>gt.gy+92){mr.on=false;addStar(Math.max(1,Math.min(mr.score,5)));
+document.getElementById('mrFb').textContent='💫 കവാടത്തിൽ തട്ടി! നക്ഷത്രം '+mr.score+', കവാടം '+mr.passed+'. വീണ്ടും ശ്രമിക്കൂ.';return}}
+if(gt.x<-60)mr.gates.splice(i,1)}
+for(var j=mr.stars.length-1;j>=0;j--){var st=mr.stars[j];st.x-=185*dt;
+x.fillStyle='#ffd166';x.shadowColor='#ffd166';x.shadowBlur=22;hgStar(x,st.x,st.y,24,mr.t*2);x.fill();x.shadowBlur=0;
+if(Math.abs(st.x-150)<44&&Math.abs(st.y-mr.y)<48){mr.score++;hgBurst(mr.parts,st.x,st.y,'#ffd166');mr.stars.splice(j,1)}
+else if(st.x<-50)mr.stars.splice(j,1)}
+hgParticles(mr.parts,x);
+x.save();x.translate(150,mr.y);x.rotate(Math.max(-0.45,Math.min(mr.vy/700,0.8)));
+var rg=x.createLinearGradient(-40,0,55,0);rg.addColorStop(0,'#c9184a');rg.addColorStop(1,'#ffd166');x.fillStyle=rg;
+x.beginPath();x.ellipse(0,0,52,25,0,0,7);x.fill();
+x.fillStyle='#fff';x.beginPath();x.arc(16,-5,14,0,7);x.fill();x.fillStyle='#1d2b53';x.beginPath();x.arc(20,-5,8,0,7);x.fill();
+x.fillStyle='#0b5a43';x.beginPath();x.moveTo(-28,10);x.lineTo(-58,36);x.lineTo(-14,24);x.fill();
+x.font='34px serif';x.textAlign='center';x.fillText('🌙',-4,-30);
+x.fillStyle='rgba(255,150,40,.9)';x.beginPath();x.moveTo(-52,0);x.lineTo(-86-Math.random()*26,8);x.lineTo(-52,15);x.fill();
+x.restore();
+if(mr.y<28||mr.y>500){mr.on=false;addStar(Math.max(1,Math.min(mr.score,5)));
+document.getElementById('mrFb').textContent='🌙 പറക്കൽ കഴിഞ്ഞു! നക്ഷത്രം '+mr.score+'. വീണ്ടും കളിക്കൂ.';return}
+document.getElementById('mrScore').textContent='നക്ഷത്രം '+mr.score;
+document.getElementById('mrGate').textContent='കവാടം '+mr.passed}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)}
+
+/* Letter Rain */
+var lr={on:false};
+function startLetterRain(){var a=hgCtx('lrCanvas'),c=a[0],x=a[1];
+var pool='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+lr={on:true,items:[],parts:[],score:0,lives:3,target:pool[Math.floor(Math.random()*pool.length)],spawn:0,last:performance.now()};
+document.getElementById('lrFb').textContent='ലക്ഷ്യ അക്ഷരത്തിൽ തൊടൂ 🔤';
+function tap(e){var p=hgPos(c,e);for(var i=lr.items.length-1;i>=0;i--){var it=lr.items[i];
+if(Math.hypot(p.x-it.x,p.y-it.y)<52){if(it.ch===lr.target){lr.score+=10;hgBurst(lr.parts,it.x,it.y,'#ffd166');
+lr.target=pool[Math.floor(Math.random()*pool.length)]}else{lr.lives--;hgBurst(lr.parts,it.x,it.y,'#e5386b')}
+lr.items.splice(i,1);break}}}
+c.onmousedown=tap;c.ontouchstart=function(e){e.preventDefault();tap(e)};
+function frame(now){if(!lr.on)return;var dt=Math.min((now-lr.last)/1000,0.05);lr.last=now;
+if(hgVisible){lr.spawn-=dt;
+if(lr.spawn<=0){lr.spawn=0.95;var ch=Math.random()<0.42?lr.target:pool[Math.floor(Math.random()*pool.length)];
+lr.items.push({x:60+Math.random()*680,y:-40,v:105+Math.random()*75,ch:ch})}
+hgSky(x,800,520,'#123524','#0b5a43');
+x.fillStyle='rgba(255,209,102,.14)';x.beginPath();x.ellipse(400,545,520,105,0,0,7);x.fill();
+for(var i=lr.items.length-1;i>=0;i--){var it=lr.items[i];it.y+=it.v*dt;
+var g=x.createRadialGradient(it.x-12,it.y-14,4,it.x,it.y,46);g.addColorStop(0,'#ffb3c6');g.addColorStop(.55,'#e5386b');g.addColorStop(1,'#a4133c');
+x.fillStyle=g;x.shadowColor='#ff8fab';x.shadowBlur=16;x.beginPath();x.ellipse(it.x,it.y,40,48,0.25,0,7);x.fill();x.shadowBlur=0;
+x.fillStyle='#fff';x.font='bold 52px Amiri,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(it.ch,it.x,it.y+3);
+if(it.y>560){if(it.ch===lr.target)lr.lives--;lr.items.splice(i,1)}}
+hgParticles(lr.parts,x);
+document.getElementById('lrTarget').textContent='ലക്ഷ്യം: '+lr.target;
+document.getElementById('lrScore').textContent='പോയിന്റ് '+lr.score;
+document.getElementById('lrLives').textContent='❤️'.repeat(Math.max(lr.lives,0))||'💔';
+if(lr.lives<=0){lr.on=false;addStar(lr.score>=100?5:lr.score>=60?4:lr.score>=30?3:2);
+document.getElementById('lrFb').textContent='🎉 കളി കഴിഞ്ഞു! പോയിന്റ് '+lr.score+'. വീണ്ടും കളിക്കൂ.';return}
+if(lr.score>=150){lr.on=false;addStar(5);document.getElementById('lrFb').textContent='🏆 അത്ഭുതം! 150 പോയിന്റ്!';return}}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)}
+
+/* Pearl Dive */
+var pd={on:false};
+function startPearlDive(){var a=hgCtx('pdCanvas'),c=a[0],x=a[1];
+pd={on:true,px:400,py:260,pearls:[],jelly:[],parts:[],bubbles:[],score:0,lives:3,spawn:0,last:performance.now(),t:0,cool:0};
+document.getElementById('pdFb').textContent='മുത്തുകൾ ശേഖരിക്കൂ 🦪';
+function move(e){var p=hgPos(c,e);pd.px=p.x;pd.py=p.y}
+c.onmousemove=move;c.ontouchmove=function(e){e.preventDefault();move(e)};
+c.onmousedown=move;c.ontouchstart=function(e){e.preventDefault();move(e)};
+function frame(now){if(!pd.on)return;var dt=Math.min((now-pd.last)/1000,0.05);pd.last=now;
+if(hgVisible){pd.t+=dt;pd.spawn-=dt;pd.cool-=dt;
+if(pd.spawn<=0){pd.spawn=0.8;
+if(Math.random()<0.68)pd.pearls.push({x:840,y:60+Math.random()*400,r:17});
+else pd.jelly.push({x:840,y:60+Math.random()*400,r:30,ph:Math.random()*6})}
+if(Math.random()<0.35)pd.bubbles.push({x:Math.random()*800,y:530,r:3+Math.random()*7});
+var g=x.createLinearGradient(0,0,0,520);g.addColorStop(0,'#48cae4');g.addColorStop(.55,'#0077b6');g.addColorStop(1,'#023e8a');
+x.fillStyle=g;x.fillRect(0,0,800,520);
+x.fillStyle='rgba(255,255,180,.16)';for(var r=0;r<4;r++){x.beginPath();x.moveTo(90+r*190,0);x.lineTo(170+r*190,0);x.lineTo(80+r*190,520);x.lineTo(-30+r*190,520);x.fill()}
+x.fillStyle='#f4e3b2';x.beginPath();x.ellipse(400,555,560,90,0,0,7);x.fill();
+x.font='44px serif';x.textAlign='center';x.fillText('🪸',90,500);x.fillText('🐚',700,505);x.fillText('🌿',400,512);
+for(var b=pd.bubbles.length-1;b>=0;b--){var bb=pd.bubbles[b];bb.y-=55*dt;x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=2;x.beginPath();x.arc(bb.x,bb.y,bb.r,0,7);x.stroke();if(bb.y<-20)pd.bubbles.splice(b,1)}
+for(var i=pd.pearls.length-1;i>=0;i--){var pe=pd.pearls[i];pe.x-=165*dt;pe.y+=Math.sin(pd.t*3+pe.x*0.02)*0.7;
+var pg=x.createRadialGradient(pe.x-6,pe.y-7,2,pe.x,pe.y,pe.r);pg.addColorStop(0,'#fff');pg.addColorStop(.6,'#ffe5ec');pg.addColorStop(1,'#ff8fab');
+x.fillStyle=pg;x.shadowColor='#fff';x.shadowBlur=20;x.beginPath();x.arc(pe.x,pe.y,pe.r,0,7);x.fill();x.shadowBlur=0;
+if(Math.hypot(pe.x-pd.px,pe.y-pd.py)<52){pd.score++;hgBurst(pd.parts,pe.x,pe.y,'#ffffff');pd.pearls.splice(i,1)}
+else if(pe.x<-40)pd.pearls.splice(i,1)}
+for(var j=pd.jelly.length-1;j>=0;j--){var je=pd.jelly[j];je.x-=140*dt;je.y+=Math.sin(pd.t*2.4+je.ph)*1.1;
+x.fillStyle='rgba(255,143,171,.88)';x.shadowColor='#ff8fab';x.shadowBlur=18;
+x.beginPath();x.arc(je.x,je.y,je.r,Math.PI,0);x.quadraticCurveTo(je.x,je.y+22,je.x-je.r,je.y);x.fill();x.shadowBlur=0;
+x.strokeStyle='#ffb3c6';x.lineWidth=5;for(var tn=-2;tn<=2;tn++){x.beginPath();x.moveTo(je.x+tn*11,je.y+12);
+x.quadraticCurveTo(je.x+tn*11+Math.sin(pd.t*5+tn)*9,je.y+38,je.x+tn*11,je.y+62);x.stroke()}
+x.font='26px serif';x.fillText('🪼',je.x,je.y+2);
+if(pd.cool<=0&&Math.hypot(je.x-pd.px,je.y-pd.py)<56){pd.lives--;pd.cool=1.2;hgBurst(pd.parts,pd.px,pd.py,'#ff8fab')}
+if(je.x<-70)pd.jelly.splice(j,1)}
+hgParticles(pd.parts,x);
+x.font='74px serif';x.fillText('🤿',pd.px,pd.py+24);
+document.getElementById('pdScore').textContent='മുത്ത് '+pd.score;
+document.getElementById('pdLives').textContent='❤️'.repeat(Math.max(pd.lives,0))||'💔';
+if(pd.lives<=0||pd.score>=20){pd.on=false;addStar(pd.score>=20?5:Math.max(2,Math.min(pd.score,4)));
+document.getElementById('pdFb').textContent='🎉 മുങ്ങൽ കഴിഞ്ഞു! മുത്ത് '+pd.score+'. വീണ്ടും കളിക്കൂ.';return}}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)}
+
+/* Mosque Builder */
+var mb={step:0,parts:[],anim:0};
+var mbSteps=['അടിത്തറ','ചുവരുകൾ','മിനാരങ്ങൾ','ഗോപുരം','ചന്ദ്രൻ'];
+function drawMosque(){var a=hgCtx('mbCanvas'),x=a[1];hgSky(x,800,520,'#1d2b53','#7a3b5e');
+x.fillStyle='#ffd166';x.shadowColor='#ffd166';x.shadowBlur=24;hgStar(x,690,82,30,0.4);x.fill();x.shadowBlur=0;
+x.fillStyle='#f7f3eb';x.beginPath();x.arc(105,86,38,0,7);x.fill();x.fillStyle='#232a55';x.beginPath();x.arc(122,76,34,0,7);x.fill();
+x.fillStyle='#0b5a43';x.fillRect(0,462,800,58);
+var s=mb.step;
+if(s>=1){x.fillStyle='#e9b44c';x.fillRect(190,430,420,36)}
+if(s>=2){var wg=x.createLinearGradient(0,300,0,435);wg.addColorStop(0,'#fff6e3');wg.addColorStop(1,'#f1d9a7');x.fillStyle=wg;x.fillRect(235,300,330,134);
+x.fillStyle='#0b5a43';for(var wi=0;wi<3;wi++){x.beginPath();x.moveTo(292+wi*108,434);x.lineTo(292+wi*108,356);x.quadraticCurveTo(322+wi*108,322,352+wi*108,356);x.lineTo(352+wi*108,434);x.fill()}
+x.fillStyle='#ffd166';x.shadowColor='#ffd166';x.shadowBlur=16;
+for(var wi2=0;wi2<3;wi2++){x.beginPath();x.arc(322+wi2*108,382,13,0,7);x.fill()}x.shadowBlur=0}
+if(s>=3){[168,596].forEach(function(mx){x.fillStyle='#fff6e3';x.fillRect(mx,205,38,230);
+x.fillStyle='#0b5a43';x.beginPath();x.moveTo(mx-8,208);x.lineTo(mx+19,128);x.lineTo(mx+46,208);x.fill();
+x.fillStyle='#e9b44c';x.fillRect(mx-5,258,48,13);x.beginPath();x.arc(mx+19,118,9,0,7);x.fill()})}
+if(s>=4){var dg=x.createRadialGradient(370,205,20,400,300,190);dg.addColorStop(0,'#2ecc71');dg.addColorStop(.65,'#0b5a43');dg.addColorStop(1,'#06392b');
+x.fillStyle=dg;x.shadowColor='#2ecc71';x.shadowBlur=22;x.beginPath();x.moveTo(258,304);x.quadraticCurveTo(278,168,400,142);
+x.quadraticCurveTo(522,168,542,304);x.fill();x.shadowBlur=0;
+x.strokeStyle='#ffd166';x.lineWidth=5;x.beginPath();x.moveTo(258,304);x.quadraticCurveTo(400,330,542,304);x.stroke()}
+if(s>=5){x.strokeStyle='#ffd166';x.lineWidth=6;x.beginPath();x.moveTo(400,142);x.lineTo(400,96);x.stroke();
+x.font='58px serif';x.textAlign='center';x.fillText('🌙',400,96)}
+hgParticles(mb.parts,x)}
+function startMosqueBuilder(){mb={step:0,parts:[],anim:0};drawMosque();
+document.getElementById('mbFb').textContent='ആദ്യം അടിത്തറ തൊടൂ 🏗️';
+var opts=mbSteps.slice().sort(function(){return Math.random()-0.5});
+document.getElementById('mbOpts').innerHTML=opts.map(function(o){return '<button class="opt" onclick="tapMosque(this,\''+o+'\')">'+o+'</button>'}).join('')}
+function tapMosque(btn,name){if(name===mbSteps[mb.step]){mb.step++;btn.classList.add('right');btn.disabled=true;
+hgBurst(mb.parts,400,250,'#ffd166');drawMosque();
+var n=0;var iv=setInterval(function(){drawMosque();if(++n>14)clearInterval(iv)},50);
+if(mb.step>=5){addStar(5);document.getElementById('mbFb').textContent='🎉 പള്ളി തയ്യാറായി! മാഷാഅല്ലാഹ്, 5 നക്ഷത്രം ⭐';
+for(var f=0;f<5;f++)hgBurst(mb.parts,140+f*130,120,['#ffd166','#ff8fab','#2ecc71','#48cae4','#ffffff'][f]);
+var n2=0;var iv2=setInterval(function(){drawMosque();if(++n2>34)clearInterval(iv2)},50)}
+else document.getElementById('mbFb').textContent='✅ നന്നായി! അടുത്തത്: '+mbSteps[mb.step]}
+else{btn.classList.add('wrong');document.getElementById('mbFb').textContent='🤔 ആദ്യം വേണ്ടത്: '+mbSteps[mb.step]}}
+startMosqueBuilder();
+
+/* Maze to Masjid */
+var mz={};
+var mzMap=['#############','#S..#...*...#','#.##.#.####.#','#....#....#.#','####.####.#.#','#*...#....#.#','#.####.##.#.#','#....#..#...#','#.##.####.###','#..#....*..M#','#############'];
+function startMaze(){mz={x:1,y:1,stars:{},score:0,parts:[],done:false};drawMaze();
+document.getElementById('mzFb').textContent='നക്ഷത്രങ്ങൾ ശേഖരിച്ച് പള്ളിയിലെത്തൂ 🕌';
+document.getElementById('mzScore').textContent='നക്ഷത്രം 0/3'}
+function drawMaze(){var a=hgCtx('mzCanvas'),x=a[1];hgSky(x,800,560,'#123524','#0b5a43');
+var cw=800/13,ch=560/11;
+for(var ry=0;ry<mzMap.length;ry++)for(var cx=0;cx<13;cx++){var cell=mzMap[ry][cx];
+if(cell==='#'){var g=x.createLinearGradient(cx*cw,ry*ch,cx*cw,(ry+1)*ch);g.addColorStop(0,'#2ecc71');g.addColorStop(1,'#06392b');
+x.fillStyle=g;x.beginPath();x.roundRect(cx*cw+3,ry*ch+3,cw-6,ch-6,14);x.fill();
+x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(cx*cw+18,ry*ch+15,6,0,7);x.fill()}
+else{x.fillStyle='rgba(255,246,227,.92)';x.beginPath();x.roundRect(cx*cw+3,ry*ch+3,cw-6,ch-6,14);x.fill()}
+if(cell==='*'&&!mz.stars[cx+','+ry]){x.fillStyle='#e9b44c';x.shadowColor='#ffd166';x.shadowBlur=18;
+hgStar(x,cx*cw+cw/2,ry*ch+ch/2,19,0.3);x.fill();x.shadowBlur=0}
+if(cell==='M'){x.font='46px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🕌',cx*cw+cw/2,ry*ch+ch/2+3)}}
+hgParticles(mz.parts||[],x);
+x.font='46px serif';x.textAlign='center';x.textBaseline='middle';
+x.fillText('🧒',mz.x*cw+cw/2,mz.y*ch+ch/2+3)}
+function moveMaze(dx,dy){if(mz.done)return;var nx=mz.x+dx,ny=mz.y+dy;
+if(mzMap[ny][nx]==='#'){document.getElementById('mzFb').textContent='🌿 അവിടെ ചെടിയാണ്, മറ്റൊരു വഴി നോക്കൂ';return}
+mz.x=nx;mz.y=ny;
+if(mzMap[ny][nx]==='*'&&!mz.stars[nx+','+ny]){mz.stars[nx+','+ny]=true;mz.score++;
+hgBurst(mz.parts,nx*800/13+30,ny*560/11+25,'#ffd166');
+document.getElementById('mzScore').textContent='നക്ഷത്രം '+mz.score+'/3';
+document.getElementById('mzFb').textContent='⭐ നക്ഷത്രം കിട്ടി!'}
+if(mzMap[ny][nx]==='M'){mz.done=true;var st=3+mz.score;addStar(st);
+document.getElementById('mzFb').textContent='🎉 പള്ളിയിലെത്തി! '+st+' നക്ഷത്രം കിട്ടി ⭐'}
+drawMaze();
+var n=0;var iv=setInterval(function(){drawMaze();if(++n>10)clearInterval(iv)},50)}
+startMaze();
+
 </script></body></html>
