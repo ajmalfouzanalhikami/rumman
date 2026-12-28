@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Lessons | Rumman റുമ്മാൻ</title><meta name="description" content="കുട്ടികൾക്ക് തൊട്ട് പഠിക്കാവുന്ന interactive Islamic lessons, പ്രായത്തിനനുസരിച്ച്.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Manjari,system-ui,sans-serif;background:#fff8ec;color:#263238;font-size:18px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;background:rgba(255,248,236,.96);border-bottom:3px solid #f3c6cf}
+header a{font-weight:900;color:#8f0f2b;text-decoration:none;font-size:1.2rem}nav a{margin-left:.8rem;font-size:1rem;color:#0b5a43}
+main{max-width:1080px;margin:auto;padding:1rem 1rem 3rem}
+.hero{text-align:center;background:radial-gradient(circle at 50% 0,#ffe3ea,#fff8ec 65%);border:3px solid #f3c6cf;border-radius:28px;padding:1.6rem 1rem;margin:1rem 0}
+.hero h1{margin:.2rem;color:#8f0f2b}.pom{font-size:3.2rem;filter:drop-shadow(0 10px 14px rgba(143,15,43,.35))}
+.bar{height:18px;background:#f6d7de;border-radius:99px;overflow:hidden;max-width:560px;margin:.7rem auto}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9b44c,#d81b60);transition:width .5s}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1rem 0}
+button{font:inherit;font-weight:800;border:2px solid #e5a9b8;background:#fff;border-radius:999px;padding:.65rem 1.1rem;cursor:pointer;min-height:52px}
+button:active{transform:scale(.97)}button.on{background:#b91c2e;color:#fff;border-color:#b91c2e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.card{background:#fff;border:2px solid #f3c6cf;border-radius:24px;padding:1.1rem;box-shadow:0 10px 24px rgba(143,15,43,.08);position:relative}
+.card.done{border-color:#e9b44c;background:#fffdf4}.card h2{margin:.2rem 0;color:#8f0f2b;font-size:1.25rem}
+.age{display:inline-block;background:#e8f5ef;color:#0b5a43;border-radius:99px;padding:.1rem .7rem;font-weight:800;font-size:.9rem}
+.en{color:#607d8b;font-size:.95rem}.opts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.opts button{flex:1 1 42%}.good{background:#0b5a43!important;color:#fff!important;border-color:#0b5a43!important}
+.bad{background:#fde8ec!important;border-color:#d81b60!important}.msg{min-height:1.7em;font-weight:800;color:#0b5a43}
+.reveal{display:none;background:#fff3f6;border-radius:16px;padding:.8rem;margin-top:.6rem}.reveal.show{display:block}
+.big{font-size:2.6rem;text-align:center}.seeds{font-size:1.9rem;letter-spacing:.25rem;text-align:center;line-height:1.5}
+.parent{background:#e8f5ef;border-radius:24px;padding:1.1rem;margin:1.4rem 0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.cf{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}nav a{margin-left:.4rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><a href="../../">🍎 റുമ്മാൻ</a><nav><a href="../../#lessons">പാഠങ്ങൾ</a><a href="../../games/">കളികൾ</a><a href="../../">ഹോം</a></nav></header>
+<main>
+<section class="hero"><div class="pom">🍎</div><h1>തൊട്ട് പഠിക്കാം</h1><p>Interactive Lessons · ഓരോ പാഠവും തീർത്താൽ ഒരു നക്ഷത്രം ⭐</p>
+<div class="bar"><i id="prog"></i></div><strong id="stars">⭐ 0 / 16</strong>
+<div class="filters" role="group" aria-label="പ്രായം തിരഞ്ഞെടുക്കുക">
+<button data-age="all" class="on">എല്ലാം</button><button data-age="3-4">3–4</button><button data-age="5-6">5–6</button><button data-age="7-8">7–8</button><button data-age="9-10">9–10</button><button data-age="11-12">11–12</button></div></section>
+<div class="grid" id="grid"></div>
+<section class="parent"><h2>👨‍👩‍👧 മാതാപിതാക്കൾക്ക്</h2><p>ഓരോ പാഠവും 2 മുതൽ 5 മിനിറ്റ് വരെ. കുട്ടിയോടൊപ്പം ഇരുന്ന് ഉറക്കെ വായിക്കൂ, ഉത്തരം പറയാൻ സമയം കൊടുക്കൂ. നക്ഷത്രങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കും, പേര് ചോദിക്കില്ല.</p></section>
+</main><div id="confetti"></div>
+<script>
+var L=[
+{id:'names',age:'5-6',icon:'🌙',t:'അല്ലാഹുവിന്റെ പേരുകൾ',en:'Names of Allah · Tap to reveal',type:'reveal',q:'ഓരോ പേരിലും തൊടൂ, അർത്ഥം കാണാം.',items:[['അർ-റഹ്മാൻ','ഏറ്റവും കരുണയുള്ളവൻ'],['അർ-റഹീം','കരുണ കാണിക്കുന്നവൻ'],['അൽ-മലിക്','രാജാവ്'],['അസ്-സലാം','സമാധാനം തരുന്നവൻ']]},
+{id:'wudu-order',age:'7-8',icon:'💧',t:'വുദൂ ക്രമത്തിൽ',en:'Wudu steps in order',type:'order',q:'ശരിയായ ക്രമത്തിൽ തൊടൂ.',items:['കൈ കഴുകുക','വായ കഴുകുക','മൂക്ക് കഴുകുക','മുഖം കഴുകുക','കൈമുട്ട് വരെ കഴുകുക','തല തടവുക','കാൽ കഴുകുക']},
+{id:'salah-order',age:'7-8',icon:'🧎',t:'നമസ്കാര ചുവടുകൾ',en:'Salah steps in order',type:'order',q:'ശരിയായ ക്രമത്തിൽ തൊടൂ.',items:['തക്ബീർ','ഫാതിഹ ഓതുക','റുകൂഅ്','സുജൂദ്','തശഹ്ഹുദ്','സലാം']},
+{id:'letters',age:'3-4',icon:'🔤',t:'അറബി അക്ഷര ശബ്ദം',en:'Arabic letter sounds · Tap a letter',type:'letters',q:'അക്ഷരത്തിൽ തൊടൂ, ശബ്ദം കേൾക്കൂ.',items:[['ا','അലിഫ്','ا'],['ب','ബാ','ب'],['ت','താ','ت'],['ث','സാ','ث'],['ج','ജീം','ج'],['ح','ഹാ','ح']]},
+{id:'story-nooh',age:'5-6',icon:'🚢',t:'നൂഹ് നബി (അ) കഥ',en:'Prophet Nuh story choice',type:'quiz',q:'നൂഹ് നബി (അ) എന്താണ് ഉണ്ടാക്കിയത്?',opts:['ഒരു കപ്പൽ','ഒരു കൊട്ടാരം','ഒരു പാലം'],a:0,why:'ശരി! അല്ലാഹുവിന്റെ കല്പനയാൽ അദ്ദേഹം കപ്പൽ ഉണ്ടാക്കി.'},
+{id:'story-honest',age:'9-10',icon:'🌹',t:'സത്യസന്ധനായ നബി ﷺ',en:'The honest Prophet',type:'quiz',q:'മക്കയിലെ ആളുകൾ നബി ﷺ യെ എന്ത് വിളിച്ചു?',opts:['അൽ-അമീൻ, വിശ്വസ്തൻ','കവി','രാജാവ്'],a:0,why:'ശരി! സത്യസന്ധത കാരണം അൽ-അമീൻ എന്ന് വിളിച്ചു.'},
+{id:'dua-match',age:'5-6',icon:'🤲',t:'ദുആ ചേർക്കാം',en:'Match the dua',type:'quiz',q:'ഭക്ഷണം തുടങ്ങുമ്പോൾ എന്ത് പറയും?',opts:['ബിസ്മില്ലാഹ്','അൽഹംദുലില്ലാഹ്','മാശാ അല്ലാഹ്'],a:0,why:'ശരി! ബിസ്മില്ലാഹ് എന്ന് പറഞ്ഞ് തുടങ്ങാം.'},
+{id:'dua-sneeze',age:'3-4',icon:'🤧',t:'തുമ്മിയാൽ എന്ത് പറയും?',en:'Dua when sneezing',type:'quiz',q:'തുമ്മിയാൽ ആദ്യം പറയുന്നത്?',opts:['അൽഹംദുലില്ലാഹ്','ബിസ്മില്ലാഹ്','സുബ്ഹാനല്ലാഹ്'],a:0,why:'ശരി! അൽഹംദുലില്ലാഹ്.'},
+{id:'manners',age:'5-6',icon:'😊',t:'നല്ല സ്വഭാവം തിരഞ്ഞെടുക്കൂ',en:'Good manners scenario',type:'quiz',q:'സുഹൃത്തിന്റെ കളിപ്പാട്ടം വേണം. എന്ത് ചെയ്യും?',opts:['ചോദിച്ച് വാങ്ങും','പിടിച്ചു വാങ്ങും','ഒളിപ്പിക്കും'],a:0,why:'ശരി! ചോദിക്കുന്നത് നല്ല സ്വഭാവം.'},
+{id:'parents',age:'7-8',icon:'❤️',t:'ഉമ്മയെയും ഉപ്പയെയും സഹായിക്കാം',en:'Helping parents',type:'quiz',q:'ഉമ്മ സാധനങ്ങൾ കൊണ്ടുവരുന്നു. എന്ത് ചെയ്യും?',opts:['ഓടി ചെന്ന് സഹായിക്കും','കണ്ടില്ലെന്ന് നടിക്കും','കളി തുടരും'],a:0,why:'ശരി! മാതാപിതാക്കളെ സഹായിക്കൽ വലിയ നന്മ.'},
+{id:'surah',age:'9-10',icon:'📖',t:'സൂറത്തുകളുടെ പേരുകൾ',en:'Surah names',type:'quiz',q:'ഖുർആനിലെ ആദ്യ സൂറത്ത് ഏത്?',opts:['അൽ-ഫാതിഹ','അൽ-ബഖറ','യാസീൻ'],a:0,why:'ശരി! അൽ-ഫാതിഹ, തുറക്കുന്നവൾ.'},
+{id:'surah2',age:'11-12',icon:'📚',t:'ഏറ്റവും നീളമുള്ള സൂറത്ത്',en:'Longest surah',type:'quiz',q:'ഖുർആനിലെ ഏറ്റവും നീളമുള്ള സൂറത്ത്?',opts:['അൽ-ബഖറ','അൽ-കഹ്ഫ്','അർ-റഹ്മാൻ'],a:0,why:'ശരി! അൽ-ബഖറ, 286 വചനങ്ങൾ.'},
+{id:'count',age:'3-4',icon:'🍎',t:'വിത്തുകൾ എണ്ണാം',en:'Count the seeds',type:'count',q:'എത്ര വിത്തുകൾ ഉണ്ട്? എണ്ണി തൊടൂ.',n:7,opts:['5','7','9'],a:1,why:'ശരി! ഏഴ് വിത്തുകൾ.'},
+{id:'colours',age:'3-4',icon:'🎨',t:'നിറങ്ങളും ആകൃതികളും',en:'Colours and shapes',type:'quiz',q:'ചന്ദ്രക്കല ഏത് ആകൃതി?',opts:['🌙 അർദ്ധചന്ദ്രം','⬛ ചതുരം','🔺 ത്രികോണം'],a:0,why:'ശരി! അർദ്ധചന്ദ്രം.'},
+{id:'pillars',age:'7-8',icon:'🏠',t:'അഞ്ച് തൂണുകൾ',en:'Five pillars · Tap to reveal',type:'reveal',q:'ഓരോ തൂണിലും തൊടൂ.',items:[['ശഹാദ','അല്ലാഹു ഒരുവൻ, മുഹമ്മദ് നബി ﷺ അവന്റെ ദൂതൻ'],['നമസ്കാരം','ദിവസവും അഞ്ച് നേരം'],['സകാത്ത്','പാവങ്ങൾക്ക് കൊടുക്കൽ'],['നോമ്പ്','റമളാനിൽ'],['ഹജ്ജ്','മക്കയിലേക്ക് യാത്ര']]},
+{id:'masjid',age:'5-6',icon:'🕌',t:'പള്ളിയിലെ അദബ്',en:'Manners in the masjid',type:'quiz',q:'പള്ളിയിൽ കയറുമ്പോൾ ഏത് കാൽ ആദ്യം?',opts:['വലത് കാൽ','ഇടത് കാൽ','ചാടി കയറും'],a:0,why:'ശരി! വലത് കാൽ ആദ്യം, ദുആ ചൊല്ലി.'}
+];
+var done={};try{done=JSON.parse(localStorage.getItem('rumman-interactive-stars')||'{}')}catch(e){done={}}
+var grid=document.getElementById('grid');
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function confetti(){var c=document.getElementById('confetti');var cols=['#d81b60','#e9b44c','#0b5a43','#42a5f5','#ab47bc'];for(var i=0;i<40;i++){var s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'%';s.style.background=cols[i%5];s.style.animationDelay=(Math.random()*.4)+'s';c.appendChild(s);setTimeout(function(x){x.remove()},2200,s)}}
+function progress(){var n=Object.keys(done).filter(function(k){return done[k]}).length;document.getElementById('stars').textContent='⭐ '+n+' / '+L.length;document.getElementById('prog').style.width=(n/L.length*100)+'%'}
+function complete(id,card,msg,text){if(!done[id]){done[id]=1;try{localStorage.setItem('rumman-interactive-stars',JSON.stringify(done))}catch(e){}confetti()}card.classList.add('done');msg.textContent=text||'മാശാ അല്ലാഹ്! ⭐ നക്ഷത്രം കിട്ടി.';progress()}
+L.forEach(function(l){
+ var card=document.createElement('article');card.className='card'+(done[l.id]?' done':'');card.dataset.age=l.age;
+ card.innerHTML='<span class="age">'+l.age+' വയസ്സ്</span><h2>'+l.icon+' '+l.t+'</h2><div class="en">'+l.en+'</div><p>'+l.q+'</p>';
+ var opts=document.createElement('div');opts.className='opts';var msg=document.createElement('p');msg.className='msg';msg.setAttribute('aria-live','polite');
+ if(l.type==='quiz'||l.type==='count'){
+   if(l.type==='count'){var sd=document.createElement('div');sd.className='seeds';sd.textContent='🔴'.repeat(l.n);card.appendChild(sd)}
+   shuffle(l.opts.map(function(o,i){return[o,i]})).forEach(function(pair){var b=document.createElement('button');b.textContent=pair[0];b.onclick=function(){if(pair[1]===l.a){b.classList.add('good');complete(l.id,card,msg,l.why)}else{b.classList.add('bad');msg.textContent='വീണ്ടും ശ്രമിക്കൂ, നിനക്ക് പറ്റും! 💪'}};opts.appendChild(b)});
+ }else if(l.type==='reveal'){
+   var seen={};l.items.forEach(function(it){var b=document.createElement('button');b.textContent=it[0];var r=document.createElement('div');r.className='reveal';r.textContent=it[0]+': '+it[1];
+   b.onclick=function(){r.classList.toggle('show');seen[it[0]]=1;if(Object.keys(seen).length===l.items.length)complete(l.id,card,msg)};opts.appendChild(b);card.appendChild(r)});
+ }else if(l.type==='order'){
+   var step=0;shuffle(l.items.map(function(o,i){return[o,i]})).forEach(function(pair){var b=document.createElement('button');b.textContent=pair[0];
+   b.onclick=function(){if(pair[1]===step){b.classList.add('good');b.disabled=true;step++;msg.textContent='നന്നായി! '+step+' / '+l.items.length;if(step===l.items.length)complete(l.id,card,msg)}else{b.classList.add('bad');msg.textContent='അത് പിന്നീട് വരും. ആദ്യം വരുന്നത് ഏത്?'}};opts.appendChild(b)});
+ }else if(l.type==='letters'){
+   var seen2={};l.items.forEach(function(it){var b=document.createElement('button');b.innerHTML='<span style="font-size:2rem">'+it[0]+'</span><br>'+it[1];
+   b.onclick=function(){msg.textContent=it[1]+' · '+it[0];try{var u=new SpeechSynthesisUtterance(it[2]);u.lang='ar-SA';u.rate=.7;speechSynthesis.speak(u)}catch(e){}seen2[it[0]]=1;if(Object.keys(seen2).length===l.items.length)complete(l.id,card,msg)};opts.appendChild(b)});
+ }
+ card.appendChild(opts);card.appendChild(msg);grid.appendChild(card);
+});
+document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var a=b.dataset.age;document.querySelectorAll('.card').forEach(function(c){c.style.display=(a==='all'||c.dataset.age===a)?'':'none'})}});
+progress();
+</script>
+<link rel="stylesheet" href="/assets/ux.css"><nav class="ux-bottom" aria-label="പ്രധാനം"><a href="/">ഹോം</a><a href="/games/">കളികൾ</a><a href="/lessons/interactive/">പാഠങ്ങൾ</a><a href="https://manaara.pages.dev/">മനാറ</a></nav>
+<div class="ux-sitemap"><a href="/">ഹോം</a> <a href="https://rushd-institute.pages.dev/">Rushd</a> <a href="https://manaara.pages.dev/">മനാറ</a> <a href="https://sidra-women.pages.dev/">സിദ്റ</a> <a href="https://rumman-kids.pages.dev/">റുമ്മാൻ</a> <a href="https://uturnramadan.pages.dev/">Uturn</a> <a href="https://ajmalfouzanalhikami.github.io/">Portfolio</a></div>
+<script defer src="/assets/ux.js"></script></body></html>
