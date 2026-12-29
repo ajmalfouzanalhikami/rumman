@@ -1,3 +1,6 @@
+@font-face{font-family:'Amiri';src:url('fonts/amiri.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Manjari';src:url('fonts/manjari-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Manjari';src:url('fonts/manjari-700.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
 :root{
   --bg:#fff8ec; --ink:#263238; --soft:#5d6d66; --line:#f6d7de;
   --maroon:#a4133c; --rose:#c9184a; --green:#0b5a43; --mint:#e4f2ec;
@@ -62,9 +65,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bare:hover{background:var(--mint)}
 .dots{height:8px;background:var(--line);border-radius:99px;margin:0 1rem;overflow:hidden}
 .dots i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
-.play{padding:.6rem 1rem 1rem}
-.play>h2{text-align:center;margin:.2rem 0 .1rem}
-.tell{text-align:center;color:var(--soft);min-height:1.6em;margin:.1rem 0 .7rem;font-weight:700}
+.play{padding:.4rem .9rem .8rem}
+.play>h2{text-align:center;margin:.1rem 0 .05rem;font-size:1.15rem}
+.tell{text-align:center;color:var(--soft);min-height:1.4em;margin:.05rem 0 .5rem;font-weight:700;font-size:.92em}
 
 /* ---------- generic tiles ---------- */
 .tiles{display:grid;gap:.7rem}
@@ -151,16 +154,16 @@ dialog .row{justify-content:flex-end;margin-top:.4rem}
 .ltr{text-align:center;font-family:Amiri,serif;font-size:3.4rem;color:var(--green);margin:0 0 .5rem;line-height:1.4}
 
 /* ---------- 2. കലിമ ചേർക്കാം ---------- */
-.slots{display:grid;gap:.4rem;margin:0 0 .8rem}
-.slot{border:3px dashed var(--line);border-radius:16px;min-height:50px;display:flex;
-  align-items:center;justify-content:center;gap:.5rem;padding:.25rem .7rem;background:#fffdf8}
+.slots{display:grid;gap:.22rem;margin:0 0 .55rem}
+.slot{border:2px dashed var(--line);border-radius:12px;min-height:34px;display:flex;
+  align-items:center;justify-content:center;gap:.5rem;padding:.1rem .55rem;background:#fffdf8}
 .slot{position:relative}
 .slot i{font-style:normal;font-weight:800;color:var(--soft);font-size:.8em;position:absolute;left:.7rem}
 .slot .ar{font-size:1.35rem;margin:0;line-height:1.7;text-align:center}
 .slot.filled{border-style:solid;border-color:var(--green);background:var(--mint)}
-.bank{display:grid;gap:.55rem}
-.tile.wide{gap:.15rem;padding:.5rem .8rem;min-height:62px}
-.tile.wide .ar{font-size:1.6rem;margin:0;line-height:1.7;text-align:center}
+.bank{display:grid;gap:.35rem}
+.tile.wide{gap:.1rem;padding:.3rem .7rem;min-height:44px;border-width:2px;border-radius:16px}
+.tile.wide .ar{font-size:1.55rem;margin:0;line-height:2.2;text-align:center;padding:.1rem 0}
 .tile.wide .ml{font-size:.82em;color:var(--soft);text-align:center;line-height:1.4}
 .full{background:#fff;border:3px solid var(--green);border-radius:22px;padding:.8rem 1rem;margin-top:.9rem}
 .full .ar{font-size:1.35rem;margin:0 0 .3rem;line-height:1.9;text-align:center}
@@ -182,11 +185,82 @@ dialog .row{justify-content:flex-end;margin-top:.4rem}
 .item.gone{opacity:0;transform:scale(.96);pointer-events:none}
 
 /* ---------- 4. ഏതു ദുആ? ---------- */
-.scene{max-width:440px;margin:0 auto .8rem}
-.scene svg{width:100%;height:auto;display:block;border-radius:26px}
+.scene{max-width:440px;margin:0 auto .6rem;display:flex;justify-content:center}
+.scene svg{width:auto;height:auto;max-width:100%;max-height:40vh;display:block;border-radius:26px}
 
 /* ---------- 5. നോമ്പിന്റെ ദിവസം ---------- */
 .daybox{max-width:460px;margin:0 auto .7rem}
 .daybox svg{width:100%;height:auto;display:block;border-radius:26px;touch-action:none;cursor:grab}
 .mark text{font-family:Manjari,sans-serif}
 .mark circle.now{animation:hint 1.2s ease-in-out infinite}
+
+/* ---------- 6-10. ക്രമം, അക്കങ്ങൾ, മാസങ്ങൾ ---------- */
+.tile .big{font-size:.92em;line-height:1.3}
+.slot p{margin:0;font-weight:700;font-size:.8em;line-height:1.25;text-align:center}
+.slot p.ar{font-size:1.15rem;margin:0 0 .1rem;line-height:2.2}
+.tile.wide .big{text-align:center}
+.drag{cursor:grab;touch-action:none}
+.drag.sel{border-color:var(--green);background:var(--mint);transform:scale(1.02)}
+.drag.gone{opacity:.35}
+.ghost{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:40;
+  width:min(300px,80vw);background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.slot.drop.hint{border-color:var(--gold);background:var(--goldsoft)}
+.big-ar{text-align:center;font-family:Amiri,serif;font-size:6rem;color:var(--green);margin:.1rem 0 .6rem;line-height:1.3}
+.dots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;place-items:center;padding:.2rem}
+.dots-grid i{width:12px;height:12px;border-radius:50%;background:var(--green);display:block}
+.tile.big-n{font-size:2rem;font-weight:800;color:var(--maroon)}
+.now{text-align:center;font-size:1.5rem;font-weight:800;color:var(--green);margin:.2rem 0 .8rem}
+
+/* ---------- 11-13 ---------- */
+.ayah{text-align:center;font-family:Amiri,serif;direction:rtl;font-size:1.9rem;line-height:2.5;
+  color:var(--green);background:#fff;border:3px solid var(--line);border-radius:22px;
+  padding:.9rem 1rem;margin:.2rem 0 .9rem}
+
+/* ---------- 14-15 ---------- */
+.scenario{background:#fff;border:3px solid var(--line);border-radius:22px;padding:.8rem 1rem;
+  margin:.2rem 0 .8rem;font-weight:700;line-height:1.5;text-align:center}
+.blocklabel{margin:.1rem 0 .22rem;font-weight:800;color:var(--soft);font-size:.82em;letter-spacing:.02em}
+.moments,.duas{display:grid;gap:.32rem;margin:0 0 .45rem}
+.moments{grid-template-columns:1fr 1fr}
+.duas{grid-template-columns:1fr}
+.moment{background:#fff;border:3px solid var(--line);border-radius:18px;padding:.5rem .45rem;
+  font-weight:700;font-size:.84em;line-height:1.3;min-height:50px;display:flex;align-items:center;
+  justify-content:center;text-align:center}
+.moment.sel{border-color:var(--green);background:var(--mint)}
+.moment.done,.duacard.done{border-color:var(--green);background:var(--mint);opacity:.75}
+.duacard{background:#fff;border:3px solid var(--line);border-radius:18px;padding:.3rem .7rem;
+  min-height:48px;display:flex;align-items:center;justify-content:center}
+.duacard .ar{font-size:1.08rem;line-height:2.2;margin:0;text-align:center;padding:.05rem 0}
+
+/* ഒരു സ്ക്രീനിൽ ഒതുക്കാൻ: ഏഴു സ്ലോട്ടും ഏഴു ടൈലും */
+.slots.tight{gap:.16rem;margin:0 0 .4rem}
+.slots.tight .slot{min-height:30px;padding:.05rem .55rem}
+.slots.tight .slot .ar{font-size:1.15rem;line-height:1.85}
+.slots.tight .slot p{font-size:.74em}
+.bank.two{grid-template-columns:1fr 1fr;gap:.28rem}
+.bank.two .tile.wide{padding:.15rem .4rem;min-height:38px;border-radius:14px}
+.bank.two .tile.wide .ar{font-size:1.2rem;line-height:1.95;padding:0}
+.bank.two .tile.wide .big{font-size:.78em;line-height:1.2}
+
+/* ---------- കളിയുടെ ഭാഗം: നേരം, ബാഡ്ജ്, വിളക്ക് ---------- */
+.clock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--soft);font-size:.9em;
+  min-width:84px;text-align:right;letter-spacing:.02em}
+.guide{display:flex;align-items:center;gap:.55rem;background:#fff;border:2px solid var(--line);
+  border-radius:18px;padding:.45rem .7rem;margin:.55rem 0 0}
+.guide .lamp{width:30px;height:42px;flex:0 0 auto}
+.guide p{margin:0;font-size:.86em;color:var(--soft);font-weight:700;line-height:1.35}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.9rem 0 .2rem}
+.badge{display:flex;flex-direction:column;align-items:center;gap:.2rem;background:#fff;
+  border:2px solid var(--line);border-radius:14px;padding:.4rem .25rem}
+.badge svg{width:20px;height:20px;opacity:.35}
+.badge small{font-size:.62em;color:var(--soft);text-align:center;line-height:1.2;opacity:.6}
+.badge.got{border-color:var(--gold);background:var(--goldsoft)}
+.badge.got svg{opacity:1}
+.badge.got small{opacity:1;color:var(--ink)}
+.win .time{margin:.15rem 0 .1rem;font-weight:800;color:var(--green)}
+.win .badgenew{margin:.1rem 0 .3rem;font-size:.85em;color:#8a6a1f;font-weight:700}
+
+/* ഒരു വരി കുറിപ്പ് - ബട്ടണുകൾക്ക് മേലെ, ഒരിക്കലും അവയെ മൂടാതെ */
+.voicenote{margin:.5rem 0 0;padding:.5rem .7rem;border-radius:14px;background:#fff6e6;
+  border:2px solid #f0dcb4;color:#7a5a18;font-size:.8em;font-weight:700;line-height:1.35;text-align:center}
+.win{padding-bottom:1rem}

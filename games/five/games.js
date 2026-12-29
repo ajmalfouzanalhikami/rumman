@@ -16,6 +16,7 @@ const Games = (() => {
 
   // മൃദുവായ "ഒന്നു കൂടി നോക്കൂ": ഇളക്കം + താഴ്ന്ന ചൈം. ചുവപ്പില്ല, ശകാരമില്ല.
   const wobble = el => {
+    window.RG?.miss();
     el.classList.remove('no'); void el.offsetWidth; el.classList.add('no');
     Sound.chime(false);
   };
@@ -421,5 +422,290 @@ const Games = (() => {
     draw(); ask();
   }
 
-  return { trace, build, sort, dua, day };
+
+  /* ============ 6, 7, 10. ക്രമം - വലിച്ചിട്ടോ അമർത്തിയോ കളത്തിൽ വെക്കുന്നു ============ */
+  function sequence(root, cfg, done) {
+    const items = cfg.items;
+    let i = 0, miss = 0, sel = null, ghost = null, moved = false, from = null;
+
+    const tell = frame(root, cfg.ask, `
+      <div class="slots${items.length > 5 ? ' tight' : ''}">${items.map((_, n) => `<div class="slot drop" data-s="${n}"><i>${n + 1}</i></div>`).join('')}</div>
+      <div class="bank${items.length > 5 ? ' two' : ''}">${shuffle(items.map((it, n) => [it, n])).map(([it, n]) =>
+        `<button class="tile wide drag" data-k="${n}">${it.ar ? `<span class="ar" lang="ar">${it.ar}</span>` : ''}<span class="big">${it.t || it.ml}</span></button>`).join('')}</div>`);
+    tell(cfg.start || 'ആദ്യം വരുന്നത് അമർത്തൂ.');
+
+    const tileOf = n => root.querySelector(`.bank [data-k="${n}"]`);
+    const slotOf = n => root.querySelector(`.slot[data-s="${n}"]`);
+
+    const place = (n, s) => {
+      const b = tileOf(n);
+      if (n === i && s === i) {
+        b?.remove();
+        const slot = slotOf(i);
+        slot.classList.add('filled');
+        slot.innerHTML = (items[i].ar ? `<p class="ar" lang="ar">${items[i].ar}</p>` : '') +
+          `<p>${items[i].t || items[i].ml}</p>`;
+        if (items[i].sound) Sound.say({ p: items[i].sound });
+        Sound.chime();
+        i++; miss = 0; sel = null;
+        tell(i < items.length ? 'കൊള്ളാം! അടുത്തത്?' : 'ക്രമം ശരിയായി!');
+        if (i === items.length) later(root, done, 1200);
+        return;
+      }
+      if (b) wobble(b);
+      miss++;
+      tell(miss > 1 ? `ഇത് ${i + 1} -ാം സ്ഥാനത്താണ് വരേണ്ടത്.` : 'ഒരു പ്രാവശ്യം കൂടി നോക്കൂ!');
+      if (miss > 1) slotOf(i)?.classList.add('hint');
+      sel = null;
+      root.querySelectorAll('.drag.sel').forEach(x => x.classList.remove('sel'));
+    };
+
+    root.querySelectorAll('.drag').forEach(b => {
+      b.onpointerdown = e => {
+        from = [e.clientX, e.clientY]; moved = false; sel = b;
+        try { b.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      };
+      b.onpointermove = e => {
+        if (sel !== b) return;
+        if (!moved && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 8) {
+          moved = true;
+          ghost = b.cloneNode(true);
+          ghost.className = 'tile wide ghost';
+          document.body.append(ghost);
+          b.classList.add('gone');
+        }
+        if (moved && ghost) {
+          ghost.style.left = e.clientX + 'px';
+          ghost.style.top = e.clientY + 'px';
+        }
+      };
+      b.onpointerup = e => {
+        if (sel !== b) return;
+        try { b.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+        if (moved) {
+          ghost?.remove(); ghost = null;
+          const under = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot');
+          b.classList.remove('gone');
+          moved = false;
+          if (under) place(+b.dataset.k, +under.dataset.s);
+          else { tell('ഒരു കളത്തിലേക്ക് വിടൂ.'); sel = null; }
+        } else {
+          root.querySelectorAll('.drag.sel').forEach(x => x.classList.remove('sel'));
+          b.classList.add('sel');
+          tell('ഇനി അതിന്റെ സ്ഥാനത്ത് അമർത്തൂ.');
+        }
+      };
+    });
+
+    root.querySelectorAll('.slot').forEach(sl => sl.onclick = () => {
+      if (!sel) { tell('ആദ്യം ഒരു കാര്യം അമർത്തൂ.'); return; }
+      place(+sel.dataset.k, +sl.dataset.s);
+    });
+  }
+
+  /* ============ 7. നമസ്കാരം - ക്രമം, പിന്നെ റക്അത്ത് എണ്ണം ============ */
+  function salah(root, cfg, done) {
+    let i = 0, miss = 0;
+    const rakats = () => {
+      const R = RAKAH[i];
+      const tell = frame(root, `${R.name} എത്ര റക്അത്ത്?`, `<div class="tiles three">${
+        [2, 3, 4].map(n => `<button class="tile big-n" data-n="${n}">${n}</button>`).join('')}</div>`);
+      tell('ഫർള്‍ റക്അത്ത് മാത്രം.');
+      root.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
+        if (+b.dataset.n !== R.n) {
+          wobble(b);
+          tell(miss++ ? `${R.name} ${R.n} റക്അത്താണ്.` : 'ഒരു പ്രാവശ്യം കൂടി നോക്കൂ!');
+          return;
+        }
+        b.classList.add('done');
+        Sound.chime();
+        i++; miss = 0;
+        tell(`${R.name} ${R.n} റക്അത്ത്. ശരി!`);
+        later(root, () => { if (i < RAKAH.length) rakats(); else done(); }, 900);
+      });
+    };
+    sequence(root, { ask: 'ഒരു റക്അത്തിന്റെ ക്രമം', items: SALAH_RUKN, start: 'ആദ്യം വരുന്നത് അമർത്തൂ.' },
+      () => later(root, () => sequence(root, { ask: 'നമസ്കാരം അവസാനിക്കുന്നു', items: SALAH_END, start: 'അവസാനം വരുന്നത്?' },
+        () => later(root, rakats, 300)), 200));
+  }
+
+  /* ============ 8. അറബി അക്കങ്ങൾ - അക്കത്തിനൊപ്പം എണ്ണം ============ */
+  const dotGrid = n => `<span class="dots-grid">${Array.from({ length: n }, () => '<i></i>').join('')}</span>`;
+  function numbers(root, cfg, done) {
+    const pool = shuffle(NUMERALS).slice(0, cfg.rounds || 6);
+    let i = 0, miss = 0;
+    const round = () => {
+      const N = pool[i];
+      const wrong = shuffle(NUMERALS.map(x => x.n).filter(n => n !== N.n)).slice(0, 2);
+      const opts = shuffle([N.n, ...wrong]);
+      const tell = frame(root, 'എത്രയാണ്?', `<p class="big-ar" lang="ar">${N.ar}</p>
+        <div class="tiles three">${opts.map(c => `<button class="tile" data-c="${c}">${dotGrid(c)}</button>`).join('')}</div>`);
+      tell('ഈ അക്കം എത്രയെന്ന് നോക്കൂ.');
+      root.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+        if (+b.dataset.c !== N.n) {
+          wobble(b);
+          tell(miss++ ? `ഇത് ${N.ar} അല്ല. എണ്ണി നോക്കൂ.` : 'ഒരു പ്രാവശ്യം കൂടി നോക്കൂ!');
+          return;
+        }
+        b.classList.add('done');
+        Sound.chime();
+        i++; miss = 0;
+        tell(`ശരി! ${N.ar} = ${N.n}`);
+        later(root, () => { if (i < pool.length) round(); else done(); }, 1000);
+      });
+    };
+    round();
+  }
+
+  /* ============ 9. ഹിജ്റ മാസങ്ങൾ - അടുത്തത് ഏത് ============ */
+  function chain(root, cfg, done) {
+    const list = cfg.list;
+    let i = 0, miss = 0;
+    const round = () => {
+      if (i >= list.length - 1) return done();
+      const right = list[i + 1];
+      const opts = shuffle([right, ...shuffle(list.filter(x => x !== right && x !== list[i])).slice(0, 2)]);
+      const tell = frame(root, 'അടുത്തത് ഏത്?', `<p class="now">${list[i]}</p>
+        <div class="tiles">${opts.map((o, n) => `<button class="tile" data-o="${n}">${o}</button>`).join('')}</div>`);
+      tell(`ചോദ്യം ${i + 1} / ${list.length - 1}`);
+      root.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+        if (opts[+b.dataset.o] !== right) {
+          wobble(b);
+          tell(miss++ ? `അടുത്തത് "${right}" ആണ്.` : 'ഒരു പ്രാവശ്യം കൂടി നോക്കൂ!');
+          return;
+        }
+        b.classList.add('done');
+        Sound.chime();
+        i++; miss = 0;
+        tell(`ശരി! അടുത്തത് ${right}.`);
+        later(root, round, 800);
+      });
+    };
+    round();
+  }
+
+
+  /* ============ 11, 12. കണ്ടെത്തൂ - ശരിയായവ മാത്രം അമർത്തുന്നു ============ */
+  function pick(root, cfg, done) {
+    const pool = shuffle(cfg.items);
+    const need = cfg.items.filter(i => i.ok).length;
+    let found = 0, miss = 0;
+    const tell = frame(root, cfg.ask, `<div class="tiles">${pool.map((it, n) =>
+      `<button class="tile wide" data-n="${n}"><span class="big">${it.t}</span></button>`).join('')}</div>`);
+    tell(`ഇതിൽ ${need} എണ്ണം ഇവിടെ ഉണ്ട്. എല്ലാം കണ്ടെത്തൂ.`);
+
+    root.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
+      if (b.classList.contains('done')) return;
+      const it = pool[+b.dataset.n];
+      if (!it.ok) {
+        wobble(b);
+        tell(miss++ ? `"${it.t}" നല്ല കാര്യമാണ്, പക്ഷേ ഇവയിൽ ഒന്നല്ല.` : 'ഒരു പ്രാവശ്യം കൂടി നോക്കൂ!');
+        return;
+      }
+      b.classList.add('done');
+      Sound.chime();
+      found++; miss = 0;
+      tell(found < need ? `ശരി! ഇനി ${need - found} ബാക്കി.` : 'എല്ലാം കണ്ടെത്തി!');
+      if (found === need) later(root, done, 1200);
+    });
+  }
+
+  /* ============ 13. ചെറിയ സൂറകൾ - ആദ്യ വാക്യം നോക്കി പേര് ============ */
+  function surah(root, cfg, done) {
+    const list = cfg.list.map(id => SURAHS.find(s => s.id === id)).filter(Boolean);
+    let i = 0, miss = 0;
+    const round = () => {
+      const S = list[i];
+      const opts = shuffle([S, ...shuffle(SURAHS.filter(x => x.id !== S.id)).slice(0, 2)]);
+      const tell = frame(root, 'ഏതു സൂറ?', `<p class="ayah" lang="ar">${S.ar}</p>
+        <div class="tiles three">${opts.map((o, n) => `<button class="tile" data-o="${n}">${o.ml}</button>`).join('')}</div>`);
+      tell('ഈ ആദ്യ വാക്യം ഏതു സൂറയുടേതാണ്?');
+      root.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+        if (b.classList.contains('done')) return;
+        if (opts[+b.dataset.o].id !== S.id) {
+          wobble(b);
+          tell(miss++ ? `ഇത് ${S.ml} അല്ല.` : 'ഒരു പ്രാവശ്യം കൂടി നോക്കൂ!');
+          return;
+        }
+        b.classList.add('done');
+        Sound.say({ q: S.q });
+        tell(`ശരി! ${S.ml}`);
+        i++; miss = 0;
+        later(root, () => { if (i < list.length) round(); else done(); }, 2400);
+      });
+    };
+    round();
+  }
+
+
+  /* ============ 14. നല്ല സ്വഭാവം - രംഗത്തിന് ചേരുന്ന അദബ് ============ */
+  function adab(root, cfg, done) {
+    const rounds = cfg.rounds;
+    let i = 0, miss = 0;
+    const round = () => {
+      const R = rounds[i];
+      const opts = shuffle([R.ok, ...R.no]);
+      const tell = frame(root, 'ഏതാണ് നല്ലത്?', `<p class="scenario">${R.ask}</p>
+        <div class="tiles">${opts.map((o, n) => `<button class="tile wide" data-o="${n}"><span class="big">${o}</span></button>`).join('')}</div>`);
+      tell('നബി ﷺ പഠിപ്പിച്ചത് ഏതാണ്?');
+      root.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+        if (b.classList.contains('done')) return;
+        if (opts[+b.dataset.o] !== R.ok) {
+          wobble(b);
+          tell(miss++ ? 'അതല്ല. നബി ﷺ പഠിപ്പിച്ചത് നന്മയാണ്.' : 'ഒരു പ്രാവശ്യം കൂടി നോക്കൂ!');
+          return;
+        }
+        b.classList.add('done');
+        Sound.chime();
+        tell('ശരി! ഇത് ദാനമാണ്.');
+        i++; miss = 0;
+        later(root, () => { if (i < rounds.length) round(); else done(); }, 1200);
+      });
+    };
+    round();
+  }
+
+  /* ============ 15. ദുആയുടെ നേരം - നേരവും ദുആയും ചേർക്കുന്നു ============ */
+  function pair(root, cfg, done) {
+    const pairs = cfg.pairs;
+    let left = pairs.length, sel = null, miss = 0;
+    // ദുആകളുടെ ക്രമം ഒരിക്കലും നേരത്തിന്റെ ക്രമത്തോട് ഒത്തുപോകരുത്
+    let order = shuffle(pairs);
+    for (let k = 0; k < 12 && order.some((p, n) => p.id === pairs[n].id); k++) order = shuffle(pairs);
+    const tell = frame(root, 'നേരവും ദുആയും ചേർക്കൂ', `
+      <p class="blocklabel">ഒന്നാമത്: നേരം</p>
+      <div class="moments">${pairs.map(p => `<button class="moment" data-m="${p.id}">${p.ml}</button>`).join('')}</div>
+      <p class="blocklabel">എന്നിട്ട്: അതിന്റെ ദുആ</p>
+      <div class="duas">${order.map(p => `<button class="duacard" data-d="${p.id}">
+        <span class="ar" lang="ar">${PHRASES[p.id].ar}</span></button>`).join('')}</div>`);
+    tell('ഒരു നേരം അമർത്തൂ, പിന്നെ അതിന്റെ ദുആ.');
+
+    root.querySelectorAll('.moment').forEach(b => b.onclick = () => {
+      if (b.classList.contains('done')) return;
+      root.querySelectorAll('.moment.sel').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+      sel = b.dataset.m;
+      tell('ഇനി അതിന്റെ ദുആ അമർത്തൂ.');
+    });
+
+    root.querySelectorAll('.duacard').forEach(b => b.onclick = () => {
+      if (b.classList.contains('done')) return;
+      if (!sel) { tell('ആദ്യം ഒരു നേരം അമർത്തൂ.'); return; }
+      if (b.dataset.d !== sel) {
+        wobble(b);
+        tell(miss++ ? 'അതല്ല. ഈ ദുആ മറ്റൊരു നേരത്തേതാണ്.' : 'ഒരു പ്രാവശ്യം കൂടി നോക്കൂ!');
+        return;
+      }
+      b.classList.add('done');
+      const m = root.querySelector(`.moment[data-m="${sel}"]`);
+      m.classList.remove('sel');
+      m.classList.add('done');
+      Sound.say({ p: sel });
+      left--; miss = 0; sel = null;
+      tell(left ? `ശരി! ബാക്കി ${left}.` : 'നാലും ചേർത്തു!');
+      if (!left) later(root, done, 1200);
+    });
+  }
+
+  return { trace, build, sort, dua, day, sequence, salah, numbers, chain, pick, surah, adab, pair };
 })();

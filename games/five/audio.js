@@ -49,10 +49,8 @@ const Sound = (() => {
   function spoken(text) {
     const v = arabicVoice();
     if (!synth || !v) {
-      if (!warned) {
-        warned = true;
-        toast('ഈ ഉപകരണത്തിൽ അറബി ശബ്ദം ഇല്ല. ഒരു മുതിർന്നയാൾ വായിച്ചു കേൾപ്പിക്കാം.');
-      }
+      // ഒരു ടോസ്റ്റല്ല - കാർഡിൽ ഒരു വരിയായി വരും, ഒരു ബട്ടണിനെയും മൂടാതെ.
+      if (!warned) { warned = true; api.noArabic = true; window.voiceNoteChanged?.(); }
       return false;
     }
     quiet = false;
@@ -99,5 +97,7 @@ const Sound = (() => {
     } catch { /* no sound device: the game still works */ }
   }
 
-  return { say, stop, chime, hasArabic: () => !!arabicVoice() };
+  // noArabic: ഈ ഉപകരണത്തിൽ അറബി ശബ്ദം ഇല്ല എന്നത് ഇവിടെ സൂക്ഷിക്കും; ഹോം/വിൻ കാർഡിൽ വരിയായി കാണിക്കും.
+  const api = { say, stop, chime, hasArabic: () => !!arabicVoice(), noArabic: false };
+  return api;
 })();

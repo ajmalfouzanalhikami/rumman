@@ -10,13 +10,14 @@ a grown-up gate before anything grown-up.
 | --- | --- |
 | `index.html` | The shell. Loads the five scripts in order, holds the toast and the grown-up dialog. |
 | `style.css` | All styling. Rumman's palette (cream, deep green, maroon, gold). Phone-first. |
-| `levels.js` | **All teaching content.** Letters, kalimas, mosque manners, duas, the fasting day, and the five game cards. A teacher can edit this file alone. |
+| `levels.js` | **All teaching content.** Letters, kalimas, mosque manners, duas, the fasting day, and the fifteen game cards, each with its source line. A teacher can edit this file alone. |
 | `art.js` | Every picture, as inline SVG. No image files, no downloads. |
 | `audio.js` | The audio rules (see below). |
 | `games.js` | The five game functions, each `fn(root, cfg, done)`. |
 | `app.js` | Home, learn card, play, star screen, grown-ups page, the gate, saved stars. |
-| `sw.js` | Offline cache. On first load it stores the app and all 18 clips, so the games work with no connection afterwards. |
+| `sw.js` | Offline cache. On first load it stores the app, the three fonts and all 18 clips, so the games work with no connection afterwards. |
 | `audio/` | 18 recorded clips, one voice, 186 KB in total. See below. |
+| `fonts/` | Three font files, 244 KB in total: Amiri (Arabic, subset) and Manjari 400/700 (Malayalam). Bundled, so nothing loads from Google. See below. |
 
 ## The five games
 
@@ -30,6 +31,49 @@ a grown-up gate before anything grown-up.
    ayah, played by the reciter.
 5. **നോമ്പിന്റെ ദിവസം** — drag the sun along the day to find suhoor, fajr, iftar, isha.
    Serves നോമ്പ്, which had no game.
+
+### Second set (6-10)
+
+6. **വുദൂ ക്രമം** — the seven steps dragged into order.
+7. **നമസ്കാരം** — the order of the prayer, then the fard rak'ah count of each of the five.
+8. **അറബി അക്കങ്ങൾ** — ١ to ١٠, match the numeral to the count of dots.
+9. **ഹിജ്റ മാസങ്ങൾ** — the twelve in order, one after another.
+10. **ആഴ്ചയിലെ ദിവസങ്ങൾ** — the seven Arabic day names in order.
+
+Every religious fact in these five is written with its source in `levels.js`, next to the
+content, and the same line shows on the parents page under each game:
+
+| Fact | Source |
+| --- | --- |
+| Wudu order | Sahih al-Bukhari 159 (Uthman's wudu), Sahih Muslim 226, Bulugh al-Maram 33 |
+| Wudu fard parts | Qur'an 5:6 (face, arms to the elbows, wipe the head, feet to the ankles) |
+| Rak'ah counts 2/4/4/3/4 | Consensus of the four schools; Bukhari 350 and 3935, Muslim 685 and 687, Ibn Hazm's Maratib al-Ijma' |
+| Twelve months | Qur'an 9:36 |
+| Numerals and weekday names | Language, no ruling involved |
+
+Points the schools differ on are left out rather than decided here: wiping the ears, the
+bismillah, the wording of the intention, and the sunnah rak'ahs.
+
+### Third set (11-15)
+
+11. **ഇസ്‌ലാമിന്റെ അഞ്ചു തൂണുകൾ** — pick the five out of eight; good deeds that are not pillars are rejected gently.
+12. **ഈമാനിന്റെ ആറു കാര്യങ്ങൾ** — the same shape, six out of nine, with the pillars as the decoys.
+13. **ചെറിയ സൂറകൾ** — the first ayah, then the name; the recitation plays from the reciter.
+14. **നല്ല സ്വഭാവം** — a situation, three responses, pick the one the Prophet ﷺ taught.
+15. **ദുആയുടെ നേരം** — pair each moment with its dua.
+
+| Fact | Source |
+| --- | --- |
+| Five pillars | Sahih Muslim 8, the Jibril hadith: shahada, prayer, zakat, fasting Ramadan, hajj if able |
+| Six of iman | The same hadith: Allah, His angels, His books, His messengers, the Last Day, His decree |
+| Surah openings | Each first ayah taken from api.alquran.cloud in the Uthmani script, basmala removed because it is not part of those ayat |
+| Good character | Jami' at-Tirmidhi 1956, Abu Dharr: smiling, guiding the lost, removing a stone or thorn from the road, pouring water into your brother's bucket |
+| Dua moments | The duas themselves are from hadith; the clips are recorded |
+
+Deliberately left out: Al-Fatiha as a surah-opening question, because whether the basmala is its
+first ayah is disputed between the schools. The travel dua is not in the pairing game yet,
+because its Arabic wording has not been checked against a source, and it will not be typed from
+memory.
 
 ## Wiring it into Rumman
 
@@ -84,6 +128,24 @@ Everything a teacher would change is in `levels.js`, in plain Malayalam and Arab
 - Stars (3 per game: learned it, played it, did it at home) are kept in `localStorage` on the
   device. Nothing leaves the page, nothing is sent anywhere, no ads, no chat.
 - The third star needs a grown-up, behind an arithmetic gate, the same as the parents page.
+
+## Fonts
+
+`fonts/amiri.woff2`, `fonts/manjari-400.woff2`, `fonts/manjari-700.woff2` are declared at the top of
+`style.css` with `@font-face`. There is no Google Fonts link anywhere in the set, so the page looks
+the same offline, on a school network that blocks fonts, and in the cached copy.
+
+Amiri is what makes the harakat sit correctly. Without it the browser falls back to a Malayalam or
+Latin face for Arabic, the marks collide with the letters, and the line reads as broken to anyone who
+reads Arabic. Every Arabic element is set at `line-height` 1.85 to 2.5 for the same reason.
+
+## The dua game's two blocks
+
+The pair game (`ദുആയുടെ നേരം`) shows the four moments in one labelled block and the four duas in a
+separate labelled block below, never as two columns side by side. Two columns invite reading across,
+and if the shuffled column happens to line up with the fixed one, a child can win by tapping straight
+down the rows. `pair()` in `games.js` reshuffles the duas until no dua sits in the same position as
+its own moment.
 
 ## Tested
 

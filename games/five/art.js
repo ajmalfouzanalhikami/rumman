@@ -79,6 +79,51 @@ const Art = (() => {
       <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
       ${crescent(34, 25, .9)}
       <path d="M12 46h40" stroke="${GREEN}" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>`,
+    wudu: `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
+      <path d="M20 16h16l-2 12H22z" fill="${GREEN}"/>
+      <path d="M28 16V10" stroke="${GREEN}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 34c5 7 7 10 7 13a7 7 0 01-14 0c0-3 2-6 7-13z" fill="${GOLD}"/>
+      <path d="M16 40c3 5 4 7 4 9" stroke="${GREY}" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`,
+    salah: `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
+      <path d="M14 52V30c0-10 8-16 18-16s18 6 18 16v22z" fill="${GREEN}"/>
+      <path d="M26 52V38c0-4 3-7 6-7s6 3 6 7v14z" fill="${CREAM}"/>
+      <path d="M14 52h36" stroke="${GOLD}" stroke-width="4"/></svg>`,
+    numbers: `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
+      <text x="32" y="44" text-anchor="middle" font-size="30" font-family="Amiri,serif" fill="${GREEN}">١٢٣</text></svg>`,
+    months: `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
+      <rect x="14" y="16" width="36" height="34" rx="6" fill="#fff" stroke="${GREEN}" stroke-width="3"/>
+      <path d="M14 26h36" stroke="${GREEN}" stroke-width="3"/>
+      <path d="M22 12v8M42 12v8" stroke="${GREEN}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="24" cy="36" r="3" fill="${GOLD}"/><circle cx="32" cy="36" r="3" fill="${GOLD}"/>
+      <circle cx="40" cy="36" r="3" fill="${GOLD}"/></svg>`,
+    week: `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
+      <circle cx="14" cy="32" r="4" fill="${GOLD}"/><circle cx="24" cy="32" r="4" fill="${GREEN}"/>
+      <circle cx="34" cy="32" r="4" fill="${GREEN}"/><circle cx="44" cy="32" r="4" fill="${GREEN}"/>
+      <circle cx="52" cy="32" r="4" fill="${GREEN}"/></svg>`,
+    pillars: `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
+      <path d="M12 52h40" stroke="${GREEN}" stroke-width="4" stroke-linecap="round"/>
+      <rect x="16" y="22" width="7" height="26" rx="3" fill="${GREEN}"/>
+      <rect x="28.5" y="22" width="7" height="26" rx="3" fill="${GREEN}"/>
+      <rect x="41" y="22" width="7" height="26" rx="3" fill="${GREEN}"/>
+      <path d="M12 20h40l-6-6H18z" fill="${GOLD}"/></svg>`,
+    iman: `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
+      ${crescent(34, 30, .75)}
+      <path d="M18 46h28" stroke="${GREEN}" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      <circle cx="22" cy="54" r="2.6" fill="${GOLD}"/><circle cx="32" cy="54" r="2.6" fill="${GOLD}"/>
+      <circle cx="42" cy="54" r="2.6" fill="${GOLD}"/></svg>`,
+    quran: `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
+      <path d="M32 20c-7-4-14-5-22-3v28c8-2 15-1 22 3z" fill="#fff" stroke="${GREEN}" stroke-width="3"/>
+      <path d="M32 20c7-4 14-5 22-3v28c-8-2-15-1-22 3z" fill="#fff" stroke="${GREEN}" stroke-width="3"/>
+      <path d="M32 20v28" stroke="${GREEN}" stroke-width="3"/>
+      <path d="M16 28h10M16 35h8M38 28h10M38 35h8" stroke="${GOLD}" stroke-width="2.5" stroke-linecap="round"/></svg>`,
     nobin: `<svg viewBox="0 0 64 64" aria-hidden="true">
       <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
       <rect x="18" y="29" width="30" height="24" rx="10" fill="none" stroke="${GREY}" stroke-width="5"/>
@@ -172,5 +217,9 @@ const Art = (() => {
 
   const icon = n => icons[n] || icons.dua;
   const scene = n => (scenes[n] || scenes.dua)();
-  return { logo, star, speaker, icon, scene, mosque, lantern, pencil, hands, crescent };
+  // വിളക്ക് ഒറ്റയ്ക്ക് - ഹോമിലെ കൂട്ടുകാരൻ. മുഖമില്ല, ജീവിയല്ല.
+  const lanternIcon = (lit = true) =>
+    `<svg class="lamp" viewBox="-18 -20 36 52" aria-hidden="true">${lantern(0, 0, 1, lit)}</svg>`;
+
+  return { logo, star, speaker, icon, scene, mosque, lantern, lanternIcon, pencil, hands, crescent };
 })();
