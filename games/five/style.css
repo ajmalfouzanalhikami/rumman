@@ -1,0 +1,192 @@
+:root{
+  --bg:#fff8ec; --ink:#263238; --soft:#5d6d66; --line:#f6d7de;
+  --maroon:#a4133c; --rose:#c9184a; --green:#0b5a43; --mint:#e4f2ec;
+  --gold:#e9b44c; --goldsoft:#fff0c9; --card:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:Manjari,system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:19px; line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+main{display:block;max-width:760px;margin:0 auto;padding:0 0 3rem}
+main:focus{outline:none}
+h1,h2,h3{margin:.2em 0;line-height:1.25}
+h1{font-size:clamp(1.6rem,6vw,2.3rem);color:var(--maroon)}
+h2{font-size:clamp(1.25rem,4.6vw,1.6rem);color:var(--green)}
+p{margin:.5em 0}
+.ar{font-family:Amiri,'Traditional Arabic',serif;direction:rtl;font-size:1.9rem;line-height:2.1}
+small{font-size:.82em;color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.7rem 1rem;background:rgba(255,248,236,.96);border-bottom:3px solid var(--line);
+  position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:.5rem;min-height:48px}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font-size:1.25rem;color:var(--maroon);font-weight:800;line-height:1.1}
+.brand b span{display:block;font-size:.62em;color:var(--green);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:.3rem;background:#fff;border:3px solid var(--line);
+  border-radius:999px;padding:.25rem .8rem;font-weight:800;color:var(--maroon);min-height:44px}
+.pill svg{width:22px;height:22px}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:1.5rem 1.1rem 1.2rem;border-radius:0 0 34px 34px;
+  background:radial-gradient(circle at 20% 0%,#ffd6e0,transparent 45%),
+             radial-gradient(circle at 85% 10%,#ffe9a8,transparent 45%)}
+.hero p{color:var(--soft);max-width:34rem;margin:.4rem auto 0}
+.cards{display:grid;gap:.9rem;padding:1rem}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:grid;grid-template-columns:62px 1fr;gap:.3rem .9rem;align-items:center;background:var(--card);
+  border:3px solid var(--line);border-radius:26px;padding:.9rem 1rem;text-align:left;width:100%;
+  box-shadow:0 10px 24px rgba(164,19,60,.08);min-height:104px;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .pic{width:62px;height:62px;flex:none;border-radius:18px;background:var(--mint);
+  display:grid;place-items:center;overflow:hidden}
+.card .pic svg{width:52px;height:52px}
+.card b{display:block;color:var(--maroon);font-size:1.06rem;line-height:1.35}
+.card small{display:block;font-size:.88em;line-height:1.45}
+.card .st{grid-column:2;display:flex;gap:.15rem}
+.card .st svg{width:24px;height:24px}
+
+
+/* ---------- stage / play ---------- */
+.stage{padding:0}
+.bar{display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem}
+.bar h1{font-size:1rem;margin:0;flex:1;text-align:center;color:var(--maroon);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bare{background:none;border:0;padding:.5rem .6rem;font-weight:700;color:var(--green);
+  min-height:48px;border-radius:14px}
+.bare:hover{background:var(--mint)}
+.dots{height:8px;background:var(--line);border-radius:99px;margin:0 1rem;overflow:hidden}
+.dots i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.play{padding:.6rem 1rem 1rem}
+.play>h2{text-align:center;margin:.2rem 0 .1rem}
+.tell{text-align:center;color:var(--soft);min-height:1.6em;margin:.1rem 0 .7rem;font-weight:700}
+
+/* ---------- generic tiles ---------- */
+.tiles{display:grid;gap:.7rem}
+.tiles.two{grid-template-columns:1fr 1fr}
+.tiles.three{grid-template-columns:repeat(3,1fr)}
+.tile{background:#fff;border:3px solid var(--line);border-radius:22px;padding:.8rem .6rem;
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;font-weight:700;
+  min-height:92px;justify-content:center;color:var(--ink);transition:transform .12s,border-color .12s}
+.tile:hover{border-color:#eeb9c6}
+.tile svg{width:46px;height:46px}
+.tile .ar{font-size:1.5rem}
+.tile.done{border-color:var(--green);background:var(--mint)}
+.tile.hint{border-color:var(--gold);background:var(--goldsoft);animation:hint 1s ease-in-out 2}
+.tile[disabled]{opacity:.55}
+@keyframes hint{50%{transform:scale(1.05)}}
+
+/* the gentle no: a small wobble, never red */
+.no{animation:no .42s ease}
+@keyframes no{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-1.5deg)}
+  60%{transform:translateX(6px) rotate(1.5deg)}80%{transform:translateX(-3px)}}
+
+/* ---------- learn card ---------- */
+.les{padding:.8rem 1rem 1.4rem}
+.les .art{display:grid;place-items:center;background:var(--mint);border-radius:28px;padding:1rem;margin-bottom:.8rem}
+.les .art svg{width:min(240px,62vw);height:auto}
+.say{background:#fff;border:3px solid var(--line);border-radius:22px;padding:.8rem 1rem;margin:.7rem 0}
+.say .ar{font-size:1.7rem;margin:0}
+.say .tr{color:var(--soft);font-size:.9em;margin:0}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+.row.end{justify-content:flex-end;margin-top:1rem}
+button.go{background:var(--rose);color:#fff;border:0;border-radius:999px;padding:.7rem 1.5rem;
+  font-weight:800;min-height:54px}
+button.go.green{background:var(--green)}
+button.sun{background:var(--gold);color:#4a3200;border:0;border-radius:999px;padding:.7rem 1.4rem;
+  font-weight:800;min-height:54px;display:inline-flex;align-items:center;gap:.4rem}
+button.sun svg{width:24px;height:24px}
+button.quiet{background:#fff;border:3px solid var(--line);border-radius:999px;padding:.6rem 1.2rem;
+  font-weight:700;color:var(--green);min-height:52px}
+
+/* ---------- win ---------- */
+.win{padding:1.4rem 1.1rem;text-align:center}
+.win .big svg{width:min(230px,58vw);height:auto}
+.win h1{font-size:clamp(1.5rem,5.5vw,2rem)}
+.stars{display:inline-flex;gap:.2rem}
+.stars svg{width:34px;height:34px}
+.win .card2{background:#fff;border:3px solid var(--line);border-radius:26px;padding:1rem 1.1rem;
+  margin:1rem 0;text-align:left}
+.win .card2 h2{font-size:1.1rem;margin-bottom:.2rem}
+
+/* ---------- grown-ups ---------- */
+.par{padding:0 1rem 2rem}
+.par section{background:#fff;border:3px solid var(--line);border-radius:24px;padding:1rem 1.1rem;margin:.9rem 0}
+.par h2{font-size:1.15rem}
+.par p{color:var(--soft);font-size:.95em}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,2rem);opacity:0;
+  background:#263238;color:#fff;padding:.7rem 1.1rem;border-radius:999px;max-width:92vw;
+  text-align:center;font-size:.9em;transition:opacity .25s,transform .25s;pointer-events:none;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- gate ---------- */
+dialog{border:0;border-radius:26px;padding:1.3rem;max-width:min(420px,92vw);background:#fff;
+  box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:inherit;color:var(--ink)}
+dialog::backdrop{background:rgba(38,50,56,.5)}
+dialog h2{font-size:1.15rem;color:var(--maroon)}
+dialog label{display:block;margin:.6rem 0 .3rem;font-weight:700}
+dialog input{width:100%;font:inherit;padding:.6rem .8rem;border:3px solid var(--line);
+  border-radius:16px;font-size:1.2rem;min-height:54px}
+dialog .err{color:var(--rose);font-weight:700;min-height:1.4em;margin:.3rem 0;font-size:.9em}
+dialog .row{justify-content:flex-end;margin-top:.4rem}
+
+/* reduced motion: the wobble becomes a soft border pulse */
+@media (prefers-reduced-motion:reduce){
+  .no{animation:none;border-color:var(--gold);background:var(--goldsoft)}
+  .tile.hint{animation:none}
+  .dots i{transition:none}
+}
+
+/* ---------- 1. അക്ഷരം വരയ്ക്കാം ---------- */
+.tracebox{display:grid;place-items:center;margin:.2rem auto .4rem;max-width:420px}
+.tracebox svg{width:100%;height:auto;aspect-ratio:1/1;background:#fff;border:3px solid var(--line);
+  border-radius:28px;touch-action:none;cursor:crosshair;display:block}
+.ltr{text-align:center;font-family:Amiri,serif;font-size:3.4rem;color:var(--green);margin:0 0 .5rem;line-height:1.4}
+
+/* ---------- 2. കലിമ ചേർക്കാം ---------- */
+.slots{display:grid;gap:.4rem;margin:0 0 .8rem}
+.slot{border:3px dashed var(--line);border-radius:16px;min-height:50px;display:flex;
+  align-items:center;justify-content:center;gap:.5rem;padding:.25rem .7rem;background:#fffdf8}
+.slot{position:relative}
+.slot i{font-style:normal;font-weight:800;color:var(--soft);font-size:.8em;position:absolute;left:.7rem}
+.slot .ar{font-size:1.35rem;margin:0;line-height:1.7;text-align:center}
+.slot.filled{border-style:solid;border-color:var(--green);background:var(--mint)}
+.bank{display:grid;gap:.55rem}
+.tile.wide{gap:.15rem;padding:.5rem .8rem;min-height:62px}
+.tile.wide .ar{font-size:1.6rem;margin:0;line-height:1.7;text-align:center}
+.tile.wide .ml{font-size:.82em;color:var(--soft);text-align:center;line-height:1.4}
+.full{background:#fff;border:3px solid var(--green);border-radius:22px;padding:.8rem 1rem;margin-top:.9rem}
+.full .ar{font-size:1.35rem;margin:0 0 .3rem;line-height:1.9;text-align:center}
+.full p{margin:0;color:var(--soft);font-size:.9em;text-align:center}
+
+/* ---------- 3. പള്ളിയിലെ അദബ് ---------- */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0 0 .9rem}
+.bin{background:#fff;border:3px solid var(--line);border-radius:22px;padding:.55rem .4rem;
+  display:flex;flex-direction:column;align-items:center;gap:.15rem;font-weight:800;
+  color:var(--green);min-height:104px;justify-content:center;line-height:1.3;font-size:.92em}
+.bin[data-b="no"]{color:var(--green)}
+.bin svg{width:42px;height:42px}
+.bin.hint{border-color:var(--gold);background:var(--goldsoft)}
+.items{display:grid;gap:.5rem}
+.item{background:#fff;border:3px solid var(--line);border-radius:20px;padding:.65rem .9rem;
+  text-align:left;font-weight:700;min-height:56px;display:flex;align-items:center;
+  line-height:1.4;transition:opacity .3s,transform .2s}
+.item.sel{border-color:var(--green);background:var(--mint);transform:scale(1.01)}
+.item.gone{opacity:0;transform:scale(.96);pointer-events:none}
+
+/* ---------- 4. ഏതു ദുആ? ---------- */
+.scene{max-width:440px;margin:0 auto .8rem}
+.scene svg{width:100%;height:auto;display:block;border-radius:26px}
+
+/* ---------- 5. നോമ്പിന്റെ ദിവസം ---------- */
+.daybox{max-width:460px;margin:0 auto .7rem}
+.daybox svg{width:100%;height:auto;display:block;border-radius:26px;touch-action:none;cursor:grab}
+.mark text{font-family:Manjari,sans-serif}
+.mark circle.now{animation:hint 1.2s ease-in-out infinite}
