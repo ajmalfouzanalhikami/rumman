@@ -15,6 +15,7 @@ a grown-up gate before anything grown-up.
 | `audio.js` | The audio rules (see below). |
 | `games.js` | The five game functions, each `fn(root, cfg, done)`. |
 | `app.js` | Home, learn card, play, star screen, grown-ups page, the gate, saved stars. |
+| `build.sh` | Stamps `sw.js` with a hash of the files. Run it before every publish. |
 | `sw.js` | Offline cache. On first load it stores the app, the three fonts and all 18 clips, so the games work with no connection afterwards. |
 | `audio/` | 18 recorded clips, one voice, 186 KB in total. See below. |
 | `fonts/` | Three font files, 244 KB in total: Amiri (Arabic, subset) and Manjari 400/700 (Malayalam). Bundled, so nothing loads from Google. See below. |
@@ -128,6 +129,21 @@ Everything a teacher would change is in `levels.js`, in plain Malayalam and Arab
 - Stars (3 per game: learned it, played it, did it at home) are kept in `localStorage` on the
   device. Nothing leaves the page, nothing is sent anywhere, no ads, no chat.
 - The third star needs a grown-up, behind an arithmetic gate, the same as the parents page.
+
+## Releasing - one command
+
+Run `./build.sh` before every publish. It reads every file in the folder, computes a short hash of
+their contents, and writes that hash into `sw.js` as `const BUILD`. The cache name is built from it,
+so a changed game file means a changed cache, and a child who comes back gets the new file instead
+of the one their browser saved months ago.
+
+The trap this closes: the cache name used to be a fixed string. It only refreshed when the list of
+cached files happened to change, so a corrected word in `levels.js` could sit unseen on a child's
+tablet forever. The stamp makes that impossible without anyone remembering to bump it.
+
+`sw.js` also fetches the app files from the network first and falls back to the cache, so even a
+release published without running `build.sh` reaches an online visitor on their next load. Offline
+play still works from the cache.
 
 ## Fonts
 

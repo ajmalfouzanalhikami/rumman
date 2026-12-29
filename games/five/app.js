@@ -65,6 +65,16 @@ function earn(secs, clean) {
   return got;
 }
 
+/* അപൂർവ്വമായ ഒരു നേരം: പത്തിൽ ഒരു പ്രാവശ്യം ഒരു പൊൻ വിളക്ക്. ഒരു ജീവിയുമില്ല, ഒരു നഷ്ടവുമില്ല. */
+let surpriseRolled = false;
+function surprise() {
+  if (surpriseRolled) return '';
+  surpriseRolled = true;
+  if (Math.random() > 0.1) return '';
+  State.surprise = (State.surprise || 0) + 1; save();
+  return `<p class="surprise">${Art.lanternIcon(true)}<span>ഒരു പൊൻ വിളക്ക്! ഇന്ന് കൊള്ളാം.</span></p>`;
+}
+
 /* അറബി ശബ്ദം ഇല്ലെങ്കിൽ ഒരു വരി - ടോസ്റ്റല്ല, ബട്ടണിനെ മൂടില്ല. */
 const voiceLine = () => Sound.noArabic
   ? '<p class="voicenote">ഈ ഉപകരണത്തിൽ അറബി ശബ്ദം ഇല്ല. ഒരു മുതിർന്നയാൾ വായിച്ചു കേൾപ്പിക്കാം.</p>' : '';
@@ -201,6 +211,7 @@ function play(g) {
   screen(`<div class="stage">${bar(g.title, 40, 'home', true)}<div class="play"></div></div>`);
   app.querySelector('[data-back]').onclick = () => { history.replaceState(null, '', '#/'); home(); }; // a child can always leave a game
   RG.misses = 0;
+  surpriseRolled = false;
   t0 = Date.now();
   const chip = $('#clock');
   tick = setInterval(() => { if (chip.isConnected) chip.textContent = mmss(Math.floor((Date.now() - t0) / 1000)); }, 1000);
@@ -224,6 +235,7 @@ function win(g) {
     <div class="big">${Art.scene(g.icon)}</div>
     <h1>${allDone ? 'എല്ലാ കളിയും കഴിഞ്ഞു!' : 'മാഷാ അല്ലാഹ്, കൊള്ളാം!'}</h1>
     ${starRow(g)}
+    ${surprise()}
     <p class="time">നേരം ${mmss(secs)}${better ? ' · പുതിയ വേഗം!' : ` · മുൻപ് ${mmss(prev)}`}${State.clean > 1 ? ` · ${State.clean} കളി തുടർച്ച` : ''}</p>
     ${got.length ? `<p class="badgenew">പുതിയ ബാഡ്ജ്: ${got.join(', ')}</p>` : ''}
     ${voiceLine()}
@@ -281,4 +293,8 @@ addEventListener('hashchange', () => {
 });
 
 // ഓഫ്ലൈനായി കളിക്കാൻ: ഒരു പ്രാവശ്യം തുറന്നാൽ എല്ലാം ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കും.
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* offline caching is optional */ });
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => { /* offline caching is optional */ });
+  // പുതിയ പതിപ്പ് എത്തിയാൽ അടുത്ത തവണ തുറക്കുമ്പോൾ തന്നെ അത് കിട്ടും.
+  navigator.serviceWorker.addEventListener('controllerchange', () => { /* no reload: the games hold no long state */ });
+}

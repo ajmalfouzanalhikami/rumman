@@ -1,7 +1,12 @@
 // ഒരു പ്രാവശ്യം തുറന്നാൽ പിന്നെ ഇന്റർനെറ്റ് ഇല്ലാതെയും കളി നടക്കും.
-// എല്ലാ ഫയലും, ശബ്ദ ക്ലിപ്പുകളും ഉൾപ്പെടെ, ആദ്യ തവണ തന്നെ ഇവിടെ സൂക്ഷിക്കും.
-const V = 'rumman-games-v1';
-const FILES = [
+//
+// BUILD: ഓരോ റിലീസിലും ഇത് മാറണം. കൈകൊണ്ട് മാറ്റേണ്ടതല്ല - `./build.sh` ഇത്
+// ഫയലുകളുടെ ഉള്ളടക്കത്തിൽ നിന്ന് കണക്കാക്കി എഴുതും. മുദ്ര മാറിയില്ലെങ്കിൽ
+// പഴയ കാഷെ തന്നെ തുടരും, കുട്ടികൾക്ക് പഴയ ഫയൽ കിട്ടും.
+const BUILD = '4b0028bbf7ec';
+const V = 'rumman-games-' + BUILD;
+
+const SHELL = [
   './',
   'index.html',
   'style.css',
@@ -10,6 +15,9 @@ const FILES = [
   'audio.js',
   'games.js',
   'app.js',
+];
+
+const MEDIA = [
   'fonts/amiri.woff2',
   'fonts/manjari-400.woff2',
   'fonts/manjari-700.woff2',
@@ -33,6 +41,8 @@ const FILES = [
   'audio/wake.mp3',
 ];
 
+const FILES = [...SHELL, ...MEDIA];
+
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
@@ -45,12 +55,32 @@ self.addEventListener('activate', e => {
   );
 });
 
+// ആപ്പിന്റെ ഫയലുകൾ: ആദ്യം ഇന്റർനെറ്റ്, കിട്ടിയില്ലെങ്കിൽ കാഷെ. അതുകൊണ്ട് ഒരു ഫയൽ
+// മാറിയാൽ അടുത്ത തവണ ഓൺലൈനിൽ തുറക്കുമ്പോൾ തന്നെ പുതിയത് കിട്ടും.
+// ശബ്ദവും ഫോണ്ടും: ആദ്യം കാഷെ (അവ മാറില്ല).
+const isShell = url => SHELL.some(f => url.endsWith('/' + f.replace(/^\.\//, '')) || (f === './' && url.endsWith('/')));
+
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return; // ഖുർആൻ വായന ഒരിക്കലും കാഷെ ചെയ്യില്ല
+
+  if (isShell(url.pathname + (url.pathname.endsWith('/') ? '' : ''))) {
+    e.respondWith(
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(V).then(c => c.put(req, copy));
+        return res;
+      }).catch(() => caches.match(req).then(hit => hit || caches.match('index.html')))
+    );
+    return;
+  }
+
   e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+    caches.match(req).then(hit => hit || fetch(req).then(res => {
       const copy = res.clone();
-      caches.open(V).then(c => c.put(e.request, copy));
+      caches.open(V).then(c => c.put(req, copy));
       return res;
     }).catch(() => caches.match('index.html')))
   );

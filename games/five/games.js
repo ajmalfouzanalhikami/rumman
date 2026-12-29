@@ -659,9 +659,31 @@ const Games = (() => {
         Sound.chime();
         tell('ശരി! ഇത് ദാനമാണ്.');
         i++; miss = 0;
-        later(root, () => { if (i < rounds.length) round(); else done(); }, 1200);
+        later(root, () => { if (i < rounds.length) round(); else if (cfg.wrong) spot(cfg.wrong); else done(); }, 1200);
       });
     };
+
+    // ഒരു കളി തലകീഴായി: മൂന്നിൽ രണ്ട് നല്ലത്, ഒന്ന് നബി ﷺ പഠിപ്പിച്ചതല്ല.
+    // ശരിയായ ഉത്തരം "തെറ്റായത്" ആണ് - അതുകൊണ്ട് ഇവിടെ ചുവപ്പോ ക്രോസോ ഇല്ല, ഇളക്കം മാത്രം.
+    function spot(W) {
+      const opts = shuffle([W.bad, ...W.good]);
+      const tell = frame(root, 'ഒന്ന് ശരിയല്ല',
+        `<div class="tiles">${opts.map((o, n) => `<button class="tile wide" data-o="${n}"><span class="big">${o}</span></button>`).join('')}</div>`);
+      tell(W.ask);
+      root.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+        if (b.classList.contains('done')) return;
+        if (opts[+b.dataset.o] !== W.bad) {
+          wobble(b);
+          tell('ഇത് നബി ﷺ പഠിപ്പിച്ചതാണ്. ഒന്നു കൂടി നോക്കൂ!');
+          return;
+        }
+        b.classList.add('done');
+        Sound.chime();
+        tell(W.tell);
+        later(root, done, 1600);
+      });
+    }
+
     round();
   }
 
