@@ -1,109 +1,293 @@
 <!DOCTYPE html><html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rumman റുമ്മാൻ | കുട്ടികൾക്കുള്ള ഇസ്‌ലാമിക പഠനം</title><meta name="description" content="Rumman, Malayalam Islamic learning for kids.">
+<title>Rumman റുമ്മാൻ | കുട്ടികൾക്കുള്ള ഇസ്‌ലാമിക പഠനം</title><meta name="description" content="Rumman, Malayalam Islamic learning for kids: lessons in order, games, Arabic letters.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}body{margin:0;font-family:Manjari,system-ui,sans-serif;background:#fff8ec;color:#263238;font-size:19px;line-height:1.75}
-a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.1rem;background:rgba(255,248,236,.94);backdrop-filter:blur(10px);border-bottom:3px solid #f3c6cf}
-.logo{font-size:1.7rem;font-weight:800;color:#a4133c}.logo span{color:#0b5a43}
-nav{display:flex;gap:1rem;font-weight:700}nav a{min-height:48px;display:flex;align-items:center}
-.btn{display:inline-flex;min-height:56px;align-items:center;justify-content:center;padding:.8rem 1.7rem;border-radius:999px;background:#c9184a;color:#fff;font-weight:800;border:0;font-size:1.05rem;cursor:pointer}
-.btn.green{background:#0b5a43}.btn.gold{background:#e9b44c;color:#4a3200}
-.hero{text-align:center;padding:3.5rem 1.2rem;background:radial-gradient(circle at 15% 20%,#ffd6e0,transparent 40%),radial-gradient(circle at 85% 10%,#ffe9a8,transparent 40%),linear-gradient(180deg,#fff1f2,#fff8ec)}
-.hero .fruit{font-size:5.5rem;line-height:1}
-h1{font-size:clamp(2.6rem,8vw,4.6rem);margin:.4rem 0;color:#a4133c;line-height:1.15}
-h1 .ar{color:#0b5a43}
-.lede{max-width:40rem;margin:auto;color:#5d6d66;font-size:1.2rem}
-section{max-width:1080px;margin:auto;padding:3rem 1.2rem}
-h2{text-align:center;font-size:clamp(1.9rem,5vw,2.7rem);color:#0b5a43;margin:.3rem 0}
-.sub{text-align:center;color:#5d6d66;max-width:42rem;margin:0 auto 1.8rem}
-.grid{display:grid;gap:1rem}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr 1fr}}
-.card{background:#fff;border:3px solid #f6d7de;border-radius:30px;padding:1.5rem;box-shadow:0 14px 34px rgba(164,19,60,.10)}
-a.card{display:block;min-height:120px}a.card:hover{transform:translateY(-3px)}
-.card h3{margin:.4rem 0;color:#a4133c;font-size:1.45rem}.card p{color:#5d6d66}
-.icon{font-size:2.4rem}.age{font-size:2rem;font-weight:800;color:#c9184a}
-.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.7rem}
-.letter{background:#fff;border:3px solid #f3c6cf;border-radius:22px;text-align:center;padding:1rem .3rem;min-height:96px}
-.letter b{display:block;font-size:2.2rem;color:#0b5a43}.letter span{color:#8a6d3b;font-weight:700}
-.dua{background:linear-gradient(140deg,#a4133c,#c9184a);color:#fff;border-radius:34px;padding:2.4rem 1.6rem;text-align:center}
-.dua h2{color:#fff}.dua .arabic{font-size:2rem;line-height:1.9}
-article{max-width:760px;margin:auto;padding:2.4rem 1.2rem 4rem;font-size:1.22rem}
-article h1{font-size:2.6rem}article h2{text-align:left;font-size:1.8rem;margin-top:2rem}
-.back{display:inline-flex;min-height:52px;align-items:center;font-weight:800;color:#a4133c}
-footer{background:#06392b;color:#d8eadf;text-align:center;padding:2.6rem 1.2rem}
-footer a{color:#f3c6cf;font-weight:800}
-@media(max-width:640px){nav{display:none}header{justify-content:center}}
+<style>
+:root{
+  --bg:#fff8ec; --ink:#263238; --soft:#5d6d66; --line:#f6d7de;
+  --maroon:#a4133c; --rose:#c9184a; --green:#0b5a43; --mint:#e4f2ec;
+  --gold:#e9b44c; --goldsoft:#fff0c9; --card:#fff;
+  --r:26px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manjari,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+h1,h2,h3{margin:0;line-height:1.22}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);color:var(--maroon)}
+h2{font-size:clamp(1.7rem,6vw,2.4rem);color:var(--green)}
+h3{font-size:1.25rem;color:var(--maroon)}
+p{margin:.4em 0}
+small{font-size:.84em;color:var(--soft)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:999;background:#fff;padding:12px;border-radius:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:14px}
 
-/* Realistic pomegranate interior */
-.pom{max-width:min(680px,100%);margin:2.2rem auto 0;position:relative;padding-top:58px;text-align:center;filter:drop-shadow(0 34px 34px rgba(90,4,32,.28))}
-.calyx{position:absolute;top:0;left:50%;transform:translateX(-50%) rotate(-2deg);width:168px;height:88px;z-index:3;background:
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;
+  padding:.6rem 1rem;background:rgba(255,248,236,.95);backdrop-filter:blur(10px);border-bottom:3px solid var(--line)}
+.logo{display:flex;align-items:center;gap:.45rem;font-size:1.5rem;font-weight:800;color:var(--maroon);min-height:48px}
+.logo b{font-weight:800}.logo span{color:var(--green)}
+nav{display:flex;gap:1rem;font-weight:700}
+nav a{min-height:48px;display:flex;align-items:center}
+.btn{display:inline-flex;min-height:56px;align-items:center;justify-content:center;gap:.5rem;
+  padding:.8rem 1.7rem;border-radius:999px;background:var(--rose);color:#fff;font-weight:800;border:0;
+  font-size:1.05rem;cursor:pointer;transition:transform .15s ease,filter .15s ease;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn.green{background:var(--green)}
+.btn.gold{background:var(--gold);color:#4a3200}
+.btn.big{font-size:clamp(1.3rem,5.6vw,1.8rem);min-height:84px;padding:1rem 2.4rem;border-radius:34px;
+  box-shadow:0 16px 34px rgba(164,19,60,.28)}
+
+/* ---------- one idea per screen ---------- */
+section{padding:2.9rem 1.1rem;max-width:900px;margin:auto}
+@supports not (min-height:100svh){.hero{min-height:calc(100vh - 84px)}}
+.hero,.band,.band2{max-width:none;margin:0}
+.hero>*,.band>*,.band2>*{max-width:900px;margin-left:auto;margin-right:auto}
+#ages{padding-top:4.2rem;padding-bottom:calc(96px + env(safe-area-inset-bottom));scroll-margin-top:12px}
+#lessons{padding-top:2.2rem}
+.band{background:linear-gradient(180deg,#fff1f2,#fff8ec)}
+.band2{background:linear-gradient(180deg,#fff8ec,#fff3e2)}
+.kicker{text-align:center;letter-spacing:.14em;font-weight:800;color:var(--rose);font-size:.86rem;text-transform:uppercase}
+.lead{text-align:center;color:var(--soft);max-width:36rem;margin:.7rem auto 0;font-size:1.08rem}
+
+/* ---------- the guide: a lantern, no face, no living thing ---------- */
+.guide{display:block;width:104px;height:132px;margin:0 auto .4rem;animation:sway 5.5s ease-in-out infinite;transform-origin:50% 0}
+.guide .glow{animation:glow 3.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:.85}}
+.guide-say{text-align:center;color:var(--green);font-weight:700;min-height:1.6em;margin:.2rem 0 0}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:2.4rem 1.1rem 3rem;min-height:calc(100svh - 84px);display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(circle at 18% 0%,#ffd6e0,transparent 46%),radial-gradient(circle at 84% 8%,#ffe9a8,transparent 46%),
+  linear-gradient(180deg,#fff1f2,#fff8ec)}
+.hero h1{margin:.2rem 0 .1rem}
+.hero .one{font-size:clamp(1.15rem,4.6vw,1.5rem);color:var(--soft);margin:.2rem auto 1.6rem;max-width:30rem}
+.hero .go{margin-top:.4rem}
+
+/* ---------- age picker ---------- */
+.ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.9rem;margin-top:1.6rem}
+.age{background:var(--card);border:3px solid var(--line);border-radius:var(--r);padding:1.1rem .7rem;text-align:center;
+  font-weight:800;cursor:pointer;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:.15rem;
+  color:var(--maroon);font-size:1.5rem;box-shadow:0 10px 24px rgba(164,19,60,.08);transition:transform .15s,border-color .15s}
+.age small{font-size:.62em;font-weight:700;color:var(--soft)}
+.age:hover{transform:translateY(-3px)}
+.age[aria-pressed="true"]{border-color:var(--rose);background:#fff6f8;box-shadow:0 16px 30px rgba(201,24,74,.22)}
+.age[aria-pressed="true"]::after{content:"✓";display:block;font-size:.8rem;color:var(--green)}
+
+/* ---------- the path ---------- */
+.path{display:grid;gap:.85rem;margin-top:1.6rem}
+.step{display:grid;grid-template-columns:64px 1fr 26px;gap:.2rem .9rem;align-items:center;background:var(--card);
+  border:3px solid var(--line);border-radius:var(--r);padding:.85rem .95rem;min-height:104px;
+  box-shadow:0 10px 24px rgba(164,19,60,.08);transition:transform .15s,border-color .15s,background .15s}
+.step:hover{transform:translateY(-2px);border-color:#efc2cd}
+.step .n{width:56px;height:56px;border-radius:18px;background:var(--mint);display:grid;place-items:center;
+  font-weight:800;color:var(--green);font-size:1.35rem}
+.step b{display:block;color:var(--maroon);font-size:1.16rem;line-height:1.3}
+.step small{display:block;font-size:.88em;line-height:1.45}
+.step .go{color:var(--rose);font-weight:800;font-size:1.4rem;justify-self:end}
+.step .k{display:block;font-size:.74em;font-weight:800;color:var(--rose);letter-spacing:.1em;margin-bottom:.1rem}
+.step .five{color:var(--green);font-weight:700;font-size:.92em}
+.step.mine{border-color:#f6d7de;background:#fffdf7}
+.step.start{border-color:var(--rose);background:#fff6f8;box-shadow:0 16px 30px rgba(201,24,74,.2)}
+.step .here{display:none;font-size:.78em;font-weight:800;color:#fff;background:var(--rose);border-radius:999px;padding:.1rem .6rem;margin-inline-start:.4rem}
+.step.start .here{display:inline-block}
+.strip{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.2rem}
+.chip{background:#fff;border:3px solid var(--line);border-radius:999px;padding:.4rem 1rem;font-weight:800;color:var(--maroon);min-height:48px;display:inline-flex;align-items:center;gap:.4rem}
+
+/* ---------- games front door ---------- */
+.door{display:block;background:linear-gradient(140deg,#a4133c,#c9184a);color:#fff;border-radius:34px;
+  padding:1.6rem 1.3rem;margin-top:1.6rem;box-shadow:0 20px 40px rgba(164,19,60,.3);transition:transform .15s}
+.door:hover{transform:translateY(-3px)}
+.door h3{color:#fff;font-size:clamp(1.5rem,5.4vw,2rem)}
+.door p{color:#ffe3ea}
+.door ul{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:.9rem 0 0}
+.door li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:.3rem .85rem;font-weight:700;font-size:.92rem}
+.door .cta{display:inline-flex;margin-top:1.1rem;background:#fff;color:var(--maroon);border-radius:999px;padding:.75rem 1.4rem;font-weight:800}
+.coming{background:#fff;border:3px dashed var(--line);border-radius:var(--r);padding:1.2rem;margin-top:1rem;text-align:center}
+.coming .dots{display:flex;gap:.4rem;justify-content:center;margin:.7rem 0 .3rem}
+.coming .dots i{width:16px;height:16px;border-radius:50%;background:var(--goldsoft);border:2px solid var(--gold)}
+.hub{margin-top:2.2rem}
+.hub h3{text-align:center;color:var(--green)}
+
+/* pomegranate, unchanged identity */
+.pom{max-width:min(620px,100%);margin:1.4rem auto 0;position:relative;padding-top:58px;text-align:center;filter:drop-shadow(0 34px 34px rgba(90,4,32,.28))}
+.calyx{position:absolute;top:0;left:50%;transform:translateX(-50%) rotate(-2deg);width:150px;height:80px;z-index:3;background:
  radial-gradient(ellipse at 50% 92%,#3d0618 0 18%,transparent 42%),
  linear-gradient(90deg,#4a071e,#8f1038 28%,#c9184a 50%,#7a0c2e 74%,#3d0618),
  repeating-linear-gradient(96deg,rgba(255,205,170,.16) 0 3px,transparent 3px 13px);
  clip-path:polygon(0 100%,5% 42%,14% 78%,24% 18%,35% 66%,46% 4%,55% 60%,66% 10%,76% 70%,87% 24%,94% 72%,100% 100%,88% 92%,70% 100%,50% 94%,30% 100%,12% 92%);
  box-shadow:inset 0 -14px 18px rgba(0,0,0,.45)}
 .calyx::after{content:"";position:absolute;left:50%;bottom:2px;width:58px;height:22px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#1f020d,#5c0a26 58%,transparent 72%);opacity:.85}
-.rind{position:relative;isolation:isolate;overflow:hidden;padding:clamp(16px,4vw,30px);border-radius:49% 51% 52% 48%/43% 44% 57% 56%;
+.rind{position:relative;isolation:isolate;overflow:hidden;padding:clamp(16px,4vw,28px);border-radius:49% 51% 52% 48%/43% 44% 57% 56%;
  background:
   radial-gradient(circle at 18% 12%,rgba(255,190,170,.55),transparent 24%),
   radial-gradient(circle at 82% 88%,rgba(40,0,16,.72),transparent 42%),
   radial-gradient(circle at 50% 48%,#d81b52 0,#a4133c 48%,#720b2c 78%,#47061d 100%);
- box-shadow:0 30px 60px rgba(90,4,32,.38),inset 0 3px 5px rgba(255,220,200,.55),inset 0 -26px 42px rgba(35,0,14,.62),inset 18px 0 34px rgba(255,120,150,.18),inset -22px 0 38px rgba(35,0,14,.5)}
-.rind::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:screen;
- background:
-  radial-gradient(circle,rgba(255,225,190,.75) 0 1.2px,transparent 1.8px) 0 0/23px 19px,
-  radial-gradient(circle,rgba(90,4,32,.8) 0 1.4px,transparent 2.1px) 9px 7px/29px 25px,
-  linear-gradient(118deg,rgba(255,255,255,.34),transparent 30%,transparent 68%,rgba(255,170,150,.16))}
+ box-shadow:0 30px 60px rgba(90,4,32,.38),inset 0 3px 5px rgba(255,220,200,.55),inset 0 -26px 42px rgba(35,0,14,.62)}
 .rind::after{content:"";position:absolute;inset:9px;z-index:0;pointer-events:none;border-radius:inherit;
- box-shadow:inset 0 0 0 3px rgba(255,205,180,.28),inset 0 0 34px rgba(255,120,150,.28),inset 0 -18px 28px rgba(35,0,14,.55)}
-.membrane{position:relative;isolation:isolate;overflow:hidden;padding:clamp(26px,5vw,40px) clamp(14px,4vw,24px) clamp(34px,6vw,48px);
+ box-shadow:inset 0 0 0 3px rgba(255,205,180,.28),inset 0 -18px 28px rgba(35,0,14,.55)}
+.membrane{position:relative;isolation:isolate;overflow:hidden;padding:clamp(24px,5vw,36px) clamp(14px,4vw,22px);
  border-radius:47% 53% 50% 50%/41% 42% 58% 57%;
  background:
   radial-gradient(ellipse at 50% 42%,#fffaf0 0,#fff0d2 44%,#f7dcb2 76%,#e8bd8d 100%),
   repeating-linear-gradient(24deg,rgba(190,130,70,.14) 0 2px,transparent 2px 17px);
- box-shadow:inset 0 8px 22px rgba(255,255,255,.95),inset 0 -24px 38px rgba(171,105,55,.38),inset 20px 0 34px rgba(171,105,55,.24),inset -20px 0 34px rgba(171,105,55,.24),0 4px 18px rgba(70,20,10,.28)}
-.membrane::before{content:"";position:absolute;inset:-12%;z-index:0;pointer-events:none;opacity:.62;
- background:
-  conic-gradient(from 8deg at 50% 48%,transparent 0 11deg,rgba(255,252,238,.96) 11deg 15deg,rgba(203,145,82,.55) 15deg 17deg,transparent 17deg 58deg,rgba(255,252,238,.96) 58deg 62deg,rgba(203,145,82,.5) 62deg 64deg,transparent 64deg 119deg,rgba(255,252,238,.96) 119deg 124deg,rgba(203,145,82,.52) 124deg 126deg,transparent 126deg 183deg,rgba(255,252,238,.96) 183deg 187deg,rgba(203,145,82,.5) 187deg 189deg,transparent 189deg 244deg,rgba(255,252,238,.96) 244deg 249deg,rgba(203,145,82,.52) 249deg 251deg,transparent 251deg 307deg,rgba(255,252,238,.96) 307deg 311deg,rgba(203,145,82,.5) 311deg 313deg,transparent 313deg 360deg),
-  radial-gradient(ellipse at 50% 48%,transparent 0 34%,rgba(255,252,238,.75) 35% 38%,rgba(203,145,82,.38) 39%,transparent 42%,transparent 63%,rgba(255,252,238,.65) 64% 67%,rgba(203,145,82,.34) 68%,transparent 71%)}
-.membrane::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
- background:
-  radial-gradient(circle at 12% 22%,rgba(201,24,74,.5) 0 7px,rgba(255,170,190,.35) 8px,transparent 13px),
-  radial-gradient(circle at 88% 30%,rgba(164,19,60,.48) 0 6px,rgba(255,170,190,.3) 7px,transparent 12px),
-  radial-gradient(circle at 24% 88%,rgba(201,24,74,.42) 0 6px,transparent 12px),
-  radial-gradient(circle at 76% 90%,rgba(164,19,60,.45) 0 8px,transparent 14px),
-  radial-gradient(circle,rgba(190,130,70,.28) 0 1px,transparent 1.7px) 0 0/17px 15px}
-.seeds{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:11px;align-items:stretch}
-.seed{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:122px;padding:1rem .55rem;text-align:center;color:#fff;font-weight:800;font-size:1.02rem;line-height:1.32;text-shadow:0 2px 5px rgba(70,0,24,.72),0 0 12px rgba(70,0,24,.35);
- border:1px solid rgba(255,220,225,.42);
+ box-shadow:inset 0 8px 22px rgba(255,255,255,.95),inset 0 -24px 38px rgba(171,105,55,.38)}
+.seeds{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;align-items:stretch}
+.seed{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;
+ min-height:116px;padding:.9rem .5rem;text-align:center;color:#fff;font-weight:800;font-size:1rem;line-height:1.3;
+ text-shadow:0 2px 5px rgba(70,0,24,.72);border:1px solid rgba(255,220,225,.42);
  background:
   radial-gradient(ellipse 42% 26% at 30% 16%,rgba(255,255,255,.96),rgba(255,210,225,.55) 38%,transparent 72%),
   radial-gradient(ellipse 58% 42% at 72% 88%,rgba(255,105,145,.72),transparent 68%),
-  radial-gradient(circle at 50% 108%,#fff0d8 0 7%,rgba(255,190,170,.55) 13%,transparent 28%),
   linear-gradient(145deg,rgba(255,255,255,.28),transparent 34%,rgba(70,0,24,.34) 82%),
   radial-gradient(circle at 38% 30%,#ff7aa2 0,#ef2d63 34%,#c9184a 62%,#8f1038 86%,#5c0a26 100%);
  border-radius:62% 38% 56% 44%/54% 60% 40% 46%;
- box-shadow:inset 7px 10px 16px rgba(255,255,255,.42),inset -11px -16px 24px rgba(70,0,24,.62),inset 0 -4px 7px rgba(255,170,190,.4),0 13px 22px rgba(122,12,46,.34),0 3px 7px rgba(122,12,46,.3);
- transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
-.seed::before{content:"";position:absolute;left:13%;top:7%;width:38%;height:24%;border-radius:50%;transform:rotate(-24deg);pointer-events:none;z-index:0;
- background:radial-gradient(ellipse,rgba(255,255,255,.98),rgba(255,225,238,.42) 48%,transparent 74%);filter:blur(.4px)}
-.seed::after{content:"";position:absolute;right:12%;bottom:9%;width:17%;height:12%;border-radius:50%;transform:rotate(-18deg);pointer-events:none;z-index:0;
- background:radial-gradient(ellipse,rgba(255,235,242,.9),rgba(255,150,180,.28) 55%,transparent 76%)}
-.seed .ic{position:relative;z-index:1;font-size:2rem;line-height:1.15;filter:drop-shadow(0 3px 4px rgba(70,0,24,.55))}
-.seed:nth-child(3n){border-radius:44% 56% 62% 38%/60% 44% 56% 40%;transform:rotate(1.1deg) scale(.985);filter:saturate(1.12)}
-.seed:nth-child(4n){border-radius:56% 44% 40% 60%/44% 58% 42% 56%;transform:rotate(-1.2deg);filter:hue-rotate(-5deg) saturate(1.08)}
-.seed:nth-child(5n){border-radius:48% 52% 64% 36%/62% 48% 52% 38%;transform:rotate(.6deg) scale(1.015);filter:brightness(1.05)}
-.seed:nth-child(7n){filter:hue-rotate(6deg) saturate(.96) brightness(1.03)}
-.seed:hover,.seed:active{transform:scale(1.055) rotate(-.6deg);filter:brightness(1.12) saturate(1.14);box-shadow:inset 7px 10px 16px rgba(255,255,255,.48),inset -11px -16px 24px rgba(70,0,24,.55),0 18px 30px rgba(164,19,60,.42),0 0 24px rgba(255,70,120,.38)}
-.seed:focus-visible{outline:4px solid #e9b44c;outline-offset:4px}
-@media(max-width:560px){.pom{padding-top:48px}.calyx{width:132px;height:72px}.seeds{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px}.seed{min-height:108px;font-size:.96rem;padding:.85rem .4rem}.seed .ic{font-size:1.75rem}}
-@media(prefers-reduced-motion:reduce){.seed{transition:none}.seed:hover,.seed:active{transform:none}}
-</style></head><body><a class="skip" href="#main">ഉള്ളടക്കത്തിലേക്ക്</a>
-<header><a class="logo" href="index.html">🍎 Rumman <span>റുമ്മാൻ</span></a>
-<nav><a href="index.html#ages">പ്രായം</a><a href="index.html#lessons">പാഠങ്ങൾ</a><a href="index.html#games">കളികൾ</a><a href="index.html#letters">അക്ഷരങ്ങൾ</a><a href="index.html#parents">മാതാപിതാക്കൾ</a></nav>
-<button class="btn gold" onclick="toggleLang()" id="langBtn">English</button></header>
+ box-shadow:inset 7px 10px 16px rgba(255,255,255,.42),inset -11px -16px 24px rgba(70,0,24,.62),0 13px 22px rgba(122,12,46,.34);
+ transition:transform .18s ease,filter .18s ease}
+.seed .ic{position:relative;z-index:1;font-size:1.9rem;line-height:1.15}
+.seed:hover,.seed:active{transform:scale(1.05) rotate(-.6deg);filter:brightness(1.1) saturate(1.1)}
+.seed:nth-child(3n){border-radius:44% 56% 62% 38%/60% 44% 56% 40%}
+.seed:nth-child(4n){border-radius:56% 44% 40% 60%/44% 58% 42% 56%}
 
-<div class="hero">
-<h1>Rumman <span class="ar">റുമ്മാൻ</span></h1>
-<p class="lede" data-en="Sweet Islamic learning for kids. Stories, duas, Arabic letters and games.">കുട്ടികൾക്ക് മധുരമുള്ള ഇസ്‌ലാം പഠനം. കഥകൾ, ദുആകൾ, അറബി അക്ഷരങ്ങൾ, കളികൾ.</p>
+/* ---------- letters ---------- */
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.6rem;margin-top:1.4rem}
+.letter{background:#fff;border:3px solid var(--line);border-radius:20px;text-align:center;padding:.85rem .2rem;min-height:92px}
+.letter b{display:block;font-size:2rem;color:var(--green)}.letter span{color:#8a6d3b;font-weight:700;font-size:.9rem}
+
+/* ---------- dua ---------- */
+.dua{background:linear-gradient(140deg,#a4133c,#c9184a);color:#fff;border-radius:34px;padding:2.2rem 1.4rem;text-align:center}
+.dua h2{color:#fff}.dua .arabic{font-family:Amiri,serif;direction:rtl;font-size:2rem;line-height:1.9;margin:.6rem 0}
+
+/* ---------- parents / founder ---------- */
+.cards2{display:grid;gap:.9rem;margin-top:1.4rem}
+@media(min-width:720px){.cards2{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:3px solid var(--line);border-radius:var(--r);padding:1.3rem;box-shadow:0 10px 24px rgba(164,19,60,.08)}
+.founder{text-align:center;margin-top:2.4rem}
+.founder img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid var(--rose);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.founder h3{font-size:1.5rem;margin-top:.6rem;color:var(--green)}
+
+footer{background:#06392b;color:#d8eadf;text-align:center;padding:2.6rem 1.2rem}
+footer a{color:#f3c6cf;font-weight:800}
+@media(max-width:640px){nav{display:none}header{justify-content:space-between}}
+@media(max-height:720px){
+ .hero{padding:1rem .9rem 1.4rem}
+ .guide{width:74px;height:96px}
+ .hero h1{font-size:clamp(1.8rem,7vw,2.4rem)}
+ .hero .one{font-size:1rem;margin:.1rem auto .9rem}
+ .btn.big{min-height:70px;font-size:1.2rem;padding:.7rem 1.7rem;border-radius:26px}
+ #ages{padding-top:3rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body data-band="" data-nofind>
+<a class="skip" href="#main">ഉള്ളടക്കത്തിലേക്ക്</a>
+<header><a class="logo" href="index.html"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" style="flex:none">
+<circle cx="20" cy="24" r="14" fill="#c9184a"/>
+<circle cx="20" cy="24" r="14" fill="none" stroke="#a4133c" stroke-width="2"/>
+<ellipse cx="15" cy="18" rx="4" ry="5" fill="#ff7aa2" opacity=".55"/>
+<path d="M16 10 l4 -5 l4 5 l-2 3 h-4 z" fill="#0b5a43"/>
+<path d="M20 10 v-3" stroke="#0b5a43" stroke-width="2.5"/></svg> <b>Rumman <span>റുമ്മാൻ</span></b></a>
+<nav><a href="#lessons">പാഠങ്ങൾ</a><a href="#games">കളികൾ</a><a href="#letters">അക്ഷരങ്ങൾ</a><a href="#parents">മാതാപിതാക്കൾ</a></nav>
+<button class="btn gold" onclick="toggleLang()" id="langBtn" style="min-height:48px;padding:.5rem 1.1rem;font-size:.95rem">English</button></header>
+
+<main id="main">
+<section class="hero" id="start">
+<svg class="guide" viewBox="0 0 104 132" role="img" aria-label="വിളക്ക്">
+  <defs><radialGradient id="g1" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="100%" stop-color="#ffe9a8" stop-opacity="0"/>
+  </radialGradient></defs>
+  <circle class="glow" cx="52" cy="66" r="50" fill="url(#g1)"/>
+  <rect x="30" y="18" width="44" height="6" rx="3" fill="#a4133c"/>
+  <path d="M30 24 h44 l-5 10 h-34 z" fill="#c9184a"/>
+  <rect x="34" y="34" width="36" height="52" rx="14" fill="#e9b44c" opacity=".95"/>
+  <rect x="34" y="34" width="36" height="52" rx="14" fill="none" stroke="#a4133c" stroke-width="3"/>
+  <path d="M40 40 v40 M52 40 v40 M64 40 v40" stroke="#fff6e0" stroke-width="2" opacity=".75"/>
+  <path d="M30 86 h44 l5 10 h-54 z" fill="#c9184a"/>
+  <rect x="30" y="96" width="44" height="6" rx="3" fill="#a4133c"/>
+  <path d="M52 102 v14" stroke="#a4133c" stroke-width="3"/>
+  <circle cx="52" cy="120" r="5" fill="#e9b44c"/>
+</svg>
+<p class="kicker">റുമ്മാൻ · കുട്ടികൾക്ക്</p>
+<h1 data-en="Start here">ഇവിടെ തുടങ്ങൂ</h1>
+<p class="one" data-en="One thing at a time. Tell me your age and I will show you the way.">ഒരു നേരം ഒരു കാര്യം. നിന്റെ പ്രായം പറഞ്ഞാൽ ഞാൻ വഴി കാട്ടിത്തരാം.</p>
+<p class="go"><a class="btn big" href="#ages" data-en="Start here →">തുടങ്ങാം →</a></p>
+<p class="guide-say" id="say" aria-live="polite"></p>
+</section>
+
+<section class="band" id="ages">
+<p class="kicker" data-en="First">ആദ്യം</p>
+<h2 style="text-align:center" data-en="How old are you?">നിനക്ക് എത്ര വയസ്സ്?</h2>
+<p class="lead" data-en="Tap your age. The path below will point at your first lesson.">നിന്റെ പ്രായത്തിൽ തൊടൂ. താഴെയുള്ള വഴിയിൽ നിന്റെ ആദ്യ പാഠം അടയാളപ്പെടുത്തും.</p>
+<div class="ages" role="group" aria-label="പ്രായം">
+<button class="age" data-age="3-4" aria-pressed="false">3–4<small>വയസ്സ്</small></button>
+<button class="age" data-age="5-6" aria-pressed="false">5–6<small>വയസ്സ്</small></button>
+<button class="age" data-age="7-8" aria-pressed="false">7–8<small>വയസ്സ്</small></button>
+<button class="age" data-age="9-10" aria-pressed="false">9–10<small>വയസ്സ്</small></button>
+<button class="age" data-age="11-12" aria-pressed="false">11–12<small>വയസ്സ്</small></button>
+</div>
+</section>
+
+<section id="lessons">
+<p class="kicker" data-en="Then">പിന്നെ</p>
+<h2 style="text-align:center" data-en="Your path">നിന്റെ വഴി</h2>
+<p class="lead" data-en="Fourteen lessons, in order. One step at a time.">പതിനാല് പാഠങ്ങൾ, ക്രമത്തിൽ. ഒരു ഘട്ടം വീതം.</p>
+<div class="path">
+<a class="step" href="lessons/anju-karyangal/" data-r="1-3" data-i="1"><span class="n">🏠</span>
+<span><small class="k">പാഠം 1</small><b>ഇസ്ലാമിന്റെ അഞ്ച് കാര്യങ്ങൾ<span class="here">തുടങ്ങൂ</span></b><small>ശഹാദ · നമസ്കാരം · സകാത്ത് · നോമ്പ് · ഹജ്ജ്</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/allahu/" data-r="1-3" data-i="2"><span class="n">🌙</span>
+<span><small class="k">പാഠം 2</small><b>അല്ലാഹു ആരാണ്?<span class="here">തുടങ്ങൂ</span></b><small>ഒരാൾ മാത്രം. എല്ലാം അവൻ ഉണ്ടാക്കി, അവൻ കാണുന്നു, കേൾക്കുന്നു.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/nabiyodu/" data-r="1-3" data-i="3"><span class="n">🌹</span>
+<span><small class="k">പാഠം 3</small><b>നമ്മുടെ പ്രവാചകൻ<span class="here">തുടങ്ങൂ</span></b><small>മുഹമ്മദ് നബി ﷺ: ബാല്യം, സത്യസന്ധത, ഹിറ ഗുഹ, ആദ്യ വഹ്യ്.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/quran/" data-r="4-8" data-i="4"><span class="n">📖</span>
+<span><small class="k">പാഠം 4</small><b>ഖുർആൻ<span class="here">തുടങ്ങൂ</span></b><small>എന്താണ്, എങ്ങനെ വന്നു, എങ്ങനെ കൈകാര്യം ചെയ്യണം.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/namaskaram/" data-r="4-8" data-i="5"><span class="n">🧎</span>
+<span><small class="k">പാഠം 5</small><b>നമസ്കാരം<span class="here">തുടങ്ങൂ</span></b><small>വുദൂ, ഖിബ്ല, നിയ്യത്ത്, റുകൂഅ്, സുജൂദ്: ഘട്ടം ഘട്ടമായി.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/arabi/" data-r="4-8" data-i="6"><span class="n">🔤</span>
+<span><small class="k">പാഠം 6</small><b>അറബി അക്ഷരങ്ങൾ<span class="here">തുടങ്ങൂ</span></b><small>വലത്തുനിന്ന് ഇടത്തോട്ട്, അക്ഷരങ്ങൾ, ചെറിയ സ്വരങ്ങൾ.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/wudu/" data-r="6-14" data-i="7"><span class="n">💧</span>
+<span><small class="k">പാഠം 7</small><b>വുദൂ ചെയ്യാം<span class="here">തുടങ്ങൂ</span></b><small>ഏത് വെള്ളം, ഏത് ക്രമം, എത്ര തവണ.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/nomb/" data-r="6-14" data-i="8"><span class="n">🌙</span>
+<span><small class="k">പാഠം 8</small><b>നോമ്പ്<span class="here">തുടങ്ങൂ</span></b><small>എന്തിന് നോമ്പ്, റമളാൻ, ഈദ്.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/swabhavam/" data-r="4-8" data-i="9"><span class="n">😊</span>
+<span><small class="k">പാഠം 9</small><b>നല്ല സ്വഭാവം<span class="here">തുടങ്ങൂ</span></b><small>സത്യം, വാക്ക് പാലിക്കൽ, മാതാപിതാക്കളെ സഹായിക്കൽ.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/dua/" data-r="4-8" data-i="10"><span class="n">🤲</span>
+<span><small class="k">പാഠം 10</small><b>എന്റെ ദുആകൾ<span class="here">തുടങ്ങൂ</span></b><small>ദിവസത്തിലെ ചെറിയ ദുആകൾ.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/kalima/" data-r="6-14" data-i="11"><span class="n">☝️</span>
+<span><small class="k">പാഠം 11</small><b>കലിമകൾ<span class="here">തുടങ്ങൂ</span></b><small>ഏറ്റവും ചെറിയ വാക്കുകളിൽ ഈമാൻ.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/masjid/" data-r="6-14" data-i="12"><span class="n">🕌</span>
+<span><small class="k">പാഠം 12</small><b>പള്ളിയിലെ അദബ്<span class="here">തുടങ്ങൂ</span></b><small>പള്ളിയിൽ എങ്ങനെ നിൽക്കണം, എന്ത് പറയണം.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/mathapithakkal/" data-r="1-8" data-i="13"><span class="n">❤️</span>
+<span><small class="k">പാഠം 13</small><b>ഉമ്മയും ഉപ്പയും<span class="here">തുടങ്ങൂ</span></b><small>അവരോട് എങ്ങനെ പെരുമാറണം.</small></span><span class="go">→</span></a>
+<a class="step" href="lessons/nooh/" data-r="4-8" data-i="14"><span class="n">🚢</span>
+<span><small class="k">പാഠം 14</small><b>നൂഹ് നബി (അ)യുടെ കഥ<span class="here">തുടങ്ങൂ</span></b><small>കപ്പൽ, മഴ, കാത്തിരിപ്പ്.</small></span><span class="go">→</span></a>
+</div>
+<p style="text-align:center;margin:1.5rem auto 0;max-width:32rem"><a class="btn" style="width:100%" href="lessons/interactive/" data-en="16 interactive lessons ⭐">👆 കളിയായി പഠിക്കാം · 16 പാഠങ്ങൾ ⭐</a></p>
+<div class="strip">
+<span class="chip">⭐ <span data-en="My stars">എന്റെ നക്ഷത്രങ്ങൾ</span>: 0</span>
+<span class="chip">🔥 <span data-en="Streak">തുടർച്ച</span>: 0</span>
+<span class="chip">🏆 <span data-en="On this device">ഈ ഉപകരണത്തിൽ</span></span>
+</div>
+</section>
+
+<section class="band2" id="games">
+<p class="kicker" data-en="Play">കളിക്കാം</p>
+<h2 style="text-align:center" data-en="Games">കളികൾ</h2>
+<p class="lead" data-en="Five new games, made for small hands.">പുതിയ അഞ്ച് കളികൾ, ചെറിയ കൈകൾക്കായി.</p>
+<a class="door" href="games/five/">
+<h3 data-en="The five new games">പുതിയ അഞ്ച് കളികൾ</h3>
+<p data-en="Letters, kalima, mosque manners, duas, fasting.">അക്ഷരം വരയ്ക്കാം · കലിമ ചേർക്കാം · പള്ളിയിലെ അദബ് · ഏതു ദുആ? · നോമ്പിന്റെ ദിവസം</p>
+<ul><li>✏️ അക്ഷരം</li><li>🎨 കലിമ</li><li>🕌 അദബ്</li><li>🤲 ദുആ</li><li>🌙 നോമ്പ്</li></ul>
+<span class="cta" data-en="Play now →">കളിക്കാം →</span>
+</a>
+<div class="coming">
+<b data-en="Ten more games are coming">പത്ത് പുതിയ കളികൾ കൂടി വരുന്നു</b>
+<div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<small data-en="One at a time, checked before it goes live.">ഓരോന്നായി, ഉറപ്പിച്ച ശേഷം മാത്രം.</small>
+</div>
+<div class="hub">
+<h3 data-en="All the games (32)">എല്ലാ കളികളും · 32</h3>
+<p class="lead" data-en="The whole pomegranate. Pick a seed.">മുഴുവൻ റുമ്മാൻ. ഒരു വിത്തിൽ തൊടൂ.</p>
 <div class="pom"><div class="calyx"></div><div class="rind"><div class="membrane"><div class="seeds">
 <a class="seed" href="#lessons"><span class="ic">📖</span>പാഠങ്ങൾ</a>
 <a class="seed" href="games/"><span class="ic">🎮</span>കളികൾ</a>
@@ -111,24 +295,6 @@ footer a{color:#f3c6cf;font-weight:800}
 <a class="seed" href="lessons/interactive/"><span class="ic">⭐</span>നക്ഷത്ര പാഠങ്ങൾ</a>
 <a class="seed" href="#parents"><span class="ic">❤️</span>മാതാപിതാക്കൾ</a>
 <a class="seed" href="games/#tapstar"><span class="ic">🌙</span>നക്ഷത്ര കളി</a>
-</div></div></div></div>
-<p style="margin-top:1.6rem"><a class="btn" href="#lessons" data-en="Start learning ⭐">പഠനം തുടങ്ങാം ⭐</a> <a class="btn green" href="games/" data-en="Play 🎨">കളിക്കാം 🎨</a></p></div>
-
-<div style="max-width:1080px;margin:auto;padding:3rem 1.2rem 0"><h2 data-en="The five pillars of Islam">ഇസ്‌ലാമിന്റെ അഞ്ച് റുകനുകൾ</h2><p class="sub" data-en="Easy for kids: five simple things.">കുട്ടികൾക്ക് എളുപ്പത്തിൽ: അഞ്ച് ചെറിയ കാര്യങ്ങൾ</p><div class="grid"><div class="card"><div class="age" style="font-size:1.5rem">1</div><h3 data-en="Shahada">ശഹാദ</h3><p data-en="Allah is one; Muhammad ﷺ is His Messenger.">അല്ലാഹു ഒരുവൻ, മുഹമ്മദ് നബി ﷺ ദൂതൻ</p></div><div class="card"><div class="age" style="font-size:1.5rem">2</div><h3 data-en="Salah">നമസ്കാരം</h3><p data-en="Five times a day.">ദിവസം അഞ്ച് നേരം</p></div><div class="card"><div class="age" style="font-size:1.5rem">3</div><h3 data-en="Zakah">സകാത്ത്</h3><p data-en="Give to those in need.">പാവങ്ങൾക്ക് കൊടുക്കുക</p></div><div class="card"><div class="age" style="font-size:1.5rem">4</div><h3 data-en="Fasting">നോമ്പ്</h3><p data-en="Fast in Ramadan.">റമദാനിൽ നോമ്പ് നോൽക്കുക</p></div><div class="card"><div class="age" style="font-size:1.5rem">5</div><h3 data-en="Hajj">ഹജ്ജ്</h3><p data-en="The journey to Makkah.">മക്കയിലേക്ക് യാത്ര</p></div></div><p style="text-align:center;color:#5d6d66;margin:1.2rem 0 0">ബുഖാരി 8 · <a href="lessons/anju-karyangal/" style="color:#a4133c;font-weight:800" data-en="Full lesson →">പൂർണ്ണ പാഠം →</a></p></div><section id="ages"><h2 data-en="Choose your age">നിന്റെ പ്രായം തിരഞ്ഞെടുക്കൂ</h2>
-<p class="sub" data-en="Five age bands, each with its own lessons and games.">അഞ്ച് പ്രായ വിഭാഗങ്ങൾ. ഓരോ വിഭാഗത്തിനും പാഠങ്ങളും കളികളും.</p>
-<div class="grid"><a class="card" href="#lessons"><div class="age">3–4 <span data-en="years">വയസ്സ്</span></div><h3 data-en="Play and stories">കളിയും കഥയും</h3><p>⭐ പാഠങ്ങളും കളികളും</p></a><a class="card" href="#lessons"><div class="age">5–6 <span data-en="years">വയസ്സ്</span></div><h3 data-en="Stories and duas">കഥകളും ദുആകളും</h3><p>⭐ പാഠങ്ങളും കളികളും</p></a><a class="card" href="#lessons"><div class="age">7–8 <span data-en="years">വയസ്സ്</span></div><h3 data-en="Quran and Seerah">ഖുർആനും സീറത്തും</h3><p>⭐ പാഠങ്ങളും കളികളും</p></a><a class="card" href="#lessons"><div class="age">9–10 <span data-en="years">വയസ്സ്</span></div><h3 data-en="Fiqh and adab">ഫിഖ്ഹും അദബും</h3><p>⭐ പാഠങ്ങളും കളികളും</p></a><a class="card" href="#lessons"><div class="age">11–12 <span data-en="years">വയസ്സ്</span></div><h3 data-en="Aqeeda and history">അഖീദയും ചരിത്രവും</h3><p>⭐ പാഠങ്ങളും കളികളും</p></a></div></section>
-
-<section id="lessons"><h2 data-en="Lessons">പാഠങ്ങൾ 📖</h2>
-<p class="sub" data-en="Short, sweet lessons in Malayalam.">ചെറിയ, മധുരമുള്ള മലയാളം പാഠങ്ങൾ. 14 പാഠങ്ങളും 16 interactive പാഠങ്ങളും.</p>
-<p style="text-align:center;margin:1rem 0"><a class="btn" href="lessons/interactive/" data-en="Interactive lessons ⭐">👆 തൊട്ട് പഠിക്കാം, 16 interactive പാഠങ്ങൾ ⭐</a></p><div class="grid"><a class="card" href="lessons/allahu/"><div class="icon">🌙</div><h3>അല്ലാഹു ആരാണ്?</h3><p>അല്ലാഹു എന്നത് ദൈവത്തിന്റെ പേരാണ്. ഒരാൾ മാത്രം, എല്ലാം അവൻ ഉണ്ടാക്കി, അവൻ കാണുന്നു കേൾക്കുന്നു. കുട്ടികൾക്കുള്ള ലളിതമായ പാഠം.</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/nabiyodu/"><div class="icon">🌹</div><h3>നമ്മുടെ പ്രവാചകൻ</h3><p>മുഹമ്മദ് നബി ﷺ യുടെ ജീവിതം കുട്ടികൾക്ക് മനസ്സിലാകുന്ന വാക്കുകളിൽ: ബാല്യം, സത്യസന്ധത, ഹിറ ഗുഹ, ആദ്യ വഹ്യ്.</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/anju-karyangal/"><div class="icon">🏠</div><h3>അഞ്ച് കാര്യങ്ങൾ</h3><p>ഇസ്‌ലാമിന്റെ അഞ്ച് അടിസ്ഥാനങ്ങൾ കുട്ടികൾക്കായി ലളിതമായി: ശഹാദ, നമസ്കാരം, സകാത്ത്, നോമ്പ്, ഹജ്ജ്.</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/quran/"><div class="icon">📖</div><h3>ഖുർആൻ</h3><p>ഖുർആൻ എന്താണ്, എങ്ങനെ വന്നു, എങ്ങനെ കൈകാര്യം ചെയ്യണം, ഏത് വാക്കിൽ തുടങ്ങാം എന്നത് കുട്ടികൾക്കായി.</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/namaskaram/"><div class="icon">🧎</div><h3>നമസ്കാരം</h3><p>നമസ്കാരം എങ്ങനെ ചെയ്യാം: വുദൂ, ഖിബ്ല, നിയ്യത്ത്, റുകൂഅ്, സുജൂദ്, റക്അത്ത്. കുട്ടികൾക്കുള്ള ഘട്ടം ഘട്ടമായ പാഠം.</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/swabhavam/"><div class="icon">😊</div><h3>നല്ല സ്വഭാവം</h3><p>നല്ല സ്വഭാവം എന്നാൽ എന്താണ്, ചെറിയ കാര്യങ്ങളിൽ അത് എങ്ങനെ കാണാം. സത്യം, വാക്ക് പാലിക്കൽ, മാതാപിതാക്കളെ സഹായിക്കൽ.</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/arabi/"><div class="icon">🔤</div><h3>അറബി അക്ഷരങ്ങൾ</h3><p>അറബി അക്ഷരങ്ങൾ പഠിക്കാം: വലത്തുനിന്ന് ഇടത്തോട്ട് എഴുത്ത്, ചില അക്ഷരങ്ങൾ, ചെറിയ സ്വരങ്ങൾ, പഠിക്കാനുള്ള ക്രമം.</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/nomb/"><div class="icon">🌙</div><h3>നോമ്പ്</h3><p>നോമ്പ് എന്നാൽ എന്താണ്, എന്തിനാണ് നോമ്പ് എടുക്കുന്നത്, കുട്ടികൾക്ക് അത് എങ്ങനെയാണ്, റമളാൻ മാസവും ഈദ് പെരുന്നാളും എന്താണ്.</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/dua/"><div class="icon">🤲</div><h3>എന്റെ ദുആകൾ</h3><p>എന്റെ ദുആകൾ</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/kalima/"><div class="icon">☝️</div><h3>കലിമകൾ</h3><p>കലിമകൾ</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/masjid/"><div class="icon">🕌</div><h3>പള്ളിയിലെ അദബ്</h3><p>പള്ളിയിലെ അദബ്</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/mathapithakkal/"><div class="icon">❤️</div><h3>ഉമ്മയും ഉപ്പയും</h3><p>ഉമ്മയും ഉപ്പയും</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/nooh/"><div class="icon">🚢</div><h3>നൂഹ് നബി (അ)യുടെ കഥ</h3><p>നൂഹ് നബി (അ)യുടെ കഥ</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a><a class="card" href="lessons/wudu/"><div class="icon">💧</div><h3>വുദൂ ചെയ്യാം</h3><p>വുദൂ ചെയ്യാം</p><strong style="color:#0b5a43">പഠിക്കാം →</strong></a></div></section>
-
-<section><div class="dua"><h2 data-en="Dua of the day 🤲">ഇന്നത്തെ ദുആ 🤲</h2>
-<p class="arabic">رَّبِّ زِدْنِي عِلْمًا</p>
-<p data-en="My Lord, increase me in knowledge. Quran 20:114">എന്റെ റബ്ബേ, എനിക്ക് അറിവ് വർദ്ധിപ്പിച്ചു തരേണമേ. ഖുർആൻ 20:114</p></div></section>
-
-<section id="games"><h2 data-en="Games 🎨">കളികൾ 🎨</h2>
-<p class="sub" data-en="Learn while you play. Tap a seed.">കളിച്ചുകൊണ്ട് പഠിക്കാം. പ്രായത്തിന് ചേരുന്ന വിത്തിൽ തൊടൂ. ആകെ 32 കളികൾ, High Graphics കളികളും.</p>
-<div class="pom"><div class="calyx"></div><div class="rind"><div class="membrane"><div class="seeds">
 <a class="seed" href="games/#memory"><span class="ic">🧩</span>ഓർമ്മ കളി</a>
 <a class="seed" href="games/#letters"><span class="ic">🔤</span>അക്ഷര ചേർക്കൽ</a>
 <a class="seed" href="games/#numbers"><span class="ic">🔢</span>അക്കങ്ങൾ</a>
@@ -138,42 +304,103 @@ footer a{color:#f3c6cf;font-weight:800}
 <a class="seed" href="games/#prophets"><span class="ic">📖</span>പ്രവാചക കഥകൾ</a>
 <a class="seed" href="games/#manners"><span class="ic">😊</span>നല്ല സ്വഭാവം</a>
 <a class="seed" href="games/#surah"><span class="ic">🌙</span>സൂറത്ത് പേരുകൾ</a>
-<a class="seed" href="games/#tapstar"><span class="ic">⭐</span>നക്ഷത്രം പിടിക്കൂ</a>
-<a class="seed" href="games/#age34"><span class="ic">🌙</span>3–4 വയസ്സ് കളികൾ</a>
-<a class="seed" href="games/#age56"><span class="ic">✏️</span>5–6 വയസ്സ് കളികൾ</a>
-<a class="seed" href="games/#age78"><span class="ic">🕌</span>7–8 വയസ്സ് കളികൾ</a>
-<a class="seed" href="games/#age910"><span class="ic">📚</span>9–10 വയസ്സ് കളികൾ</a>
-<a class="seed" href="games/#age1112"><span class="ic">🏆</span>11–12 വയസ്സ് കളികൾ</a>
 <a class="seed" href="games/five/"><span class="ic">🎮</span>പുതിയ അഞ്ച് കളികൾ</a>
+</div></div></div></div>
+</div>
+</section>
 
-</div></div></div></div></section>
+<section id="letters">
+<p class="kicker" data-en="Letters">അക്ഷരങ്ങൾ</p>
+<h2 style="text-align:center" data-en="Arabic letters 🔤">അറബി അക്ഷരങ്ങൾ 🔤</h2>
+<p class="lead" data-en="28 letters. Look, say it out loud.">28 അക്ഷരങ്ങൾ. നോക്കൂ, ഒച്ചയിൽ പറയൂ.</p>
+<div class="letters">
+<div class="letter"><b>ا</b><span>Alif</span></div>
+<div class="letter"><b>ب</b><span>Ba</span></div>
+<div class="letter"><b>ت</b><span>Ta</span></div>
+<div class="letter"><b>ث</b><span>Tha</span></div>
+<div class="letter"><b>ج</b><span>Jeem</span></div>
+<div class="letter"><b>ح</b><span>Ha</span></div>
+<div class="letter"><b>خ</b><span>Kha</span></div>
+<div class="letter"><b>د</b><span>Dal</span></div>
+<div class="letter"><b>ذ</b><span>Dhal</span></div>
+<div class="letter"><b>ر</b><span>Ra</span></div>
+<div class="letter"><b>ز</b><span>Zay</span></div>
+<div class="letter"><b>س</b><span>Seen</span></div>
+<div class="letter"><b>ش</b><span>Sheen</span></div>
+<div class="letter"><b>ص</b><span>Sad</span></div>
+<div class="letter"><b>ض</b><span>Dad</span></div>
+<div class="letter"><b>ط</b><span>Ta</span></div>
+<div class="letter"><b>ظ</b><span>Zha</span></div>
+<div class="letter"><b>ع</b><span>Ayn</span></div>
+<div class="letter"><b>غ</b><span>Ghayn</span></div>
+<div class="letter"><b>ف</b><span>Fa</span></div>
+<div class="letter"><b>ق</b><span>Qaf</span></div>
+<div class="letter"><b>ك</b><span>Kaf</span></div>
+<div class="letter"><b>ل</b><span>Lam</span></div>
+<div class="letter"><b>م</b><span>Meem</span></div>
+<div class="letter"><b>ن</b><span>Noon</span></div>
+<div class="letter"><b>ه</b><span>Ha</span></div>
+<div class="letter"><b>و</b><span>Waw</span></div>
+<div class="letter"><b>ي</b><span>Ya</span></div>
+</div>
+</section>
 
+<section class="band">
+<div class="dua">
+<h2 data-en="Dua of the day 🤲">ഇന്നത്തെ ദുആ 🤲</h2>
+<p class="arabic">رَّبِّ زِدْنِي عِلْمًا</p>
+<p data-en="My Lord, increase me in knowledge. Quran 20:114">എന്റെ റബ്ബേ, എനിക്ക് അറിവ് വർദ്ധിപ്പിച്ചു തരേണമേ. ഖുർആൻ 20:114</p>
+</div>
+</section>
 
-<section id="letters"><h2 data-en="Arabic letters 🔤">അറബി അക്ഷരങ്ങൾ 🔤</h2>
-<p class="sub" data-en="28 letters. Tap, look, say it out loud.">28 അക്ഷരങ്ങൾ. നോക്കൂ, ഒച്ചയിൽ പറയൂ.</p>
-<div class="letters"><div class="letter"><b>ا</b><span>Alif</span></div><div class="letter"><b>ب</b><span>Ba</span></div><div class="letter"><b>ت</b><span>Ta</span></div><div class="letter"><b>ث</b><span>Tha</span></div><div class="letter"><b>ج</b><span>Jeem</span></div><div class="letter"><b>ح</b><span>Ha</span></div><div class="letter"><b>خ</b><span>Kha</span></div><div class="letter"><b>د</b><span>Dal</span></div><div class="letter"><b>ذ</b><span>Dhal</span></div><div class="letter"><b>ر</b><span>Ra</span></div><div class="letter"><b>ز</b><span>Zay</span></div><div class="letter"><b>س</b><span>Seen</span></div><div class="letter"><b>ش</b><span>Sheen</span></div><div class="letter"><b>ص</b><span>Sad</span></div><div class="letter"><b>ض</b><span>Dad</span></div><div class="letter"><b>ط</b><span>Ta</span></div><div class="letter"><b>ظ</b><span>Zha</span></div><div class="letter"><b>ع</b><span>Ayn</span></div><div class="letter"><b>غ</b><span>Ghayn</span></div><div class="letter"><b>ف</b><span>Fa</span></div><div class="letter"><b>ق</b><span>Qaf</span></div><div class="letter"><b>ك</b><span>Kaf</span></div><div class="letter"><b>ل</b><span>Lam</span></div><div class="letter"><b>م</b><span>Meem</span></div><div class="letter"><b>ن</b><span>Noon</span></div><div class="letter"><b>ه</b><span>Ha</span></div><div class="letter"><b>و</b><span>Waw</span></div><div class="letter"><b>ي</b><span>Ya</span></div></div></section>
-
-<section><h2 data-en="Stars and leaderboard ⭐">നക്ഷത്രങ്ങളും leaderboard-ഉം ⭐</h2>
-<p class="sub" data-en="Earn stars for every lesson. Points stay on this device.">ഓരോ പാഠത്തിനും നക്ഷത്രങ്ങൾ നേടാം. Points ഈ ഉപകരണത്തിൽ തന്നെ സൂക്ഷിക്കും.</p>
-<div class="grid"><div class="card"><div class="icon">⭐</div><h3 data-en="My stars">എന്റെ നക്ഷത്രങ്ങൾ</h3><p>0 ⭐</p></div>
-<div class="card"><div class="icon">🔥</div><h3 data-en="My streak">എന്റെ streak</h3><p>0 <span data-en="days">ദിവസം</span></p></div>
-<div class="card"><div class="icon">🏆</div><h3>Leaderboard</h3><p data-en="On this device">ഈ ഉപകരണത്തിൽ</p></div></div></section>
-
-<section id="parents"><h2 data-en="Parent corner ❤️">മാതാപിതാക്കൾക്ക് ❤️</h2>
-<div class="grid grid2">
+<section id="parents">
+<p class="kicker" data-en="For grown-ups">മുതിർന്നവർക്ക്</p>
+<h2 style="text-align:center" data-en="Parent corner ❤️">മാതാപിതാക്കൾക്ക് ❤️</h2>
+<div class="cards2">
 <div class="card"><h3 data-en="Safe and simple">സുരക്ഷിതം, ലളിതം</h3><p data-en="No ads. No chat. Short lessons a parent can read with the child in five minutes.">പരസ്യമില്ല. Chat ഇല്ല. അഞ്ച് മിനിറ്റിൽ കുട്ടിയോടൊപ്പം വായിക്കാവുന്ന ചെറിയ പാഠങ്ങൾ.</p></div>
-<div class="card"><h3 data-en="Related sites">Related sites</h3><p data-en="Also visit Manara, Sidra and Uturn.">Manara, Sidra, Uturn എന്നിവയും കാണാം.</p></div>
-</div></section>
+<div class="card"><h3 data-en="More to see">കൂടുതൽ കാണാൻ</h3><p data-en="Also visit Manara, Sidra and Uturn.">മനാറ, സിദ്ര, Uturn എന്നിവയും കാണാം.</p></div>
+</div>
+<div class="founder" id="founder">
+<p class="kicker">സ്ഥാപകൻ</p>
+<img src="assets/founder.jpg?v=2" alt="Ajmal Fouzan Alhikami" width="150" height="150" loading="lazy">
+<h3>Ajmal Fouzan Alhikami</h3>
+<p style="max-width:34rem;margin:.4rem auto 1.2rem">മലയാളം ഇസ്‌ലാമിക അധ്യാപകൻ, എഴുത്തുകാരൻ, പ്രഭാഷകൻ. മദീന ഇസ്‌ലാമിക് യൂണിവേഴ്സിറ്റി വിദ്യാർത്ഥി, ഹാഫിള്‍. റുഷ്ദ് ഇൻസ്റ്റിറ്റ്യൂട്ട് സ്ഥാപകനും ഡയറക്ടറും.</p>
+<a class="btn" href="https://ajmalfouzanalhikami.github.io/" target="_blank" rel="noopener">കൂടുതൽ അറിയാൻ →</a>
+</div>
+</section>
+</main>
 
-<section id="founder" style="text-align:center;padding:3rem 1.2rem;background:#fff8ec"><p style="letter-spacing:.15em;font-weight:800;color:#b91c2e">സ്ഥാപകൻ</p><img src="assets/founder.jpg?v=2" alt="Ajmal Fouzan Alhikami" width="180" height="180" style="width:180px;height:180px;object-fit:cover;border-radius:50%;border:4px solid #b91c2e;box-shadow:0 12px 30px rgba(0,0,0,.18)"><h2>Ajmal Fouzan Alhikami</h2><p style="max-width:560px;margin:0 auto 1.2rem;line-height:1.8">മലയാളം ഇസ്‌ലാമിക അധ്യാപകൻ, എഴുത്തുകാരൻ, പ്രഭാഷകൻ. മദീന ഇസ്‌ലാമിക് യൂണിവേഴ്സിറ്റി വിദ്യാർത്ഥി, ഹാഫിള്. റുഷ്ദ് ഇൻസ്റ്റിറ്റ്യൂട്ട് സ്ഥാപകനും ഡയറക്ടറും.</p><a href="https://ajmalfouzanalhikami.github.io/" target="_blank" rel="noopener" style="display:inline-block;background:#b91c2e;color:#fff;padding:.85rem 1.6rem;border-radius:999px;font-weight:800;text-decoration:none">കൂടുതൽ അറിയാൻ →</a></section>
-<footer><p style="font-size:1.6rem;font-weight:800">🍎 Rumman റുമ്മാൻ رمان</p>
+<footer><p style="font-size:1.5rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:.5rem"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" style="flex:none">
+<circle cx="20" cy="24" r="14" fill="#c9184a"/>
+<circle cx="20" cy="24" r="14" fill="none" stroke="#a4133c" stroke-width="2"/>
+<ellipse cx="15" cy="18" rx="4" ry="5" fill="#ff7aa2" opacity=".55"/>
+<path d="M16 10 l4 -5 l4 5 l-2 3 h-4 z" fill="#0b5a43"/>
+<path d="M20 10 v-3" stroke="#0b5a43" stroke-width="2.5"/></svg> Rumman റുമ്മാൻ رمان</p>
 <p><a href="https://rushd-institute.pages.dev/">The Rushd Institute</a> · <a href="https://manaara.pages.dev/">Manara</a> · <a href="https://sidra-women.pages.dev/">Sidra</a> · <a href="https://uturnramadan.pages.dev/">Uturn</a> · <a href="https://instagram.com/rushd_institute">@rushd_institute</a></p></footer>
 <script defer>
 function toggleLang(){var en=document.body.classList.toggle('en');
 document.querySelectorAll('[data-en]').forEach(function(e){if(!e.dataset.ml)e.dataset.ml=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ml});
 document.getElementById('langBtn').textContent=en?'മലയാളം':'English';}
+(function(){
+  var say=document.getElementById('say');
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var START={'3-4':1,'5-6':2,'7-8':3,'9-10':4,'11-12':7};
+  document.querySelectorAll('.age').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var band=btn.dataset.age, first=START[band]||1;
+      document.body.dataset.band=band;
+      document.querySelectorAll('.age').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
+      steps.forEach(function(s,i){
+        s.classList.toggle('mine', i+1>=first);
+        s.classList.toggle('start', i+1===first);
+      });
+      if(say)say.textContent='നല്ലത്! നിന്റെ വഴി തയ്യാർ. പാഠം '+first+' മുതൽ തുടങ്ങൂ.';
+      var el=document.querySelector('.step.start')||document.getElementById('lessons');
+      el.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  });
+})();
 </script><!--UX2026--><link rel="stylesheet" href="/assets/ux.css"><nav class="ux-bottom" aria-label="പ്രധാനം"><a href="/">ഹോം</a><a href="/games/">കളികൾ</a><a href="/#lessons">പാഠങ്ങൾ</a><a href="https://manaara.pages.dev/">മനാറ</a></nav><div class="ux-sitemap"><a href="/">ഹോം</a> <a href="https://rushd-institute.pages.dev/">Rushd</a> <a href="https://manaara.pages.dev/">മനാറ</a> <a href="https://sidra-women.pages.dev/">സിദ്റ</a> <a href="https://rumman-kids.pages.dev/">റുമ്മാൻ</a> <a href="https://uturnramadan.pages.dev/">Uturn</a> <a href="https://ajmalfouzanalhikami.github.io/">Portfolio</a></div><script defer src="/assets/ux.js"></script><style id="ux-fix-2026">
-/* Bottom nav: equal item widths, one gap between items, equal padding at both ends, and the page clears it */
 html{scroll-padding-bottom:110px}
 @media(max-width:760px){
  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
