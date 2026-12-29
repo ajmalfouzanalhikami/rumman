@@ -1,2 +1,3 @@
 # Rumman
-Kids website under The Rushd Institute. Static site, deploy root folder, no build step.
+Kids website. Static site, deploy root folder, no build step.
+Live at https://rumman-kids.pages.dev/.
