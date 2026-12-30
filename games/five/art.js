@@ -50,9 +50,12 @@ const Art = (() => {
     <path d="M-2 22h4l-2 4z" fill="${INK}"/>
   </g>`;
 
+  // രണ്ടു കൈപ്പത്തികൾ ചേർത്തു പിടിച്ചിരിക്കുന്നു - വിരലുകളുടെ വരകളോടെ, മുഖമില്ലാതെ.
   const hands = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
     <path d="M-4 34C-20 34-30 22-30 6c0-16 8-28 16-28s10 14 10 30v26z" fill="${GREEN}"/>
     <path d="M4 34C20 34 30 22 30 6c0-16-8-28-16-28s-10 14-10 30v26z" fill="${GREEN}"/>
+    <path d="M-13 12v18M-22 14v16M13 12v18M22 14v16" stroke="${MINT}" stroke-width="2.2"
+      stroke-linecap="round" opacity=".55"/>
     <path d="M-18 40h36" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/>
   </g>`;
 
@@ -74,7 +77,7 @@ const Art = (() => {
       <g transform="translate(2 6) scale(.6)">${mosque()}</g></svg>`,
     dua: `<svg viewBox="0 0 64 64" aria-hidden="true">
       <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
-      ${hands(32, 44, .82)}</svg>`,
+      ${lantern(32, 32, 1.15, true)}</svg>`,
     fast: `<svg viewBox="0 0 64 64" aria-hidden="true">
       <rect x="4" y="4" width="56" height="56" rx="14" fill="${CREAM}"/>
       ${crescent(34, 25, .9)}
@@ -147,14 +150,22 @@ const Art = (() => {
       <rect x="42" y="46" width="156" height="30" rx="15" fill="${ROSE}"/>
       <rect x="42" y="86" width="120" height="30" rx="15" fill="${GOLD}"/>
       <rect x="42" y="126" width="86" height="26" rx="13" fill="${GREEN}" opacity=".7"/></svg>`,
+    pillars: () => `<svg viewBox="0 0 240 200" aria-hidden="true">
+      <rect x="10" y="10" width="220" height="180" rx="24" fill="${MINT}"/>
+      <path d="M34 168h172" stroke="${GREEN}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M40 64h160l-18-20H58z" fill="${GOLD}"/>
+      ${[0, 1, 2, 3, 4].map(k => `<rect x="${48 + k * 32}" y="66" width="14" height="100" rx="6" fill="${GREEN}" ${k % 2 ? 'opacity=".78"' : ''}/>`).join('')}
+      <path d="M40 64h160" stroke="${GREEN}" stroke-width="5" stroke-linecap="round"/></svg>`,
     adab: () => `<svg viewBox="0 0 240 200" aria-hidden="true">
       <rect x="10" y="10" width="220" height="180" rx="24" fill="${MINT}"/>
       <g transform="translate(24 20) scale(1.6)">${mosque()}</g>
       ${lantern(206, 62, .9, true)}</svg>`,
     dua: () => `<svg viewBox="0 0 240 200" aria-hidden="true">
       <rect x="10" y="10" width="220" height="180" rx="24" fill="${MINT}"/>
-      ${crescent(126, 62, 1.35)}
-      ${hands(120, 168, 1.7)}</svg>`,
+      <circle cx="120" cy="112" r="58" fill="${GOLD}" opacity=".16"/>
+      ${lantern(120, 104, 2.1, true)}
+      <circle cx="58" cy="52" r="4" fill="${GOLD}"/><circle cx="186" cy="66" r="3" fill="${GOLD}"/>
+      <circle cx="74" cy="164" r="3" fill="${GOLD}"/><circle cx="176" cy="150" r="4" fill="${GOLD}"/></svg>`,
     fast: () => `<svg viewBox="0 0 240 200" aria-hidden="true">
       <rect x="10" y="10" width="220" height="180" rx="24" fill="${MINT}"/>
       <path d="M28 150Q120 40 212 150" fill="none" stroke="${SOFT}" stroke-width="4" stroke-dasharray="2 10"/>
@@ -216,7 +227,7 @@ const Art = (() => {
   };
 
   const icon = n => icons[n] || icons.dua;
-  const scene = n => (scenes[n] || scenes.dua)();
+  const scene = n => (scenes[n] || scenes.book)();
   // വിളക്ക് ഒറ്റയ്ക്ക് - ഹോമിലെ കൂട്ടുകാരൻ. മുഖമില്ല, ജീവിയല്ല.
   const lanternIcon = (lit = true) =>
     `<svg class="lamp" viewBox="-18 -20 36 52" aria-hidden="true">${lantern(0, 0, 1, lit)}</svg>`;
