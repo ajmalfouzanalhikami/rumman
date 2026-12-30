@@ -128,7 +128,25 @@ NW = re.compile(r'(<span class="ar-in"[^>]*>[^<]+</span>\s*\+\s*[^<=\s]{1,14}\s*
                  r'<span class="ar-in"[^>]*>[^<]+</span>\s*\([^)<>]{1,10}\))')
 
 
-def to_html(pieces):
+CHART = re.compile(r'രൂപം[^:]{0,8}:\s*([\u0600-\u06FF])(?![\u0600-\u06FF])')
+
+
+def letter_chart(body, title):
+    """A lesson that names one letter form gets the letter on its own line, the
+    size of a wall chart, with the letter's name under it. Two dots and three
+    dots have to be countable on a phone; inside a sentence they are not.
+    The sentence keeps its own inline letter; this is an addition, not a swap."""
+    m = CHART.search(body)
+    if not m:
+        return None
+    name = title.split(':')[0].strip()
+    if not name:
+        return None
+    return ('<figure class="lchart"><p class="lc-ar" lang="ar" dir="rtl">%s</p>'
+            '<figcaption>%s</figcaption></figure>' % (esc(m.group(1)), esc(name)))
+
+
+def to_html(pieces, chart=None):
     out = []
     for pc in pieces:
         if pc[0] == 'p':
@@ -142,7 +160,14 @@ def to_html(pieces):
             if ref:
                 h += '<figcaption>%s</figcaption>' % esc(ref)
             out.append(h + '</figure>')
-    return '\n'.join(out)
+    html = '\n'.join(out)
+    if chart:
+        cut = html.find('</p>')
+        if cut != -1:
+            html = html[:cut + 4] + '\n' + chart + html[cut + 4:]
+        else:
+            html = chart + html
+    return html
 
 
 def plain(pieces):
@@ -195,7 +220,8 @@ def main(path):
                 bad.append((bl['block'], L['n'], L['title']))
             lessons.append(dict(
                 n=(bl['block'] - 1) * 10 + L['n'], block=bl['block'], blockTitle=bl['title'],
-                ln=L['n'], title=L['title'], html=to_html(pieces), parent=L['parent'],
+                ln=L['n'], title=L['title'], html=to_html(pieces, letter_chart(body, L['title'])),
+                parent=L['parent'],
                 plain=plain(pieces)))
     if bad:
         print('REFUSING: %d lesson(s) do not match the source:' % len(bad))
@@ -211,8 +237,9 @@ def main(path):
                        exams=[dict(block=b['block'], title=b['title'], exam=b['exam']) for b in d['blocks']]),
                   f, ensure_ascii=False)
     verses = sum(1 for x in lessons if '<figure class="ayah"' in x['html'])
-    print('%s: %d lessons, %d with a verse or dua, %d parents, all %d checked against the source'
-          % (band, len(lessons), verses, sum(1 for x in lessons if x['parent']), len(lessons)))
+    charts = sum(1 for x in lessons if 'class="lchart"' in x['html'])
+    print('%s: %d lessons, %d with a verse or dua, %d with a letter chart, %d parents, all %d checked against the source'
+          % (band, len(lessons), verses, charts, sum(1 for x in lessons if x['parent']), len(lessons)))
     return 0
 
 

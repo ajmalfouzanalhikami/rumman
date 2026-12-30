@@ -277,3 +277,19 @@ body.p-body{min-height:100vh;min-height:100dvh}
 
 /* a letter and its mark are one thing: never split across two lines */
 .lsn-body .nw{white-space:nowrap}
+
+/* a lesson that teaches one letter form shows it the way a wall chart would:
+   on its own line, large enough to count the dots from across a room */
+.lsn-body .lchart{
+  margin:1.4rem 0 1.2rem;padding:1.1rem 1rem .8rem;
+  background:#fff;border:3px solid var(--line);border-radius:26px;
+  text-align:center;box-shadow:0 10px 24px rgba(164,19,60,.07);
+}
+.lsn-body .lchart .lc-ar{
+  margin:0;direction:rtl;unicode-bidi:isolate;
+  font-family:"Noto Naskh Arabic","Scheherazade New",Amiri,serif;
+  font-size:7.2rem;line-height:1.35;font-weight:700;color:var(--green);
+}
+.lsn-body .lchart figcaption{
+  margin-top:.15rem;font-size:1.15rem;font-weight:800;color:var(--maroon);
+}
