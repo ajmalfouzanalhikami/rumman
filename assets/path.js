@@ -5,7 +5,7 @@
 
   var LESSONS = [
     { s:'anju-karyangal', i:1, ic:'🏠', t:'ഇസ്ലാമിന്റെ അഞ്ച് കാര്യങ്ങൾ', l:'ശഹാദ · നമസ്കാരം · സകാത്ത് · നോമ്പ് · ഹജ്ജ്', r:[1,3] },
-    { s:'allahu', i:2, ic:'🌙', t:'അല്ലാഹു ആരാണ്?', l:'ഒരാൾ മാത്രം. എല്ലാം അവൻ ഉണ്ടാക്കി, അവൻ കാണുന്നു.', r:[1,3] },
+    { s:'allahu', i:2, ic:'🌙', t:'അല്ലാഹു ആരാണ്?', l:'ഏകനാണ്. എല്ലാം അവൻ ഉണ്ടാക്കി, അവൻ കാണുന്നു.', r:[1,3] },
     { s:'nabiyodu', i:3, ic:'🌹', t:'നമ്മുടെ പ്രവാചകൻ', l:'മുഹമ്മദ് നബി ﷺ: ബാല്യം, സത്യസന്ധത, ആദ്യ വഹ്യ്.', r:[1,3] },
     { s:'quran', i:4, ic:'📖', t:'ഖുർആൻ', l:'എന്താണ്, എങ്ങനെ വന്നു, എങ്ങനെ കൈകാര്യം ചെയ്യണം.', r:[4,8] },
     { s:'namaskaram', i:5, ic:'🧎', t:'നമസ്കാരം', l:'വുദൂ, ഖിബ്ല, നിയ്യത്ത്, റുകൂഅ്, സുജൂദ്.', r:[4,8] },
@@ -176,17 +176,20 @@
       '<span>നാളെ വരെ കാത്തിരിക്കൂ · ബാക്കി <i id="capleft">' + waitText() + '</i></span></div>';
   }
 
-  /* a ladder lesson has a page only when its slug matches a lesson page that exists */
+  /* a ladder lesson has a page when the desk has sent its body, or when its slug
+     matches one of the older topic pages */
+  var BODIES = {};                       /* band -> { 'b1l5': lesson }, filled by loadBandLadder */
+  function bodyOf(L) { var m = BODIES[bandId]; return (L && m && m[L.s]) ? m[L.s] : null; }
   function hasPage(L) {
     if (!L) return false;
-    return pageExists(L.slug) || pageExists(L.s);
+    return !!bodyOf(L) || pageExists(L.slug) || pageExists(L.s);
   }
 
   /* ---------- data ---------- */
   function normLesson(it, bi, li) {
     if (typeof it === 'string') it = { t: it };
     it = it || {};
-    return { s: it.slug || it.s || ('b' + (bi + 1) + 'l' + (li + 1)), t: it.t || it.title || '', ic: it.ic || '', l: it.l || '', slug: it.slug || it.s || null };
+    return { s: it.slug || it.s || ('b' + (bi + 1) + 'l' + (li + 1)), n: it.n || (bi * BLOCK_SIZE + li + 1), t: it.t || it.title || '', ic: it.ic || '', l: it.l || '', slug: it.slug || it.s || null };
   }
   function normBlocks(raw) {
     var out = [], total = (raw && raw.length) || 0;
@@ -411,6 +414,7 @@
 
   function viewHref() { return view.href; }
   function lessonHref(L) {
+    if (bodyOf(L)) return '/lessons/lesson/?b=' + bandId + '&i=' + L.n + '&n=' + encodeURIComponent(keyOf(L)) + '&from=' + encodeURIComponent(view.href);
     var slug = (L.slug && pageExists(L.slug)) ? L.slug : L.s;
     return '/lessons/' + slug + '/?b=' + (L.band || bandId) + '&n=' + slug + '&from=' + encodeURIComponent(view.href);
   }
@@ -506,7 +510,21 @@
   }
   function loadBandLadder(done) {
     if (!window.fetch) return;
-    fetch('/assets/ladder/' + bandId + '.json', { cache:'force-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+    /* the bodies travel beside the ladder; a band without them keeps its dashed rows */
+    fetch('/assets/ladder/' + bandId + '-lessons.json', { cache:'force-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (b) {
+        if (b && b.lessons) {
+          var m = {};
+          for (var i=0;i<b.lessons.length;i++) {
+            var L = b.lessons[i];
+            m['b' + L.block + 'l' + L.ln] = L;
+          }
+          BODIES[bandId] = m;
+        }
+      })['catch'](function () {})
+      .then(function () {
+        fetch('/assets/ladder/' + bandId + '.json', { cache:'force-cache' }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (!j) return;
         var blocks = normBlocks(j.blocks);
@@ -517,6 +535,7 @@
         var lab = document.getElementById('band-label');
         if (lab && j.band_label_ml) { lab.textContent = j.band_label_ml; lab.hidden = false; }
         if (done) done();
+      })['catch'](function () {});
       })['catch'](function () {});
   }
 
