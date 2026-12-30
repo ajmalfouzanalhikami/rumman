@@ -50,7 +50,9 @@ def inline_arabic(text):
         if not run.strip():
             continue
         out.append(esc(text[last:m.start()]))
-        out.append('<span class="ar-in" lang="ar" dir="rtl">%s</span>' % esc(run.strip()))
+        core = run.rstrip()          # the space after the run belongs to the sentence
+        trail = run[len(core):]
+        out.append('<span class="ar-in" lang="ar" dir="rtl">%s</span>%s' % (esc(core), esc(trail)))
         last = m.end()
     out.append(esc(text[last:]))
     return ''.join(out)
@@ -121,11 +123,16 @@ def render(body):
     return pieces
 
 
+NW = re.compile(r'(<span class="ar-in"[^>]*>[^<]+</span>\s*\+\s*[^<=\s]{1,14}\s*=\s*'
+                 r'<span class="ar-in"[^>]*>[^<]+</span>\s*\([^)<>]{1,10}\))')
+
+
 def to_html(pieces):
     out = []
     for pc in pieces:
         if pc[0] == 'p':
-            out.append('<p>%s</p>' % inline_arabic(pc[1]))
+            html = NW.sub(r'<span class="nw">\1</span>', inline_arabic(pc[1]))
+            out.append('<p>%s</p>' % html)
         else:
             _, ar, ml, ref = pc
             h = '<figure class="ayah"><p class="ar" lang="ar" dir="rtl">%s</p>' % esc(ar)
@@ -153,14 +160,37 @@ def norm(s):
     return re.sub(r'[\s.,:;!?()\[\]«»""\'\u200b\u200c\u200d—–-]', '', s)
 
 
+def load_fixes(band):
+    """Wording the desk approved after sending the file, kept here rather than
+    edited into the source, so the desk's file stays exactly as it arrived."""
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    path = os.path.join(here, 'assets', 'ladder', 'text-fixes.json')
+    if not os.path.exists(path):
+        return {}
+    all_fixes = json.load(open(path, encoding='utf-8'))
+    out = {}
+    for f in all_fixes.get(band, []):
+        out[(f['block'], f['n'])] = f
+    return out
+
+
 def main(path):
     d = json.load(open(path, encoding='utf-8'))
     band = d['band']
+    fixes = load_fixes(band)
     lessons, bad = [], []
     for bl in d['blocks']:
         for L in bl['lessons']:
-            pieces = render(L['body'])
-            if sorted(norm(plain(pieces))) != sorted(norm(L['body'])):
+            body = L['body']
+            fx = fixes.get((bl['block'], L['n']))
+            if fx:
+                if body.count(fx['find']) != 1:
+                    print('REFUSING: fix for block %d lesson %d matches %d times'
+                          % (bl['block'], L['n'], body.count(fx['find'])))
+                    return 1
+                body = body.replace(fx['find'], fx['replace'])
+            pieces = render(body)
+            if sorted(norm(plain(pieces))) != sorted(norm(body)):
                 bad.append((bl['block'], L['n'], L['title']))
             lessons.append(dict(
                 n=(bl['block'] - 1) * 10 + L['n'], block=bl['block'], blockTitle=bl['title'],

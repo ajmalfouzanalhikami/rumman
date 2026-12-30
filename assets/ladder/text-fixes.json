@@ -1,0 +1,12 @@
+{
+ "5-6": [
+  {"block": 2, "n": 3, "find": ". അപ്പോൾ ശബ്ദം ", "replace": "; അപ്പോൾ ശബ്ദം ",
+   "why": "the sentence was a fragment; a semicolon carries it onto the rule it explains"},
+  {"block": 2, "n": 4, "find": ". അപ്പോൾ ശബ്ദം ", "replace": "; അപ്പോൾ ശബ്ദം ",
+   "why": "same fragment as lesson 3 of the block"},
+  {"block": 2, "n": 5, "find": ". അപ്പോൾ ശബ്ദം ", "replace": "; അപ്പോൾ ശബ്ദം ",
+   "why": "same fragment as lesson 3 of the block"},
+  {"block": 2, "n": 9, "find": ". അപ്പോൾ ആ അക്ഷരത്തിൽ ", "replace": "; അപ്പോൾ ആ അക്ഷരത്തിൽ ",
+   "why": "same fragment as lesson 3 of the block"}
+ ]
+}

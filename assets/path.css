@@ -219,7 +219,7 @@ body.p-body{min-height:100vh;min-height:100dvh}
 }
 .lsn-body .ayah .ar{
   margin:0 0 .7rem;text-align:right;direction:rtl;unicode-bidi:isolate;
-  font-family:Amiri,"Noto Naskh Arabic","Scheherazade New",serif;
+  font-family:"Noto Naskh Arabic","Scheherazade New",Amiri,serif;
   font-size:1.85rem;line-height:2.15;color:var(--green);font-weight:700;
 }
 .lsn-body .ayah .ml{margin:0;font-size:1.02rem;line-height:1.8;color:var(--ink)}
@@ -262,3 +262,18 @@ body.p-body{min-height:100vh;min-height:100dvh}
 .ex .paper-b{margin:0;font-size:1.08rem;line-height:1.85}
 .ex .paper-note{margin:0 0 1.1rem;color:var(--soft);font-size:.92rem;text-align:center}
 .ex .p-continue{width:100%}
+
+/* inline Arabic inside a Malayalam sentence: a letter or a word the lesson is
+   teaching, not a verse. It needs the Arabic face, a size larger than the
+   Malayalam around it, and isolation so the + and the brackets stay where the
+   sentence put them. Without this rule the span inherits the Malayalam font and
+   the browser's fallback draws the letter, which is not the shape being taught. */
+.lsn-body .ar-in{
+  font-family:"Noto Naskh Arabic","Scheherazade New",Amiri,serif;
+  font-size:1.3em;font-weight:700;line-height:1;
+  unicode-bidi:isolate;direction:rtl;
+  padding:0 .06em;
+}
+
+/* a letter and its mark are one thing: never split across two lines */
+.lsn-body .nw{white-space:nowrap}
