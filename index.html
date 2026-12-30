@@ -59,7 +59,7 @@ section{padding:2.9rem 1.1rem;max-width:900px;margin:auto}
 .guide-say{text-align:center;color:var(--green);font-weight:700;min-height:1.6em;margin:.2rem 0 0}
 
 /* ---------- hero ---------- */
-.hero{text-align:center;padding:2.4rem 1.1rem 3rem;min-height:calc(100svh - 84px);display:flex;flex-direction:column;justify-content:center;
+.hero{text-align:center;padding:2.4rem 1.1rem 3rem;min-height:calc(52svh - 84px);display:flex;flex-direction:column;justify-content:center;
   background:radial-gradient(circle at 18% 0%,#ffd6e0,transparent 46%),radial-gradient(circle at 84% 8%,#ffe9a8,transparent 46%),
   linear-gradient(180deg,#fff1f2,#fff8ec)}
 .hero h1{margin:.2rem 0 .1rem}
@@ -171,6 +171,16 @@ section{padding:2.9rem 1.1rem;max-width:900px;margin:auto}
 footer{background:#06392b;color:#d8eadf;text-align:center;padding:2.6rem 1.2rem}
 footer a{color:#f3c6cf;font-weight:800}
 @media(max-width:640px){nav{display:none}header{justify-content:space-between}}
+@media(max-width:520px){
+ .hero{padding:1.2rem .9rem 1.2rem;min-height:calc(46svh - 84px)}
+ .guide{width:64px;height:82px}
+ .hero .kicker{font-size:.78rem}
+ .hero h1{font-size:clamp(1.7rem,7.4vw,2.1rem);margin:.1rem 0}
+ .hero .one{font-size:.98rem;margin:.1rem auto .8rem;max-width:22rem}
+ .hero .go{margin-top:.1rem}
+ .btn.big{min-height:58px;font-size:1.05rem;padding:.5rem 1.4rem;border-radius:22px}
+ #sections{padding-top:1.1rem}
+}
 @media(max-height:720px){
  .hero{padding:1rem .9rem 1.4rem}
  .guide{width:74px;height:96px}
@@ -188,7 +198,7 @@ footer a{color:#f3c6cf;font-weight:800}
 <ellipse cx="15" cy="18" rx="4" ry="5" fill="#ff7aa2" opacity=".55"/>
 <path d="M16 10 l4 -5 l4 5 l-2 3 h-4 z" fill="#0b5a43"/>
 <path d="M20 10 v-3" stroke="#0b5a43" stroke-width="2.5"/></svg> <b>Rumman <span>റുമ്മാൻ</span></b></a>
-<nav><a href="#lessons">പാഠങ്ങൾ</a><a href="#games">കളികൾ</a><a href="#letters">അക്ഷരങ്ങൾ</a><a href="#parents">മാതാപിതാക്കൾ</a></nav>
+<nav><a href="lessons/">പാഠങ്ങൾ</a><a href="games/">കളികൾ</a><a href="#letters">അക്ഷരങ്ങൾ</a><a href="#parents">മാതാപിതാക്കൾ</a></nav>
 <button class="btn gold" onclick="toggleLang()" id="langBtn" style="min-height:48px;padding:.5rem 1.1rem;font-size:.95rem">English</button></header>
 
 <main id="main">
@@ -210,104 +220,40 @@ footer a{color:#f3c6cf;font-weight:800}
 </svg>
 <p class="kicker">റുമ്മാൻ · കുട്ടികൾക്ക്</p>
 <h1 data-en="Start here">ഇവിടെ തുടങ്ങൂ</h1>
-<p class="one" data-en="One thing at a time. Tell me your age and I will show you the way.">ഒരു നേരം ഒരു കാര്യം. നിന്റെ പ്രായം പറഞ്ഞാൽ ഞാൻ വഴി കാട്ടിത്തരാം.</p>
-<p class="go"><a class="btn big" href="#ages" data-en="Start here →">തുടങ്ങാം →</a></p>
+<p class="one" data-en="Three sections: lessons, courses, games. One at a time.">മൂന്ന് വിഭാഗം: പാഠങ്ങൾ, കോഴ്സുകൾ, കളികൾ. ഒരു നേരം ഒരു കാര്യം.</p>
+<p class="go"><a class="btn big" href="lessons/" data-en="Start here →">തുടങ്ങാം →</a></p>
 <p class="guide-say" id="say" aria-live="polite"></p>
 </section>
+<section class="band" id="sections">
 
-<section class="band" id="ages">
-<p class="kicker" data-en="First">ആദ്യം</p>
-<h2 style="text-align:center" data-en="How old are you?">നിനക്ക് എത്ര വയസ്സ്?</h2>
-<p class="lead" data-en="Tap your age. The path below will point at your first lesson.">നിന്റെ പ്രായത്തിൽ തൊടൂ. താഴെയുള്ള വഴിയിൽ നിന്റെ ആദ്യ പാഠം അടയാളപ്പെടുത്തും.</p>
-<div class="ages" role="group" aria-label="പ്രായം">
-<button class="age" data-age="3-4" aria-pressed="false">3–4<small>വയസ്സ്</small></button>
-<button class="age" data-age="5-6" aria-pressed="false">5–6<small>വയസ്സ്</small></button>
-<button class="age" data-age="7-8" aria-pressed="false">7–8<small>വയസ്സ്</small></button>
-<button class="age" data-age="9-10" aria-pressed="false">9–10<small>വയസ്സ്</small></button>
-<button class="age" data-age="11-12" aria-pressed="false">11–12<small>വയസ്സ്</small></button>
-</div>
-</section>
-
-<section id="lessons">
-<p class="kicker" data-en="Then">പിന്നെ</p>
-<h2 style="text-align:center" data-en="Your path">നിന്റെ വഴി</h2>
-<p class="lead" data-en="Fourteen lessons, in order. One step at a time.">പതിനാല് പാഠങ്ങൾ, ക്രമത്തിൽ. ഒരു ഘട്ടം വീതം.</p>
-<div class="path">
-<a class="step" href="lessons/anju-karyangal/" data-r="1-3" data-i="1"><span class="n">🏠</span>
-<span><small class="k">പാഠം 1</small><b>ഇസ്ലാമിന്റെ അഞ്ച് കാര്യങ്ങൾ<span class="here">തുടങ്ങൂ</span></b><small>ശഹാദ · നമസ്കാരം · സകാത്ത് · നോമ്പ് · ഹജ്ജ്</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/allahu/" data-r="1-3" data-i="2"><span class="n">🌙</span>
-<span><small class="k">പാഠം 2</small><b>അല്ലാഹു ആരാണ്?<span class="here">തുടങ്ങൂ</span></b><small>ഒരാൾ മാത്രം. എല്ലാം അവൻ ഉണ്ടാക്കി, അവൻ കാണുന്നു, കേൾക്കുന്നു.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/nabiyodu/" data-r="1-3" data-i="3"><span class="n">🌹</span>
-<span><small class="k">പാഠം 3</small><b>നമ്മുടെ പ്രവാചകൻ<span class="here">തുടങ്ങൂ</span></b><small>മുഹമ്മദ് നബി ﷺ: ബാല്യം, സത്യസന്ധത, ഹിറ ഗുഹ, ആദ്യ വഹ്യ്.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/quran/" data-r="4-8" data-i="4"><span class="n">📖</span>
-<span><small class="k">പാഠം 4</small><b>ഖുർആൻ<span class="here">തുടങ്ങൂ</span></b><small>എന്താണ്, എങ്ങനെ വന്നു, എങ്ങനെ കൈകാര്യം ചെയ്യണം.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/namaskaram/" data-r="4-8" data-i="5"><span class="n">🧎</span>
-<span><small class="k">പാഠം 5</small><b>നമസ്കാരം<span class="here">തുടങ്ങൂ</span></b><small>വുദൂ, ഖിബ്ല, നിയ്യത്ത്, റുകൂഅ്, സുജൂദ്: ഘട്ടം ഘട്ടമായി.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/arabi/" data-r="4-8" data-i="6"><span class="n">🔤</span>
-<span><small class="k">പാഠം 6</small><b>അറബി അക്ഷരങ്ങൾ<span class="here">തുടങ്ങൂ</span></b><small>വലത്തുനിന്ന് ഇടത്തോട്ട്, അക്ഷരങ്ങൾ, ചെറിയ സ്വരങ്ങൾ.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/wudu/" data-r="6-14" data-i="7"><span class="n">💧</span>
-<span><small class="k">പാഠം 7</small><b>വുദൂ ചെയ്യാം<span class="here">തുടങ്ങൂ</span></b><small>ഏത് വെള്ളം, ഏത് ക്രമം, എത്ര തവണ.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/nomb/" data-r="6-14" data-i="8"><span class="n">🌙</span>
-<span><small class="k">പാഠം 8</small><b>നോമ്പ്<span class="here">തുടങ്ങൂ</span></b><small>എന്തിന് നോമ്പ്, റമളാൻ, ഈദ്.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/swabhavam/" data-r="4-8" data-i="9"><span class="n">😊</span>
-<span><small class="k">പാഠം 9</small><b>നല്ല സ്വഭാവം<span class="here">തുടങ്ങൂ</span></b><small>സത്യം, വാക്ക് പാലിക്കൽ, മാതാപിതാക്കളെ സഹായിക്കൽ.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/dua/" data-r="4-8" data-i="10"><span class="n">🤲</span>
-<span><small class="k">പാഠം 10</small><b>എന്റെ ദുആകൾ<span class="here">തുടങ്ങൂ</span></b><small>ദിവസത്തിലെ ചെറിയ ദുആകൾ.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/kalima/" data-r="6-14" data-i="11"><span class="n">☝️</span>
-<span><small class="k">പാഠം 11</small><b>കലിമകൾ<span class="here">തുടങ്ങൂ</span></b><small>ഏറ്റവും ചെറിയ വാക്കുകളിൽ ഈമാൻ.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/masjid/" data-r="6-14" data-i="12"><span class="n">🕌</span>
-<span><small class="k">പാഠം 12</small><b>പള്ളിയിലെ അദബ്<span class="here">തുടങ്ങൂ</span></b><small>പള്ളിയിൽ എങ്ങനെ നിൽക്കണം, എന്ത് പറയണം.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/mathapithakkal/" data-r="1-8" data-i="13"><span class="n">❤️</span>
-<span><small class="k">പാഠം 13</small><b>ഉമ്മയും ഉപ്പയും<span class="here">തുടങ്ങൂ</span></b><small>അവരോട് എങ്ങനെ പെരുമാറണം.</small></span><span class="go">→</span></a>
-<a class="step" href="lessons/nooh/" data-r="4-8" data-i="14"><span class="n">🚢</span>
-<span><small class="k">പാഠം 14</small><b>നൂഹ് നബി (അ)യുടെ കഥ<span class="here">തുടങ്ങൂ</span></b><small>കപ്പൽ, മഴ, കാത്തിരിപ്പ്.</small></span><span class="go">→</span></a>
-</div>
-<p style="text-align:center;margin:1.5rem auto 0;max-width:32rem"><a class="btn" style="width:100%" href="lessons/interactive/" data-en="16 interactive lessons ⭐">👆 കളിയായി പഠിക്കാം · 16 പാഠങ്ങൾ ⭐</a></p>
-<div class="strip">
-<span class="chip">⭐ <span data-en="My stars">എന്റെ നക്ഷത്രങ്ങൾ</span>: 0</span>
-<span class="chip">🔥 <span data-en="Streak">തുടർച്ച</span>: 0</span>
-<span class="chip">🏆 <span data-en="On this device">ഈ ഉപകരണത്തിൽ</span></span>
-</div>
-</section>
-
-<section class="band2" id="games">
-<p class="kicker" data-en="Play">കളിക്കാം</p>
-<h2 style="text-align:center" data-en="Games">കളികൾ</h2>
-<p class="lead" data-en="Five new games, made for small hands.">പുതിയ അഞ്ച് കളികൾ, ചെറിയ കൈകൾക്കായി.</p>
-<a class="door" href="games/five/">
-<h3 data-en="The five new games">പുതിയ അഞ്ച് കളികൾ</h3>
-<p data-en="Letters, kalima, mosque manners, duas, fasting.">അക്ഷരം വരയ്ക്കാം · കലിമ ചേർക്കാം · പള്ളിയിലെ അദബ് · ഏതു ദുആ? · നോമ്പിന്റെ ദിവസം</p>
-<ul><li>✏️ അക്ഷരം</li><li>🎨 കലിമ</li><li>🕌 അദബ്</li><li>🤲 ദുആ</li><li>🌙 നോമ്പ്</li></ul>
-<span class="cta" data-en="Play now →">കളിക്കാം →</span>
+<a class="door" href="lessons/">
+<h3 data-en="Lessons">പാഠങ്ങൾ</h3>
+<p data-en="Your age, your path. A hundred lessons, ten at a time, an exam after each ten.">നിന്റെ പ്രായം, നിന്റെ വഴി. നൂറ് പാഠം, പത്ത് വീതം, ഓരോ പത്തിനും ശേഷം ഒരു പരീക്ഷ.</p>
+<ul><li>3–4</li><li>5–6</li><li>7–8</li><li>9–10</li><li>11–12</li></ul>
+<span class="cta" data-en="Choose your age →">പ്രായം തിരഞ്ഞെടുക്കൂ →</span>
 </a>
-<div class="coming">
-<b data-en="Ten more games are coming">പത്ത് പുതിയ കളികൾ കൂടി വരുന്നു</b>
-<div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<small data-en="One at a time, checked before it goes live.">ഓരോന്നായി, ഉറപ്പിച്ച ശേഷം മാത്രം.</small>
-</div>
-<div class="hub">
-<h3 data-en="All the games (32)">എല്ലാ കളികളും · 32</h3>
-<p class="lead" data-en="The whole pomegranate. Pick a seed.">മുഴുവൻ റുമ്മാൻ. ഒരു വിത്തിൽ തൊടൂ.</p>
-<div class="pom"><div class="calyx"></div><div class="rind"><div class="membrane"><div class="seeds">
-<a class="seed" href="#lessons"><span class="ic">📖</span>പാഠങ്ങൾ</a>
-<a class="seed" href="games/"><span class="ic">🎮</span>കളികൾ</a>
-<a class="seed" href="#letters"><span class="ic">🔤</span>അക്ഷരങ്ങൾ</a>
-<a class="seed" href="lessons/interactive/"><span class="ic">⭐</span>നക്ഷത്ര പാഠങ്ങൾ</a>
-<a class="seed" href="#parents"><span class="ic">❤️</span>മാതാപിതാക്കൾ</a>
-<a class="seed" href="games/#tapstar"><span class="ic">🌙</span>നക്ഷത്ര കളി</a>
-<a class="seed" href="games/#memory"><span class="ic">🧩</span>ഓർമ്മ കളി</a>
-<a class="seed" href="games/#letters"><span class="ic">🔤</span>അക്ഷര ചേർക്കൽ</a>
-<a class="seed" href="games/#numbers"><span class="ic">🔢</span>അക്കങ്ങൾ</a>
-<a class="seed" href="games/#colour"><span class="ic">🎨</span>നിറം കൊടുക്കൽ</a>
-<a class="seed" href="games/#wudu"><span class="ic">💧</span>വുദൂ ക്രമം</a>
-<a class="seed" href="games/#dua"><span class="ic">🤲</span>ദുആ ചേർക്കൽ</a>
-<a class="seed" href="games/#prophets"><span class="ic">📖</span>പ്രവാചക കഥകൾ</a>
-<a class="seed" href="games/#manners"><span class="ic">😊</span>നല്ല സ്വഭാവം</a>
-<a class="seed" href="games/#surah"><span class="ic">🌙</span>സൂറത്ത് പേരുകൾ</a>
-<a class="seed" href="games/five/"><span class="ic">🎮</span>പുതിയ അഞ്ച് കളികൾ</a>
-</div></div></div></div>
-</div>
+
+<a class="door" href="courses/">
+<h3 data-en="Courses">കോഴ്സുകൾ</h3>
+<p data-en="Nine subjects, no age limit. Go as far as you go.">ഒമ്പത് വിഷയങ്ങൾ, വയസ്സിന്റെ പരിധിയില്ല. കഴിയുന്നതുവരെ പോകാം.</p>
+<ul><li>സീറത്ത്</li><li>ഫിഖ്ഹ്</li><li>ഖുർആൻ</li><li>ഹദീസ്</li><li>അഖീദ</li></ul>
+<span class="cta" data-en="Open the courses →">കോഴ്സുകൾ തുറക്കൂ →</span>
+</a>
+
+<a class="door" href="games/">
+<h3 data-en="Games">കളികൾ</h3>
+<p data-en="Thirty-two games, made for small hands.">32 കളികൾ, ചെറിയ കൈകൾക്കായി.</p>
+<ul><li>🧩 ഓർമ്മ</li><li>🔤 അക്ഷരം</li><li>🎨 നിറം</li><li>💧 വുദൂ</li><li>⭐ നക്ഷത്രം</li></ul>
+<span class="cta" data-en="Play →">കളിക്കാം →</span>
+</a>
 </section>
+
+
+
+
+
+
+
 
 <section id="letters">
 <p class="kicker" data-en="Letters">അക്ഷരങ്ങൾ</p>
@@ -381,26 +327,8 @@ footer a{color:#f3c6cf;font-weight:800}
 function toggleLang(){var en=document.body.classList.toggle('en');
 document.querySelectorAll('[data-en]').forEach(function(e){if(!e.dataset.ml)e.dataset.ml=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ml});
 document.getElementById('langBtn').textContent=en?'മലയാളം':'English';}
-(function(){
-  var say=document.getElementById('say');
-  var steps=[].slice.call(document.querySelectorAll('.step'));
-  var START={'3-4':1,'5-6':2,'7-8':3,'9-10':4,'11-12':7};
-  document.querySelectorAll('.age').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var band=btn.dataset.age, first=START[band]||1;
-      document.body.dataset.band=band;
-      document.querySelectorAll('.age').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
-      steps.forEach(function(s,i){
-        s.classList.toggle('mine', i+1>=first);
-        s.classList.toggle('start', i+1===first);
-      });
-      if(say)say.textContent='നല്ലത്! നിന്റെ വഴി തയ്യാർ. പാഠം '+first+' മുതൽ തുടങ്ങൂ.';
-      var el=document.querySelector('.step.start')||document.getElementById('lessons');
-      el.scrollIntoView({behavior:'smooth',block:'center'});
-    });
-  });
-})();
-</script><!--UX2026--><link rel="stylesheet" href="/assets/ux.css"><nav class="ux-bottom" aria-label="പ്രധാനം"><a href="/">ഹോം</a><a href="/games/">കളികൾ</a><a href="/#lessons">പാഠങ്ങൾ</a><a href="https://manaara.pages.dev/">മനാറ</a></nav><div class="ux-sitemap"><a href="/">ഹോം</a> <a href="https://rushd-institute.pages.dev/">Rushd</a> <a href="https://manaara.pages.dev/">മനാറ</a> <a href="https://sidra-women.pages.dev/">സിദ്റ</a> <a href="https://rumman-kids.pages.dev/">റുമ്മാൻ</a> <a href="https://uturnramadan.pages.dev/">Uturn</a> <a href="https://ajmalfouzanalhikami.github.io/">Portfolio</a></div><script defer src="/assets/ux.js"></script><style id="ux-fix-2026">
+
+</script><!--UX2026--><link rel="stylesheet" href="/assets/ux.css"><nav class="ux-bottom" aria-label="പ്രധാനം"><a href="/">ഹോം</a><a href="/lessons/">പാഠങ്ങൾ</a><a href="/courses/">കോഴ്സുകൾ</a><a href="/games/">കളികൾ</a><a href="https://manaara.pages.dev/">മനാറ</a></nav><div class="ux-sitemap"><a href="/">ഹോം</a> <a href="https://rushd-institute.pages.dev/">Rushd</a> <a href="https://manaara.pages.dev/">മനാറ</a> <a href="https://sidra-women.pages.dev/">സിദ്റ</a> <a href="https://rumman-kids.pages.dev/">റുമ്മാൻ</a> <a href="https://uturnramadan.pages.dev/">Uturn</a> <a href="https://ajmalfouzanalhikami.github.io/">Portfolio</a></div><script defer src="/assets/ux.js"></script><style id="ux-fix-2026">
 html{scroll-padding-bottom:110px}
 @media(max-width:760px){
  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}

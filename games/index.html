@@ -33,7 +33,7 @@ h1{font-size:clamp(2.4rem,8vw,4rem);margin:.3rem 0;color:#a4133c;line-height:1.1
   linear-gradient(118deg,rgba(255,255,255,.34),transparent 30%,transparent 68%,rgba(255,170,150,.16))}
 .rind::after{content:"";position:absolute;inset:9px;z-index:0;pointer-events:none;border-radius:inherit;
  box-shadow:inset 0 0 0 3px rgba(255,205,180,.28),inset 0 0 34px rgba(255,120,150,.28),inset 0 -18px 28px rgba(35,0,14,.55)}
-.membrane{position:relative;isolation:isolate;overflow:hidden;padding:clamp(26px,5vw,40px) clamp(14px,4vw,24px) clamp(34px,6vw,48px);
+.membrane{position:relative;isolation:isolate;overflow:hidden;padding:clamp(26px,5vw,40px) clamp(20px,5vw,28px) clamp(34px,6vw,48px);
  border-radius:47% 53% 50% 50%/41% 42% 58% 57%;
  background:
   radial-gradient(ellipse at 50% 42%,#fffaf0 0,#fff0d2 44%,#f7dcb2 76%,#e8bd8d 100%),
@@ -50,8 +50,8 @@ h1{font-size:clamp(2.4rem,8vw,4rem);margin:.3rem 0;color:#a4133c;line-height:1.1
   radial-gradient(circle at 24% 88%,rgba(201,24,74,.42) 0 6px,transparent 12px),
   radial-gradient(circle at 76% 90%,rgba(164,19,60,.45) 0 8px,transparent 14px),
   radial-gradient(circle,rgba(190,130,70,.28) 0 1px,transparent 1.7px) 0 0/17px 15px}
-.seeds{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:11px;align-items:stretch}
-.seed{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:122px;padding:1rem .55rem;text-align:center;color:#fff;font-weight:800;font-size:1.02rem;line-height:1.32;text-shadow:0 2px 5px rgba(70,0,24,.72),0 0 12px rgba(70,0,24,.35);
+.seeds{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;align-items:stretch;padding:16px 6px}
+.seed{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:104px;padding:.8rem .45rem;text-align:center;color:#fff;font-weight:800;font-size:.94rem;line-height:1.3;text-shadow:0 2px 5px rgba(70,0,24,.72),0 0 12px rgba(70,0,24,.35);
  border:1px solid rgba(255,220,225,.42);
  background:
   radial-gradient(ellipse 42% 26% at 30% 16%,rgba(255,255,255,.96),rgba(255,210,225,.55) 38%,transparent 72%),
@@ -66,14 +66,14 @@ h1{font-size:clamp(2.4rem,8vw,4rem);margin:.3rem 0;color:#a4133c;line-height:1.1
  background:radial-gradient(ellipse,rgba(255,255,255,.98),rgba(255,225,238,.42) 48%,transparent 74%);filter:blur(.4px)}
 .seed::after{content:"";position:absolute;right:12%;bottom:9%;width:17%;height:12%;border-radius:50%;transform:rotate(-18deg);pointer-events:none;z-index:0;
  background:radial-gradient(ellipse,rgba(255,235,242,.9),rgba(255,150,180,.28) 55%,transparent 76%)}
-.seed .ic{position:relative;z-index:1;font-size:2rem;line-height:1.15;filter:drop-shadow(0 3px 4px rgba(70,0,24,.55))}
+.seed .ic{position:relative;z-index:1;font-size:1.7rem;line-height:1.15;filter:drop-shadow(0 3px 4px rgba(70,0,24,.55))}
 .seed:nth-child(3n){border-radius:44% 56% 62% 38%/60% 44% 56% 40%;transform:rotate(1.1deg) scale(.985);filter:saturate(1.12)}
 .seed:nth-child(4n){border-radius:56% 44% 40% 60%/44% 58% 42% 56%;transform:rotate(-1.2deg);filter:hue-rotate(-5deg) saturate(1.08)}
 .seed:nth-child(5n){border-radius:48% 52% 64% 36%/62% 48% 52% 38%;transform:rotate(.6deg) scale(1.015);filter:brightness(1.05)}
 .seed:nth-child(7n){filter:hue-rotate(6deg) saturate(.96) brightness(1.03)}
 .seed:hover,.seed:active{transform:scale(1.055) rotate(-.6deg);filter:brightness(1.12) saturate(1.14);box-shadow:inset 7px 10px 16px rgba(255,255,255,.48),inset -11px -16px 24px rgba(70,0,24,.55),0 18px 30px rgba(164,19,60,.42),0 0 24px rgba(255,70,120,.38)}
 .seed:focus-visible{outline:4px solid #e9b44c;outline-offset:4px}
-@media(max-width:560px){.pom{padding-top:48px}.calyx{width:132px;height:72px}.seeds{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px}.seed{min-height:108px;font-size:.96rem;padding:.85rem .4rem}.seed .ic{font-size:1.75rem}}
+@media(max-width:560px){.pom{padding-top:48px}.calyx{width:132px;height:72px}.seeds{grid-template-columns:repeat(3,1fr);gap:8px}.seed{min-height:96px;font-size:.86rem;padding:.7rem .3rem}.seed .ic{font-size:1.55rem}}
 @media(prefers-reduced-motion:reduce){.seed{transition:none}.seed:hover,.seed:active{transform:none}}
 section{max-width:880px;margin:auto;padding:2.6rem 1.2rem}
 .game{background:#fff;border:4px solid #f6d7de;border-radius:36px;padding:1.6rem;box-shadow:0 16px 38px rgba(164,19,60,.12)}
@@ -128,122 +128,110 @@ footer a{color:#f3c6cf;font-weight:800}
 <header><a class="logo" href="../">🍎 Rumman <span>റുമ്മാൻ</span></a><div class="scorepill">⭐ <span id="stars">0</span></div></header>
 
 <div class="hero">
-<h1>കളികളുടെ റുമ്മാൻ 🎮</h1><p style="text-align:center"><a href="../lessons/interactive/" style="display:inline-block;background:#b91c2e;color:#fff;padding:.8rem 1.4rem;border-radius:999px;font-weight:800;text-decoration:none">👆 16 interactive പാഠങ്ങൾ</a></p>
-<p class="sub">ഒരു മാതളപ്പഴം തുറന്നു. ഓരോ വിത്തും ഓരോ കളിയാണ്. ഒരു വിത്തിൽ തൊടൂ, കളി തുടങ്ങൂ. ജയിച്ചാൽ നക്ഷത്രം കിട്ടും ⭐</p>
+<h1>കളികളുടെ റുമ്മാൻ 🎮</h1>
+<p class="sub">ഒരു മാതളപ്പഴം തുറന്നു. ഓരോ വിത്തും ഓരോ പ്രായമാണ്. പ്രായത്തിൽ തൊടൂ, ആ പ്രായത്തിന്റെ കളികൾ തുറക്കും. ജയിച്ചാൽ നക്ഷത്രം കിട്ടും ⭐</p>
 <div class="pom"><div class="calyx"></div><div class="rind"><div class="membrane"><div class="seeds">
-<a class="seed" href="#memory"><span class="ic">🧩</span>ഓർമ്മ കളി</a>
-<a class="seed" href="#letters"><span class="ic">🔤</span>അക്ഷര ചേർക്കൽ</a>
-<a class="seed" href="#numbers"><span class="ic">🔢</span>അക്കങ്ങൾ</a>
-<a class="seed" href="#colour"><span class="ic">🎨</span>നിറം കൊടുക്കൽ</a>
-<a class="seed" href="#wudu"><span class="ic">💧</span>വുദൂ ക്രമം</a>
-<a class="seed" href="#dua"><span class="ic">🤲</span>ദുആ ചേർക്കൽ</a>
-<a class="seed" href="#prophets"><span class="ic">📖</span>പ്രവാചക കഥകൾ</a>
-<a class="seed" href="#manners"><span class="ic">😊</span>നല്ല സ്വഭാവം</a>
-<a class="seed" href="#surah"><span class="ic">🌙</span>സൂറത്ത് പേരുകൾ</a>
-<a class="seed" href="#tapstar"><span class="ic">⭐</span>നക്ഷത്രം പിടിക്കൂ</a>
-</div></div></div></div>
-<div class="ageseeds">
 <a class="seed" href="#highgraphics"><span class="ic">✨</span>High Graphics</a>
 <a class="seed" href="#age34"><span class="ic">🌙</span>3–4 വയസ്സ്</a>
 <a class="seed" href="#age56"><span class="ic">✏️</span>5–6 വയസ്സ്</a>
 <a class="seed" href="#age78"><span class="ic">🕌</span>7–8 വയസ്സ്</a>
 <a class="seed" href="#age910"><span class="ic">📚</span>9–10 വയസ്സ്</a>
 <a class="seed" href="#age1112"><span class="ic">🏆</span>11–12 വയസ്സ്</a>
-</div>
-<p class="sub">പ്രായത്തിന് ചേരുന്ന കളികൾ താഴെയുണ്ട്. ഓരോ പ്രായത്തിനും പ്രത്യേക വിത്തുകൾ 🍎</p>
+</div></div></div></div>
+
 </div>
 
-<section id="memory"><div class="game"><h2>🧩 ഓർമ്മ കളി</h2><p class="hint">ഒരേ ചിത്രമുള്ള രണ്ട് കാർഡുകൾ കണ്ടെത്തൂ.</p>
+<section id="memory" class="game-card"><div class="game"><h2>🧩 ഓർമ്മ കളി</h2><p class="hint">ഒരേ ചിത്രമുള്ള രണ്ട് കാർഡുകൾ കണ്ടെത്തൂ.</p>
 <div class="mem" id="memGrid"></div><p class="feedback" id="memFb"></p>
 <button class="btn" onclick="startMemory()">വീണ്ടും കളിക്കാം 🔁</button></div></section>
 
-<section id="letters"><div class="game"><h2>🔤 അക്ഷര ചേർക്കൽ</h2><p class="hint">അറബി അക്ഷരത്തിന്റെ പേര് തിരഞ്ഞെടുക്കൂ.</p>
+<section id="letters" class="game-card"><div class="game"><h2>🔤 അക്ഷര ചേർക്കൽ</h2><p class="hint">അറബി അക്ഷരത്തിന്റെ പേര് തിരഞ്ഞെടുക്കൂ.</p>
 <div class="big" id="letterBig">ا</div><div class="opts" id="letterOpts"></div><p class="feedback" id="letterFb"></p></div></section>
 
-<section id="numbers"><div class="game"><h2>🔢 അക്കങ്ങൾ</h2><p class="hint">അറബി അക്കം ഏതാണ്? ശരിയായ എണ്ണം തിരഞ്ഞെടുക്കൂ.</p>
+<section id="numbers" class="game-card"><div class="game"><h2>🔢 അക്കങ്ങൾ</h2><p class="hint">അറബി അക്കം ഏതാണ്? ശരിയായ എണ്ണം തിരഞ്ഞെടുക്കൂ.</p>
 <div class="big" id="numBig">١</div><div class="opts" id="numOpts"></div><p class="feedback" id="numFb"></p></div></section>
 
-<section id="colour"><div class="game"><h2>🎨 നിറം കൊടുക്കൽ</h2><p class="hint">ഒരു നിറം തിരഞ്ഞെടുത്ത് പള്ളിയിലും ചന്ദ്രനിലും വരയ്ക്കൂ.</p>
+<section id="colour" class="game-card"><div class="game"><h2>🎨 നിറം കൊടുക്കൽ</h2><p class="hint">ഒരു നിറം തിരഞ്ഞെടുത്ത് പള്ളിയിലും ചന്ദ്രനിലും വരയ്ക്കൂ.</p>
 <div class="swatches" id="swatches"></div>
 <canvas id="paint" width="800" height="560"></canvas>
 <p><button class="btn soft" onclick="clearPaint()">മായ്ക്കൂ 🧽</button></p></div></section>
 
-<section id="wudu"><div class="game"><h2>💧 വുദൂ ക്രമം</h2><p class="hint">വുദൂവിന്റെ ഘട്ടങ്ങൾ ശരിയായ ക്രമത്തിൽ തൊടൂ.</p>
+<section id="wudu" class="game-card"><div class="game"><h2>💧 വുദൂ ക്രമം</h2><p class="hint">വുദൂവിന്റെ ഘട്ടങ്ങൾ ശരിയായ ക്രമത്തിൽ തൊടൂ.</p>
 <div class="steps" id="wuduSteps"></div><p class="feedback" id="wuduFb"></p>
 <button class="btn" onclick="startWudu()">വീണ്ടും 🔁</button></div></section>
 
-<section id="dua"><div class="game"><h2>🤲 ദുആ ചേർക്കൽ</h2><p class="hint">സാഹചര്യത്തിന് ചേരുന്ന ദുആയുടെ അർത്ഥം തിരഞ്ഞെടുക്കൂ.</p>
+<section id="dua" class="game-card"><div class="game"><h2>🤲 ദുആ ചേർക്കൽ</h2><p class="hint">സാഹചര്യത്തിന് ചേരുന്ന ദുആയുടെ അർത്ഥം തിരഞ്ഞെടുക്കൂ.</p>
 <p class="q" id="duaQ"></p><div class="opts" id="duaOpts"></div><p class="feedback" id="duaFb"></p></div></section>
 
-<section id="prophets"><div class="game"><h2>📖 പ്രവാചക കഥകൾ</h2><p class="hint">10 ചോദ്യങ്ങൾ. ഓരോ ശരി ഉത്തരത്തിനും നക്ഷത്രം.</p>
+<section id="prophets" class="game-card"><div class="game"><h2>📖 പ്രവാചക കഥകൾ</h2><p class="hint">10 ചോദ്യങ്ങൾ. ഓരോ ശരി ഉത്തരത്തിനും നക്ഷത്രം.</p>
 <p class="q" id="proQ"></p><div class="opts" id="proOpts"></div><p class="feedback" id="proFb"></p>
 <button class="btn green" onclick="startQuiz('pro')">വീണ്ടും 🔁</button></div></section>
 
-<section id="manners"><div class="game"><h2>😊 നല്ല സ്വഭാവം</h2><p class="hint">ഇത് നല്ല പ്രവൃത്തിയാണോ? തിരഞ്ഞെടുക്കൂ.</p>
+<section id="manners" class="game-card"><div class="game"><h2>😊 നല്ല സ്വഭാവം</h2><p class="hint">ഇത് നല്ല പ്രവൃത്തിയാണോ? തിരഞ്ഞെടുക്കൂ.</p>
 <p class="q" id="manQ"></p><div class="opts">
 <button class="opt" onclick="answerManner(true)">😊 നല്ലതാണ്</button>
 <button class="opt" onclick="answerManner(false)">😔 നല്ലതല്ല</button></div>
 <p class="feedback" id="manFb"></p></div></section>
 
-<section id="surah"><div class="game"><h2>🌙 സൂറത്ത് പേരുകൾ</h2><p class="hint">ഖുർആനിലെ സൂറത്തുകളെക്കുറിച്ച് ചെറിയ ചോദ്യങ്ങൾ.</p>
+<section id="surah" class="game-card"><div class="game"><h2>🌙 സൂറത്ത് പേരുകൾ</h2><p class="hint">ഖുർആനിലെ സൂറത്തുകളെക്കുറിച്ച് ചെറിയ ചോദ്യങ്ങൾ.</p>
 <p class="q" id="surQ"></p><div class="opts" id="surOpts"></div><p class="feedback" id="surFb"></p>
 <button class="btn green" onclick="startQuiz('sur')">വീണ്ടും 🔁</button></div></section>
 
-<section id="tapstar"><div class="game"><h2>⭐ നക്ഷത്രം പിടിക്കൂ</h2><p class="hint">ചെറിയ കുട്ടികൾക്ക്. നക്ഷത്രം പ്രത്യക്ഷപ്പെടുമ്പോൾ തൊടൂ. 10 എണ്ണം പിടിക്കൂ.</p>
+<section id="tapstar" class="game-card"><div class="game"><h2>⭐ നക്ഷത്രം പിടിക്കൂ</h2><p class="hint">ചെറിയ കുട്ടികൾക്ക്. നക്ഷത്രം പ്രത്യക്ഷപ്പെടുമ്പോൾ തൊടൂ. 10 എണ്ണം പിടിക്കൂ.</p>
 <div class="arena"><button id="starBtn" aria-label="നക്ഷത്രം">⭐</button></div>
 <p class="feedback" id="starFb">തുടങ്ങാൻ നക്ഷത്രത്തിൽ തൊടൂ</p></div></section>
 
 <div class="ageband" id="age34"><span class="band">🌙 3–4 വയസ്സ്</span><p>വലിയ ചിത്രങ്ങൾ, വലിയ ബട്ടണുകൾ. തൊടൂ, നിറം കാണൂ, ചിരിക്കൂ.</p></div>
-<section id="tapmoon"><div class="game"><h2>🌙 ചന്ദ്രനെ പിടിക്കൂ</h2><p class="hint">ചന്ദ്രൻ പ്രത്യക്ഷപ്പെടുമ്പോൾ തൊടൂ. 8 എണ്ണം പിടിക്കൂ.</p><div class="arena"><button id="moonBtn" aria-label="ചന്ദ്രൻ">🌙</button></div><p class="feedback" id="moonFb">തുടങ്ങാൻ ചന്ദ്രനിൽ തൊടൂ</p></div></section>
-<section id="colourtap"><div class="game"><h2>🍎 നിറം തൊടൂ</h2><p class="hint">പറയുന്ന നിറത്തിലുള്ള മാതള വിത്തിൽ തൊടൂ.</p><p class="q" id="colQ"></p><div class="seedgrid" id="colSeeds"></div><p class="feedback" id="colFb"></p></div></section>
-<section id="animals"><div class="game"><h2>🐪 മൃഗം ഏതാണ്?</h2><p class="hint">ചിത്രം കണ്ട് മൃഗത്തിന്റെ പേര് തിരഞ്ഞെടുക്കൂ.</p><div class="big" id="aniBig">🐪</div><div class="opts" id="aniOpts"></div><p class="feedback" id="aniFb"></p></div></section>
+<section id="tapmoon" class="game-card"><div class="game"><h2>🌙 ചന്ദ്രനെ പിടിക്കൂ</h2><p class="hint">ചന്ദ്രൻ പ്രത്യക്ഷപ്പെടുമ്പോൾ തൊടൂ. 8 എണ്ണം പിടിക്കൂ.</p><div class="arena"><button id="moonBtn" aria-label="ചന്ദ്രൻ">🌙</button></div><p class="feedback" id="moonFb">തുടങ്ങാൻ ചന്ദ്രനിൽ തൊടൂ</p></div></section>
+<section id="colourtap" class="game-card"><div class="game"><h2>🍎 നിറം തൊടൂ</h2><p class="hint">പറയുന്ന നിറത്തിലുള്ള മാതള വിത്തിൽ തൊടൂ.</p><p class="q" id="colQ"></p><div class="seedgrid" id="colSeeds"></div><p class="feedback" id="colFb"></p></div></section>
+<section id="animals" class="game-card"><div class="game"><h2>🐪 മൃഗം ഏതാണ്?</h2><p class="hint">ചിത്രം കണ്ട് മൃഗത്തിന്റെ പേര് തിരഞ്ഞെടുക്കൂ.</p><div class="big" id="aniBig">🐪</div><div class="opts" id="aniOpts"></div><p class="feedback" id="aniFb"></p></div></section>
 <div class="ageband" id="age56"><span class="band">✏️ 5–6 വയസ്സ്</span><p>അക്ഷരം വരയ്ക്കൂ, നക്ഷത്രങ്ങൾ എണ്ണൂ, ചെറിയ ദുആ പഠിക്കൂ.</p></div>
-<section id="trace"><div class="game"><h2>✏️ അക്ഷരം വരയ്ക്കൂ</h2><p class="hint">മങ്ങിയ അറബി അക്ഷരത്തിന് മുകളിൽ വിരൽ കൊണ്ട് വരയ്ക്കൂ.</p><div class="tracewrap"><div class="traceletter" id="traceLetter">ب</div><canvas id="traceCanvas" width="800" height="480"></canvas></div><p><button class="btn" onclick="nextTrace()">അടുത്ത അക്ഷരം ➡️</button> <button class="btn soft" onclick="clearTrace()">മായ്ക്കൂ 🧽</button></p><p class="feedback" id="traceFb"></p></div></section>
-<section id="countstars"><div class="game"><h2>⭐ നക്ഷത്രങ്ങൾ എണ്ണൂ</h2><p class="hint">എത്ര നക്ഷത്രങ്ങളുണ്ട്? എണ്ണി ശരിയായ സംഖ്യ തിരഞ്ഞെടുക്കൂ.</p><div class="starshow" id="countShow"></div><div class="opts" id="countOpts"></div><p class="feedback" id="countFb"></p></div></section>
-<section id="duaeat"><div class="game"><h2>🍽️ ഭക്ഷണ ദുആ</h2><p class="hint">ഭക്ഷണത്തിന് മുമ്പും ശേഷവുമുള്ള ദുആകൾ.</p><p class="q" id="eatQ"></p><div class="opts" id="eatOpts"></div><p class="feedback" id="eatFb"></p><button class="btn green" onclick="startQuiz('eat')">വീണ്ടും 🔁</button></div></section>
+<section id="trace" class="game-card"><div class="game"><h2>✏️ അക്ഷരം വരയ്ക്കൂ</h2><p class="hint">മങ്ങിയ അറബി അക്ഷരത്തിന് മുകളിൽ വിരൽ കൊണ്ട് വരയ്ക്കൂ.</p><div class="tracewrap"><div class="traceletter" id="traceLetter">ب</div><canvas id="traceCanvas" width="800" height="480"></canvas></div><p><button class="btn" onclick="nextTrace()">അടുത്ത അക്ഷരം ➡️</button> <button class="btn soft" onclick="clearTrace()">മായ്ക്കൂ 🧽</button></p><p class="feedback" id="traceFb"></p></div></section>
+<section id="countstars" class="game-card"><div class="game"><h2>⭐ നക്ഷത്രങ്ങൾ എണ്ണൂ</h2><p class="hint">എത്ര നക്ഷത്രങ്ങളുണ്ട്? എണ്ണി ശരിയായ സംഖ്യ തിരഞ്ഞെടുക്കൂ.</p><div class="starshow" id="countShow"></div><div class="opts" id="countOpts"></div><p class="feedback" id="countFb"></p></div></section>
+<section id="duaeat" class="game-card"><div class="game"><h2>🍽️ ഭക്ഷണ ദുആ</h2><p class="hint">ഭക്ഷണത്തിന് മുമ്പും ശേഷവുമുള്ള ദുആകൾ.</p><p class="q" id="eatQ"></p><div class="opts" id="eatOpts"></div><p class="feedback" id="eatFb"></p><button class="btn green" onclick="startQuiz('eat')">വീണ്ടും 🔁</button></div></section>
 <div class="ageband" id="age78"><span class="band">🕌 7–8 വയസ്സ്</span><p>നമസ്കാര ക്രമം, സൂറത്തുകൾ, പ്രവാചകന്മാർ.</p></div>
-<section id="prayerorder"><div class="game"><h2>🕌 നമസ്കാര ക്രമം</h2><p class="hint">അഞ്ച് നേര നമസ്കാരങ്ങൾ ദിവസത്തിലെ ക്രമത്തിൽ തൊടൂ.</p><div class="steps" id="prayerSteps"></div><p class="feedback" id="prayerFb"></p><button class="btn" onclick="startOrder('prayer')">വീണ്ടും 🔁</button></div></section>
-<section id="surmatch"><div class="game"><h2>🌙 സൂറത്ത് ചേർക്കൽ</h2><p class="hint">സൂറത്തിന്റെ പേരും അതിലെ വിഷയവും ചേർക്കൂ.</p><p class="q" id="surmatchQ"></p><div class="opts" id="surmatchOpts"></div><p class="feedback" id="surmatchFb"></p><button class="btn green" onclick="startQuiz('surmatch')">വീണ്ടും 🔁</button></div></section>
-<section id="promatch"><div class="game"><h2>📖 പ്രവാചകൻ ആരാണ്?</h2><p class="hint">സംഭവം കേട്ട് പ്രവാചകനെ കണ്ടെത്തൂ.</p><p class="q" id="promatchQ"></p><div class="opts" id="promatchOpts"></div><p class="feedback" id="promatchFb"></p><button class="btn green" onclick="startQuiz('promatch')">വീണ്ടും 🔁</button></div></section>
+<section id="prayerorder" class="game-card"><div class="game"><h2>🕌 നമസ്കാര ക്രമം</h2><p class="hint">അഞ്ച് നേര നമസ്കാരങ്ങൾ ദിവസത്തിലെ ക്രമത്തിൽ തൊടൂ.</p><div class="steps" id="prayerSteps"></div><p class="feedback" id="prayerFb"></p><button class="btn" onclick="startOrder('prayer')">വീണ്ടും 🔁</button></div></section>
+<section id="surmatch" class="game-card"><div class="game"><h2>🌙 സൂറത്ത് ചേർക്കൽ</h2><p class="hint">സൂറത്തിന്റെ പേരും അതിലെ വിഷയവും ചേർക്കൂ.</p><p class="q" id="surmatchQ"></p><div class="opts" id="surmatchOpts"></div><p class="feedback" id="surmatchFb"></p><button class="btn green" onclick="startQuiz('surmatch')">വീണ്ടും 🔁</button></div></section>
+<section id="promatch" class="game-card"><div class="game"><h2>📖 പ്രവാചകൻ ആരാണ്?</h2><p class="hint">സംഭവം കേട്ട് പ്രവാചകനെ കണ്ടെത്തൂ.</p><p class="q" id="promatchQ"></p><div class="opts" id="promatchOpts"></div><p class="feedback" id="promatchFb"></p><button class="btn green" onclick="startQuiz('promatch')">വീണ്ടും 🔁</button></div></section>
 <div class="ageband" id="age910"><span class="band">📚 9–10 വയസ്സ്</span><p>സീറത്ത്, ഫിഖ്ഹ്, അറബി വാക്കുകൾ.</p></div>
-<section id="seerahorder"><div class="game"><h2>📚 സീറത്ത് ക്രമം</h2><p class="hint">നബി ﷺയുടെ ജീവിതത്തിലെ സംഭവങ്ങൾ ക്രമത്തിൽ തൊടൂ.</p><div class="steps" id="seerahSteps"></div><p class="feedback" id="seerahFb"></p><button class="btn" onclick="startOrder('seerah')">വീണ്ടും 🔁</button></div></section>
-<section id="fiqhquiz"><div class="game"><h2>⚖️ ദൈനംദിന ഫിഖ്ഹ്</h2><p class="hint">എല്ലാ ദിവസവും വേണ്ട ഫിഖ്ഹ് ചോദ്യങ്ങൾ.</p><p class="q" id="fiqhQ"></p><div class="opts" id="fiqhOpts"></div><p class="feedback" id="fiqhFb"></p><button class="btn green" onclick="startQuiz('fiqh')">വീണ്ടും 🔁</button></div></section>
-<section id="arwords"><div class="game"><h2>🗣️ അറബി വാക്കുകൾ</h2><p class="hint">അറബി വാക്കിന്റെ അർത്ഥം തിരഞ്ഞെടുക്കൂ.</p><p class="q" id="arwordsQ"></p><div class="opts" id="arwordsOpts"></div><p class="feedback" id="arwordsFb"></p><button class="btn green" onclick="startQuiz('arwords')">വീണ്ടും 🔁</button></div></section>
+<section id="seerahorder" class="game-card"><div class="game"><h2>📚 സീറത്ത് ക്രമം</h2><p class="hint">നബി ﷺയുടെ ജീവിതത്തിലെ സംഭവങ്ങൾ ക്രമത്തിൽ തൊടൂ.</p><div class="steps" id="seerahSteps"></div><p class="feedback" id="seerahFb"></p><button class="btn" onclick="startOrder('seerah')">വീണ്ടും 🔁</button></div></section>
+<section id="fiqhquiz" class="game-card"><div class="game"><h2>⚖️ ദൈനംദിന ഫിഖ്ഹ്</h2><p class="hint">എല്ലാ ദിവസവും വേണ്ട ഫിഖ്ഹ് ചോദ്യങ്ങൾ.</p><p class="q" id="fiqhQ"></p><div class="opts" id="fiqhOpts"></div><p class="feedback" id="fiqhFb"></p><button class="btn green" onclick="startQuiz('fiqh')">വീണ്ടും 🔁</button></div></section>
+<section id="arwords" class="game-card"><div class="game"><h2>🗣️ അറബി വാക്കുകൾ</h2><p class="hint">അറബി വാക്കിന്റെ അർത്ഥം തിരഞ്ഞെടുക്കൂ.</p><p class="q" id="arwordsQ"></p><div class="opts" id="arwordsOpts"></div><p class="feedback" id="arwordsFb"></p><button class="btn green" onclick="startQuiz('arwords')">വീണ്ടും 🔁</button></div></section>
 <div class="ageband" id="age1112"><span class="band">🏆 11–12 വയസ്സ്</span><p>അഖീദ, ഹദീസ്, കേരള ഇസ്‌ലാം, അറബി വ്യാകരണം.</p></div>
-<section id="aqeedaquiz"><div class="game"><h2>☝️ അഖീദ ചോദ്യങ്ങൾ</h2><p class="hint">വിശ്വാസത്തിന്റെ അടിസ്ഥാനങ്ങൾ.</p><p class="q" id="aqeedaQ"></p><div class="opts" id="aqeedaOpts"></div><p class="feedback" id="aqeedaFb"></p><button class="btn green" onclick="startQuiz('aqeeda')">വീണ്ടും 🔁</button></div></section>
-<section id="narratorquiz"><div class="game"><h2>📜 ഹദീസ് പകർന്നവർ</h2><p class="hint">ഹദീസ് സമാഹരിച്ചവരെയും പകർന്നവരെയും അറിയൂ.</p><p class="q" id="narratorQ"></p><div class="opts" id="narratorOpts"></div><p class="feedback" id="narratorFb"></p><button class="btn green" onclick="startQuiz('narrator')">വീണ്ടും 🔁</button></div></section>
-<section id="keralaquiz"><div class="game"><h2>🌴 കേരള ഇസ്‌ലാം</h2><p class="hint">കേരളത്തിലെ ഇസ്‌ലാമിന്റെ ചരിത്രം.</p><p class="q" id="keralaQ"></p><div class="opts" id="keralaOpts"></div><p class="feedback" id="keralaFb"></p><button class="btn green" onclick="startQuiz('kerala')">വീണ്ടും 🔁</button></div></section>
-<section id="grammarquiz"><div class="game"><h2>✒️ അറബി വ്യാകരണം</h2><p class="hint">അറബി ഭാഷയുടെ അടിസ്ഥാന നിയമങ്ങൾ.</p><p class="q" id="grammarQ"></p><div class="opts" id="grammarOpts"></div><p class="feedback" id="grammarFb"></p><button class="btn green" onclick="startQuiz('grammar')">വീണ്ടും 🔁</button></div></section>
+<section id="aqeedaquiz" class="game-card"><div class="game"><h2>☝️ അഖീദ ചോദ്യങ്ങൾ</h2><p class="hint">വിശ്വാസത്തിന്റെ അടിസ്ഥാനങ്ങൾ.</p><p class="q" id="aqeedaQ"></p><div class="opts" id="aqeedaOpts"></div><p class="feedback" id="aqeedaFb"></p><button class="btn green" onclick="startQuiz('aqeeda')">വീണ്ടും 🔁</button></div></section>
+<section id="narratorquiz" class="game-card"><div class="game"><h2>📜 ഹദീസ് പകർന്നവർ</h2><p class="hint">ഹദീസ് സമാഹരിച്ചവരെയും പകർന്നവരെയും അറിയൂ.</p><p class="q" id="narratorQ"></p><div class="opts" id="narratorOpts"></div><p class="feedback" id="narratorFb"></p><button class="btn green" onclick="startQuiz('narrator')">വീണ്ടും 🔁</button></div></section>
+<section id="keralaquiz" class="game-card"><div class="game"><h2>🌴 കേരള ഇസ്‌ലാം</h2><p class="hint">കേരളത്തിലെ ഇസ്‌ലാമിന്റെ ചരിത്രം.</p><p class="q" id="keralaQ"></p><div class="opts" id="keralaOpts"></div><p class="feedback" id="keralaFb"></p><button class="btn green" onclick="startQuiz('kerala')">വീണ്ടും 🔁</button></div></section>
+<section id="grammarquiz" class="game-card"><div class="game"><h2>✒️ അറബി വ്യാകരണം</h2><p class="hint">അറബി ഭാഷയുടെ അടിസ്ഥാന നിയമങ്ങൾ.</p><p class="q" id="grammarQ"></p><div class="opts" id="grammarOpts"></div><p class="feedback" id="grammarFb"></p><button class="btn green" onclick="startQuiz('grammar')">വീണ്ടും 🔁</button></div></section>
 
 
 <div class="ageband" id="highgraphics"><span class="band">✨ High Graphics കളികൾ</span><p>Canvas graphics, നിറങ്ങൾ, particles, വലിയ graphics കളികൾ. തൊട്ടും mouse കൊണ്ടും കളിക്കാം.</p></div>
 
-<section id="seedcatcher" class="hg"><div class="game"><h2>🍎 വിത്ത് പിടിക്കൂ</h2><p class="hint">മാതള കൊട്ട നീക്കി വീഴുന്ന ruby വിത്തുകൾ പിടിക്കൂ. കല്ലുകൾ ഒഴിവാക്കൂ. 60 സെക്കൻഡ്.</p>
+<section id="seedcatcher" class="hg game-card"><div class="game"><h2>🍎 വിത്ത് പിടിക്കൂ</h2><p class="hint">മാതള കൊട്ട നീക്കി വീഴുന്ന ruby വിത്തുകൾ പിടിക്കൂ. കല്ലുകൾ ഒഴിവാക്കൂ. 60 സെക്കൻഡ്.</p>
 <div class="hud"><span id="scScore">പോയിന്റ് 0</span><span id="scTime">⏱️ 60</span><span id="scLevel">Level 1</span></div>
 <canvas id="scCanvas" width="800" height="520"></canvas>
 <p><button class="btn gold" onclick="startSeedCatcher()">തുടങ്ങൂ ▶️</button></p><p class="feedback" id="scFb"></p></div></section>
 
-<section id="moonrocket" class="hg"><div class="game"><h2>🌙 ചന്ദ്ര റോക്കറ്റ്</h2><p class="hint">തൊടുമ്പോൾ റോക്കറ്റ് മുകളിലേക്ക്. നക്ഷത്ര കവാടങ്ങളിലൂടെ പറക്കൂ, നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ.</p>
+<section id="moonrocket" class="hg game-card"><div class="game"><h2>🌙 ചന്ദ്ര റോക്കറ്റ്</h2><p class="hint">തൊടുമ്പോൾ റോക്കറ്റ് മുകളിലേക്ക്. നക്ഷത്ര കവാടങ്ങളിലൂടെ പറക്കൂ, നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ.</p>
 <div class="hud"><span id="mrScore">നക്ഷത്രം 0</span><span id="mrGate">കവാടം 0</span></div>
 <canvas id="mrCanvas" width="800" height="520"></canvas>
 <p><button class="btn gold" onclick="startMoonRocket()">തുടങ്ങൂ ▶️</button></p><p class="feedback" id="mrFb"></p></div></section>
 
-<section id="letterrain" class="hg"><div class="game"><h2>🔤 അക്ഷര മഴ</h2><p class="hint">മുകളിൽ കാണിക്കുന്ന അറബി അക്ഷരം വീഴുമ്പോൾ അതിൽ തൊടൂ.</p>
+<section id="letterrain" class="hg game-card"><div class="game"><h2>🔤 അക്ഷര മഴ</h2><p class="hint">മുകളിൽ കാണിക്കുന്ന അറബി അക്ഷരം വീഴുമ്പോൾ അതിൽ തൊടൂ.</p>
 <div class="hud"><span id="lrTarget">ലക്ഷ്യം: ب</span><span id="lrScore">പോയിന്റ് 0</span><span id="lrLives">❤️❤️❤️</span></div>
 <canvas id="lrCanvas" width="800" height="520"></canvas>
 <p><button class="btn gold" onclick="startLetterRain()">തുടങ്ങൂ ▶️</button></p><p class="feedback" id="lrFb"></p></div></section>
 
-<section id="pearldive" class="hg"><div class="game"><h2>🦪 മുത്ത് മുങ്ങൽ</h2><p class="hint">മുങ്ങൽക്കാരനെ നീക്കി മുത്തുകൾ ശേഖരിക്കൂ. ജെല്ലിഫിഷിനെ ഒഴിവാക്കൂ.</p>
+<section id="pearldive" class="hg game-card"><div class="game"><h2>🦪 മുത്ത് മുങ്ങൽ</h2><p class="hint">മുങ്ങൽക്കാരനെ നീക്കി മുത്തുകൾ ശേഖരിക്കൂ. ജെല്ലിഫിഷിനെ ഒഴിവാക്കൂ.</p>
 <div class="hud"><span id="pdScore">മുത്ത് 0</span><span id="pdLives">❤️❤️❤️</span></div>
 <canvas id="pdCanvas" width="800" height="520"></canvas>
 <p><button class="btn gold" onclick="startPearlDive()">തുടങ്ങൂ ▶️</button></p><p class="feedback" id="pdFb"></p></div></section>
 
-<section id="mosquebuilder" class="hg"><div class="game"><h2>🕌 പള്ളി പണിയൂ</h2><p class="hint">ഭാഗങ്ങൾ ക്രമത്തിൽ തൊടൂ: അടിത്തറ, ചുവരുകൾ, മിനാരങ്ങൾ, ഗോപുരം, ചന്ദ്രൻ.</p>
+<section id="mosquebuilder" class="hg game-card"><div class="game"><h2>🕌 പള്ളി പണിയൂ</h2><p class="hint">ഭാഗങ്ങൾ ക്രമത്തിൽ തൊടൂ: അടിത്തറ, ചുവരുകൾ, മിനാരങ്ങൾ, ഗോപുരം, ചന്ദ്രൻ.</p>
 <canvas id="mbCanvas" width="800" height="520"></canvas>
 <div class="opts" id="mbOpts"></div><p class="feedback" id="mbFb"></p>
 <button class="btn" onclick="startMosqueBuilder()">വീണ്ടും 🔁</button></div></section>
 
-<section id="mazemasjid" class="hg"><div class="game"><h2>🧭 പള്ളിയിലേക്ക് വഴി</h2><p class="hint">അമ്പടയാള ബട്ടണുകൾ കൊണ്ട് കുട്ടിയെ പള്ളിയിലേക്ക് നയിക്കൂ. നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ.</p>
+<section id="mazemasjid" class="hg game-card"><div class="game"><h2>🧭 പള്ളിയിലേക്ക് വഴി</h2><p class="hint">അമ്പടയാള ബട്ടണുകൾ കൊണ്ട് കുട്ടിയെ പള്ളിയിലേക്ക് നയിക്കൂ. നക്ഷത്രങ്ങൾ ശേഖരിക്കൂ.</p>
 <div class="hud"><span id="mzScore">നക്ഷത്രം 0/5</span></div>
 <canvas id="mzCanvas" width="800" height="560"></canvas>
 <div class="arrows"><span class="sp"></span><button onclick="moveMaze(0,-1)" aria-label="മുകളിലേക്ക്">⬆️</button><span class="sp"></span>
@@ -777,4 +765,4 @@ drawMaze();
 var n=0;var iv=setInterval(function(){drawMaze();if(++n>10)clearInterval(iv)},50)}
 startMaze();
 
-</script><!--UX2026--><link rel="stylesheet" href="/assets/ux.css"><nav class="ux-bottom" aria-label="പ്രധാനം"><a href="/">ഹോം</a><a href="/games/">കളികൾ</a><a href="/#lessons">പാഠങ്ങൾ</a><a href="https://manaara.pages.dev/">മനാറ</a></nav><div class="ux-sitemap"><a href="/">ഹോം</a> <a href="https://rushd-institute.pages.dev/">Rushd</a> <a href="https://manaara.pages.dev/">മനാറ</a> <a href="https://sidra-women.pages.dev/">സിദ്റ</a> <a href="https://rumman-kids.pages.dev/">റുമ്മാൻ</a> <a href="https://uturnramadan.pages.dev/">Uturn</a> <a href="https://ajmalfouzanalhikami.github.io/">Portfolio</a></div><script defer src="/assets/ux.js"></script></body></html>
+</script><!--UX2026--><link rel="stylesheet" href="/assets/ux.css"><nav class="ux-bottom" aria-label="പ്രധാനം"><a href="/">ഹോം</a><a href="/lessons/">പാഠങ്ങൾ</a><a href="/courses/">കോഴ്സുകൾ</a><a href="/games/">കളികൾ</a><a href="https://manaara.pages.dev/">മനാറ</a></nav><div class="ux-sitemap"><a href="/">ഹോം</a> <a href="https://rushd-institute.pages.dev/">Rushd</a> <a href="https://manaara.pages.dev/">മനാറ</a> <a href="https://sidra-women.pages.dev/">സിദ്റ</a> <a href="https://rumman-kids.pages.dev/">റുമ്മാൻ</a> <a href="https://uturnramadan.pages.dev/">Uturn</a> <a href="https://ajmalfouzanalhikami.github.io/">Portfolio</a></div><script defer src="/assets/ux.js"></script></body></html>
