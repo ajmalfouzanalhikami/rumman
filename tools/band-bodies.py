@@ -26,6 +26,7 @@ Rules for the Arabic:
 import json
 import os
 import re
+import shutil
 import sys
 
 AR_CH = '\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF'
@@ -203,8 +204,7 @@ def main(path):
         return 1
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out = os.path.join(here, 'assets', 'ladder')
-    with open(os.path.join(out, band + '-bodies.json'), 'w', encoding='utf-8') as f:
-        json.dump(d, f, ensure_ascii=False, indent=1)
+    shutil.copyfile(path, os.path.join(out, band + '-bodies.json'))  # the desk's bytes, untouched
     with open(os.path.join(out, band + '-lessons.json'), 'w', encoding='utf-8') as f:
         json.dump(dict(site=d['site'], band=band, band_label_ml=d['band_label_ml'],
                        lessons=lessons,
