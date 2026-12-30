@@ -179,6 +179,7 @@
   /* a ladder lesson has a page when the desk has sent its body, or when its slug
      matches one of the older topic pages */
   var BODIES = {};                       /* band -> { 'b1l5': lesson }, filled by loadBandLadder */
+  var EXAMS = {};                        /* band -> [{ block, exam }]: the desk's paper for each block */
   function bodyOf(L) { var m = BODIES[bandId]; return (L && m && m[L.s]) ? m[L.s] : null; }
   function hasPage(L) {
     if (!L) return false;
@@ -224,7 +225,10 @@
   function examOf(blocks, bi) { return (blocks[bi] && blocks[bi].exam) || null; }
   function examKey(scope, bi) { return scope + ':b' + (bi + 1); }
   function examResult(scope, bi) { return all.exams[examKey(scope, bi)] || null; }
-  function examAvailable(blocks, bi) { var e = examOf(blocks, bi); return !!(e && e.questions && e.questions.length); }
+  function examAvailable(blocks, bi) {
+    var e = examOf(blocks, bi);
+    return !!(e && ((e.questions && e.questions.length) || e.brief));
+  }
   function examPassed(scope, bi) { var r = examResult(scope, bi); return !!(r && r.passed); }
 
   function allRead(blocks, bi) {
@@ -353,11 +357,13 @@
     var label = (e && e.title) || ('ബ്ലോക്ക് ' + (bi + 1) + ' പരീക്ഷ');
     var pass = (e && e.pass) || PASS_MARK;
     var base = viewHref();
+    var isPaper = !(e && e.questions && e.questions.length) && !!(e && e.brief);
     if (!examAvailable(blocks, bi)) {
       return '<li class="exli"><div class="node exam coming"><span class="ic">📝</span><span class="tx"><b>' + label + '</b><small>ഇനി വരും</small></span><span class="tag">പരീക്ഷ</span></div></li>';
     }
     if (examPassed(scope, bi)) {
-      return '<li class="exli"><a class="node exam passed" href="' + base + '&result=' + (bi + 1) + '"><span class="ic">✅</span><span class="tx"><b>' + label + '</b><small>കഴിഞ്ഞു · ' + (res.best || 0) + '/' + e.questions.length + '</small></span><span class="tag">പരീക്ഷ</span></a></li>';
+      var passedSub = isPaper ? 'കഴിഞ്ഞു' : ('കഴിഞ്ഞു · ' + (res.best || 0) + '/' + e.questions.length);
+      return '<li class="exli"><a class="node exam passed" href="' + base + '&result=' + (bi + 1) + '"><span class="ic">✅</span><span class="tx"><b>' + label + '</b><small>' + passedSub + '</small></span><span class="tag">പരീക്ഷ</span></a></li>';
     }
     if (capReached() && !examPassed(scope, bi)) {
       return '<li class="exli"><div class="node exam locked"><span class="ic">📝</span><span class="tx"><b>' + label + '</b><small>നാളെ തുറക്കും</small></span><span class="tag">പരീക്ഷ</span></div></li>';
@@ -365,7 +371,8 @@
     if (!examUnlocked(blocks, scope, bi)) {
       return '<li class="exli"><div class="node exam locked"><span class="ic">🔒</span><span class="tx"><b>' + label + '</b><small>പത്തു പാഠവും കഴിഞ്ഞാൽ</small></span><span class="tag">പരീക്ഷ</span></div></li>';
     }
-    return '<li class="exli"><a class="node exam ready" href="' + base + '&exam=' + (bi + 1) + '"><span class="ic">📝</span><span class="tx"><b>' + label + '</b><small>തുടങ്ങാം · ' + pass + '/' + e.questions.length + ' വേണം</small></span><span class="tag">പരീക്ഷ</span></a></li>';
+    var readySub = isPaper ? 'തുടങ്ങാം · മുതിർന്നയാൾ ചോദിക്കും' : ('തുടങ്ങാം · ' + pass + '/' + e.questions.length + ' വേണം');
+    return '<li class="exli"><a class="node exam ready" href="' + base + '&exam=' + (bi + 1) + '"><span class="ic">📝</span><span class="tx"><b>' + label + '</b><small>' + readySub + '</small></span><span class="tag">പരീക്ഷ</span></a></li>';
   }
 
   function renderPath() {
@@ -424,8 +431,35 @@
   function startExam(bi) {
     var blocks = view.blocks;
     if (!examAvailable(blocks, bi) || !examUnlocked(blocks, view.scope, bi)) { renderPath(); return; }
+    var e = examOf(blocks, bi);
+    if (!e.questions || !e.questions.length) { renderPaper(bi); return; }
     ex = { bi:bi, i:0, right:0, wrong:[] };
     renderQuestion();
+  }
+
+  /* A block whose exam the desk wrote as a paper, not as tick-box questions: the
+     grown-up asks it, the child answers, and the block is marked done here. */
+  function renderPaper(bi) {
+    var e = examOf(view.blocks, bi), blk = view.blocks[bi];
+    root.innerHTML = '<div class="ex">' +
+      '<div class="ex-top"><a href="' + viewHref() + '" class="ex-x">✕</a>' +
+      '<span class="ex-name">' + (e.title || 'പരീക്ഷ') + '</span></div>' +
+      '<div class="paper"><p class="paper-h">' + (blk.title || '') + '</p>' +
+      '<p class="paper-b">' + e.brief + '</p></div>' +
+      '<p class="paper-note">ഈ ചോദ്യങ്ങൾ കുട്ടിയോട് നേരിട്ട് ചോദിക്കൂ. കുട്ടി ചെയ്താൽ താഴെ അമർത്തൂ.</p>' +
+      '<button type="button" class="p-continue" id="paper-ok"><b class="lbl">കുട്ടി ചെയ്തു ✅</b>' +
+      '<span class="sub">ഈ ബ്ലോക്ക് പൂർത്തിയാകും</span></button>' +
+      '<p style="text-align:center;margin-top:.9rem"><a href="' + viewHref() + '" style="color:#0b5a43;font-weight:800">← ' + (view.backLabel || 'എന്റെ വഴി') + '</a></p></div>';
+    var ok = document.getElementById('paper-ok');
+    if (ok) ok.onclick = function () { passPaper(bi); };
+    window.scrollTo(0, 0);
+  }
+  function passPaper(bi) {
+    var k = examKey(view.scope, bi), prev = all.exams[k] || { tries:0 };
+    all.exams[k] = { best:1, tries:(prev.tries || 0) + 1, passed:true,
+                     last:{ paper:true, passed:true, score:0, total:0, pass:0, wrong:[] } };
+    saveAll(all);
+    location.replace(viewHref() + '&result=' + (bi + 1));
   }
   function renderQuestion() {
     var e = examOf(view.blocks, ex.bi), q = e.questions[ex.i], n = e.questions.length;
@@ -460,17 +494,18 @@
     var right = r.last.score, total = r.last.total, pass = r.last.pass || PASS_MARK, passed = !!r.passed, wrong = r.last.wrong || [];
     var titles = [];
     for (var i=0;i<wrong.length;i++) for (var j=0;j<blocks[bi].lessons.length;j++) if (blocks[bi].lessons[j].s === wrong[i] || keyOf(blocks[bi].lessons[j]) === wrong[i]) titles.push(blocks[bi].lessons[j]);
+    var paper = !!(r.last && r.last.paper);
     var h = '<div class="res' + (passed ? ' ok' : ' no') + '">' +
       '<div class="res-em">' + (passed ? '🎉' : '💪') + '</div>' +
       '<div class="res-big">' + (passed ? 'പരീക്ഷ കഴിഞ്ഞു!' : 'ഇനിയും ഒന്ന്') + '</div>' +
-      '<div class="res-score">' + right + ' / ' + total + '</div>' +
+      (paper ? '' : '<div class="res-score">' + right + ' / ' + total + '</div>') +
       '<p class="res-line">' + (passed ? 'ഈ ബ്ലോക്ക് പൂർത്തിയായി. അടുത്ത ബ്ലോക്ക് തുറന്നു.' : 'കഴിയാൻ ' + pass + ' ശരി വേണം. താഴെയുള്ള പാഠങ്ങൾ ഒന്നുകൂടി നോക്കൂ, വീണ്ടും ശ്രമിക്കാം.') + '</p>';
     if (!passed && titles.length) {
       h += '<div class="res-rev"><b>ഇത് വീണ്ടും വായിക്കൂ</b><ul>';
       for (var t=0;t<titles.length;t++) h += '<li><a href="' + lessonHref(titles[t]) + '">' + titles[t].t + '</a></li>';
       h += '</ul></div>';
     }
-    h += '<a class="btn" href="' + viewHref() + '&exam=' + (bi + 1) + '">' + (passed ? 'ഒന്നുകൂടി' : 'വീണ്ടും ശ്രമിക്കാം') + '</a>' +
+    if (!paper) h += '<a class="btn" href="' + viewHref() + '&exam=' + (bi + 1) + '">' + (passed ? 'ഒന്നുകൂടി' : 'വീണ്ടും ശ്രമിക്കാം') + '</a>';
       '<p style="margin-top:1rem"><a href="' + viewHref() + '" style="color:#0b5a43;font-weight:800">← ' + (view.backLabel || 'എന്റെ വഴി') + '</a></p></div>';
     root.innerHTML = h;
     window.scrollTo(0, 0);
@@ -521,6 +556,7 @@
             m['b' + L.block + 'l' + L.ln] = L;
           }
           BODIES[bandId] = m;
+          EXAMS[bandId] = b.exams || null;
         }
       })['catch'](function () {})
       .then(function () {
@@ -528,6 +564,21 @@
       .then(function (j) {
         if (!j) return;
         var blocks = normBlocks(j.blocks);
+        /* the desk's lesson file is the newer word: where a title differs from the
+           ladder, the lesson file wins, so the row and the lesson say the same thing */
+        if (BODIES[bandId]) {
+          for (var bi=0;bi<blocks.length;bi++) for (var li=0;li<blocks[bi].lessons.length;li++) {
+            var BB = BODIES[bandId]['b' + (bi + 1) + 'l' + (li + 1)];
+            if (BB && BB.title) blocks[bi].lessons[li].t = BB.title;
+          }
+        }
+        /* the exam paper is the desk's too, so a block is examined on the words it taught */
+        if (EXAMS[bandId]) for (var ei=0;ei<EXAMS[bandId].length;ei++) {
+          var E = EXAMS[bandId][ei], blk = blocks[E.block - 1];
+          if (!blk || !E.exam) continue;
+          blk.exam = blk.exam || { title:(blk.title || ('ബ്ലോക്ക് ' + E.block)) + ' പരീക്ഷ', questions:[] };
+          blk.exam.brief = E.exam;
+        }
         var has = false;
         for (var i=0;i<blocks.length;i++) if (blocks[i].lessons.length) has = true;
         if (!has) return;
@@ -665,6 +716,8 @@
   } else {
     setBandView();
     route();
-    loadBandLadder(function () { renderPath(); jumpToPlace(); });
+    /* the ladder arrives after the first route, so an exam or a result opened by URL
+       has to be routed again once the blocks are in hand */
+    loadBandLadder(function () { route(); });
   }
 })();

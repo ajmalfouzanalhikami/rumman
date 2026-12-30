@@ -44,8 +44,8 @@
       if (!prev) nav.className += ' one-next';
       if (!next) nav.className += ' one-prev';
       nav.innerHTML =
-        (prev ? '<a class="lsn-side" href="/lessons/lesson/?b=' + band + '&i=' + prev.n + '&n=' + encodeURIComponent(prev.title) + '&from=' + encodeURIComponent(fwd) + '">← ' + prev.title + '</a>' : '') +
-        (next ? '<a class="lsn-side nxt" href="/lessons/lesson/?b=' + band + '&i=' + next.n + '&n=' + encodeURIComponent(next.title) + '&from=' + encodeURIComponent(fwd) + '">' + next.title + ' →</a>' : '');
+        (prev ? '<a class="lsn-side" href="/lessons/lesson/?b=' + band + '&i=' + prev.n + '&n=' + encodeURIComponent(prev.title) + '&from=' + encodeURIComponent(fwd) + '">' + prev.title + '</a>' : '') +
+        (next ? '<a class="lsn-side nxt" href="/lessons/lesson/?b=' + band + '&i=' + next.n + '&n=' + encodeURIComponent(next.title) + '&from=' + encodeURIComponent(fwd) + '">' + next.title + '</a>' : '');
       root.insertBefore(nav, document.getElementById('lsn-parent'));
 
       var back = document.querySelector('.p-top a.back');
