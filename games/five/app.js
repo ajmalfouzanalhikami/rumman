@@ -260,7 +260,7 @@ function parents() {
         <div class="row"><button class="quiet" id="open">${State.open ? 'ക്രമത്തിൽ തുറക്കൂ' : 'എല്ലാ കളിയും തുറക്കൂ'}</button>
         <button class="quiet" id="reset">നക്ഷത്രം മായ്ക്കൂ</button></div></section>
       <section><h2>ഓരോ കളിയും എന്ത് പഠിപ്പിക്കുന്നു</h2>
-        ${GAMES.map(g => `<p><b>${g.title}</b> — ${g.teach}<br><small>ഇല്ലാത്തത്: ${g.notTeach}</small>${g.source ? `<br><small class="src">അടിസ്ഥാനം: ${g.source}</small>` : ''}</p>`).join('')}
+        ${GAMES.map(g => `<p><b>${g.title}</b>: ${g.teach}<br><small>ഇല്ലാത്തത്: ${g.notTeach}</small>${g.source ? `<br><small class="src">അടിസ്ഥാനം: ${g.source}</small>` : ''}</p>`).join('')}
       </section>
       <section><h2>നേരവും ബാഡ്ജും</h2>
         <p>ഓരോ കളിയിലും ഒരു ചെറിയ ഘടികാരം ഓടും. ഏറ്റവും വേഗത്തിലുള്ള നേരം ഓർത്തുവയ്ക്കും, പക്ഷേ അത് ഒരു ലക്ഷ്യമല്ല - കളി കഴിഞ്ഞാൽ മതി. ബാഡ്ജുകൾ ശ്രമത്തിനാണ്, വേഗത്തിനല്ല: തെറ്റില്ലാതെ കളിച്ചാൽ, അഞ്ചും പത്തും കളി കഴിഞ്ഞാൽ, മൂന്നു കളി തുടർച്ചയായി കളിച്ചാൽ. ഒരു ബാഡ്ജും എടുത്തുപോകില്ല.</p></section>
