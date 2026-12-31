@@ -3,7 +3,7 @@
 // BUILD: ഓരോ റിലീസിലും ഇത് മാറണം. കൈകൊണ്ട് മാറ്റേണ്ടതല്ല - `./build.sh` ഇത്
 // ഫയലുകളുടെ ഉള്ളടക്കത്തിൽ നിന്ന് കണക്കാക്കി എഴുതും. മുദ്ര മാറിയില്ലെങ്കിൽ
 // പഴയ കാഷെ തന്നെ തുടരും, കുട്ടികൾക്ക് പഴയ ഫയൽ കിട്ടും.
-const BUILD = '4b0028bbf7ec';
+const BUILD = 'speed1-20261231';
 const V = 'rumman-games-' + BUILD;
 
 const SHELL = [
@@ -41,7 +41,10 @@ const MEDIA = [
   'audio/wake.mp3',
 ];
 
-const FILES = [...SHELL, ...MEDIA];
+// Mobile speed: install caches only the shell. Fonts and audio are
+// cached by the fetch handler below the first time each one is used,
+// so first open does not download every sound and font at once.
+const FILES = [...SHELL];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

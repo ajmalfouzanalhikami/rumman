@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>കളികൾ | Rumman റുമ്മാൻ</title><meta name="description" content="Rumman kids games, Malayalam Islamic games for children.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Manjari,system-ui,sans-serif;background:#fff8ec;color:#263238;font-size:19px;line-height:1.7}
 a{color:inherit;text-decoration:none}
@@ -75,7 +75,7 @@ h1{font-size:clamp(2.4rem,8vw,4rem);margin:.3rem 0;color:#a4133c;line-height:1.1
 .seed:focus-visible{outline:4px solid #e9b44c;outline-offset:4px}
 @media(max-width:560px){.pom{padding-top:48px}.calyx{width:132px;height:72px}.seeds{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px}.seed{min-height:108px;font-size:.96rem;padding:.85rem .4rem}.seed .ic{font-size:1.75rem}}
 @media(prefers-reduced-motion:reduce){.seed{transition:none}.seed:hover,.seed:active{transform:none}}
-section{max-width:880px;margin:auto;padding:2.6rem 1.2rem}
+section{max-width:880px;margin:auto;padding:2.6rem 1.2rem;content-visibility:auto;contain-intrinsic-size:auto 640px}
 .game{background:#fff;border:4px solid #f6d7de;border-radius:36px;padding:1.6rem;box-shadow:0 16px 38px rgba(164,19,60,.12)}
 .game h2{color:#a4133c;font-size:clamp(1.7rem,5vw,2.4rem);margin:.2rem 0}
 .hint{color:#5d6d66}
@@ -262,6 +262,8 @@ for(var i=0;i<26;i++){var s=document.createElement('i');s.textContent=icons[i%ic
 document.body.appendChild(c);setTimeout(function(){c.remove()},2600)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 showStars();
+/* Mobile speed: heavy canvas games draw only when near the screen. */
+function lazyGame(id,fn){var el=document.getElementById(id);if(!el||!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();fn()}},{rootMargin:'600px'});io.observe(el)}
 
 /* Memory */
 var memOpen=[],memDone=0,memLock=false;
@@ -319,7 +321,7 @@ function startDraw(e){drawing=true;var p=pos(e);ctx.fillStyle=colour;ctx.beginPa
 function moveDraw(e){if(!drawing)return;var p=pos(e);ctx.fillStyle=colour;ctx.beginPath();ctx.arc(p[0],p[1],16,0,7);ctx.fill();e.preventDefault()}
 paint.addEventListener('pointerdown',startDraw);paint.addEventListener('pointermove',moveDraw);
 window.addEventListener('pointerup',function(){drawing=false});
-drawOutline();
+lazyGame('colour',drawOutline);
 
 /* Wudu order */
 var WUDU=['ബിസ്മില്ലാഹ് പറയുക','കൈകൾ കഴുകുക','വായും മൂക്കും കഴുകുക','മുഖം കഴുകുക','കൈകൾ മുട്ടുവരെ കഴുകുക','തല തടവുക','ചെവി തടവുക','കാലുകൾ കഴുകുക'];
@@ -743,7 +745,7 @@ for(var f=0;f<5;f++)hgBurst(mb.parts,140+f*130,120,['#ffd166','#ff8fab','#2ecc71
 var n2=0;var iv2=setInterval(function(){drawMosque();if(++n2>34)clearInterval(iv2)},50)}
 else document.getElementById('mbFb').textContent='✅ നന്നായി! അടുത്തത്: '+mbSteps[mb.step]}
 else{btn.classList.add('wrong');document.getElementById('mbFb').textContent='🤔 ആദ്യം വേണ്ടത്: '+mbSteps[mb.step]}}
-startMosqueBuilder();
+lazyGame('mosquebuilder',startMosqueBuilder);
 
 /* Maze to Masjid */
 var mz={};
@@ -775,6 +777,6 @@ if(mzMap[ny][nx]==='M'){mz.done=true;var st=3+mz.score;addStar(st);
 document.getElementById('mzFb').textContent='🎉 പള്ളിയിലെത്തി! '+st+' നക്ഷത്രം കിട്ടി ⭐'}
 drawMaze();
 var n=0;var iv=setInterval(function(){drawMaze();if(++n>10)clearInterval(iv)},50)}
-startMaze();
+lazyGame('mazemasjid',startMaze);
 
 </script><!--UX2026--><link rel="stylesheet" href="/assets/ux.css"><nav class="ux-bottom" aria-label="പ്രധാനം"><a href="/">ഹോം</a><a href="/games/">കളികൾ</a><a href="/#lessons">പാഠങ്ങൾ</a><a href="https://manaara.pages.dev/">മനാറ</a></nav><div class="ux-sitemap"><a href="/">ഹോം</a> <a href="https://rushd-institute.pages.dev/">Rushd</a> <a href="https://manaara.pages.dev/">മനാറ</a> <a href="https://sidra-women.pages.dev/">സിദ്റ</a> <a href="https://rumman-kids.pages.dev/">റുമ്മാൻ</a> <a href="https://uturnramadan.pages.dev/">Uturn</a> <a href="https://ajmalfouzanalhikami.github.io/">Portfolio</a></div><script defer src="/assets/ux.js"></script></body></html>
