@@ -1,0 +1,21 @@
+name: apply-update
+on:
+  push:
+    paths:
+      - 'site-delta.zip'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply delta
+        run: |
+          unzip -o site-delta.zip
+          rm site-delta.zip .github/workflows/apply-update.yml
+          git config user.name "ajmalfouzanalhikami"
+          git config user.email "alhikma1999alhikma@gmail.com"
+          git add -A
+          git commit -m "games: open faster on mobile, lazy media and offscreen canvas"
+          git push
